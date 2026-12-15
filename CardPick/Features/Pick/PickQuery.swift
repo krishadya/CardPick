@@ -75,6 +75,19 @@ enum HistoryStore {
         }
     }
 
+    /// Finds an earlier entry for the same merchant (or the same category when no
+    /// merchant was chosen), so searching it again moves it to the top instead of
+    /// adding a duplicate.
+    static func existingEntry(merchantID: String?, customName: String?, category: SpendCategory,
+                              in context: ModelContext) -> SearchHistoryEntry? {
+        guard let entries = try? context.fetch(FetchDescriptor<SearchHistoryEntry>()) else { return nil }
+        return entries.first { entry in
+            if let merchantID { return entry.merchantID == merchantID }
+            if let customName { return entry.merchantID == nil && entry.customMerchantName == customName }
+            return entry.merchantID == nil && entry.customMerchantName == nil && entry.category == category
+        }
+    }
+
     static func save(_ context: ModelContext) {
         do {
             try context.save()

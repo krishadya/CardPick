@@ -266,9 +266,14 @@ struct ResultsView: View {
         guard historyEntry == nil else { return }
         let bestCardID = result.best?.card.id
 
-        if let id = query.historyEntryID,
-           let existing = modelContext.registeredModel(for: id) as SearchHistoryEntry? {
+        let existing = query.historyEntryID.flatMap { modelContext.registeredModel(for: $0) as SearchHistoryEntry? }
+            ?? HistoryStore.existingEntry(merchantID: merchant?.id, customName: query.customName,
+                                          category: category, in: modelContext)
+        if let existing {
             existing.createdAt = .now
+            existing.category = category
+            existing.channel = channel
+            existing.amount = amount
             existing.bestCardID = bestCardID
             historyEntry = existing
         } else {

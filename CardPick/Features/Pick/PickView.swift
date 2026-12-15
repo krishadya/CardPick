@@ -350,7 +350,11 @@ struct MerchantRow: View {
 extension Merchant {
     /// "Coffee · Dining", or just "Dining" when the group adds nothing.
     var subtitle: String {
-        guard let group, group != category.displayName else { return category.displayName }
+        // Skip the group when it only repeats the category ("Grocery" and "Groceries").
+        guard let group,
+              !category.displayName.lowercased().hasPrefix(String(group.lowercased().prefix(5))) else {
+            return category.displayName
+        }
         return "\(group) · \(category.displayName)"
     }
 }
