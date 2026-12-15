@@ -44,5 +44,3 @@ Tab bar:  Pick (default) | Wallet | Explore | History
 ![Card details and settings](09-card-detail-and-settings.svg)
 ![History](10-history.svg)
 ![Settings and sources](11-settings-and-sources.svg)
-
-*The SVGs were generated with AI assistance (Claude Code) from the developer's approved product plan.*
