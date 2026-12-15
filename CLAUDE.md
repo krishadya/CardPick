@@ -46,10 +46,11 @@ Premium dark fintech aesthetic. Use native SwiftUI components with generous spac
 | Role | Hex |
 |---|---|
 | Main background | `#101C17` |
-| Forest green surfaces | `#102D25` |
+| Forest green (highlighted surfaces, e.g. best card) | `#102D25` |
+| Graphite surfaces (default containers) | `#1A201E`, raised `#232A27`, border `#2E3833` |
 | Lime green accent | `#B9F477` |
 | Primary text | `#F5F7F2` |
-| Secondary text | `#81978A` |
+| Secondary text | `#9DAFA3` (lightened from `#81978A` in Phase B for contrast, about 7:1) |
 | Borders and dividers | `#354A3C` |
 
 **Card art:** cards should look as close as possible to the real physical cards. Use official issuer artwork only if its use is clearly permitted; then bundle it locally and document the source and usage terms. Otherwise use stylized art with accurate colors and the product name, and no issuer logos. Never show real card numbers or cardholder information.

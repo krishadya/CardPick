@@ -19,6 +19,7 @@ struct PickView: View {
     @State private var path = NavigationPath()
     @State private var isShowingSettings = false
     @State private var isShowingMoreCategories = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var isSearchFocused: Bool
 
     private var trimmedSearch: String {
@@ -193,7 +194,9 @@ struct PickView: View {
     private var categories: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: "Categories")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Spacing.m), count: 4), spacing: Spacing.m) {
+            // Four tiles per row normally; two at accessibility text sizes so names fit.
+            let columnCount = dynamicTypeSize.isAccessibilitySize ? 2 : 4
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Spacing.m), count: columnCount), spacing: Spacing.m) {
                 ForEach(SpendCategory.quickPicks) { category in
                     Button {
                         open(.category(category))
@@ -282,14 +285,16 @@ struct CategoryTileLabel: View {
             Image(systemName: symbolName)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(height: 24)
+                .frame(minHeight: 24)
             Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 2)
+        .padding(.vertical, Spacing.s)
         .frame(maxWidth: .infinity, minHeight: 78)
         .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
         .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))

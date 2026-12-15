@@ -13,6 +13,7 @@ import SwiftUI
 struct CardSettingsView: View {
     let card: CardProduct
     @Bindable var owned: OwnedCard
+    @Environment(\.modelContext) private var modelContext
     /// Today's date, injectable for previews.
     var today: Date = .now
 
@@ -42,6 +43,10 @@ struct CardSettingsView: View {
         .sensoryFeedback(.selection, trigger: owned.selectedCategoryRaw)
         .sensoryFeedback(.selection, trigger: owned.activatedPeriodsRaw)
         .sensoryFeedback(.selection, trigger: owned.hasMembership)
+        // Save each change immediately instead of waiting for SwiftData's autosave.
+        .onChange(of: owned.selectedCategoryRaw) { WalletActions.save(modelContext) }
+        .onChange(of: owned.activatedPeriodsRaw) { WalletActions.save(modelContext) }
+        .onChange(of: owned.hasMembership) { WalletActions.save(modelContext) }
     }
 
     private func choicePicker(_ choices: [RewardChoice]) -> some View {

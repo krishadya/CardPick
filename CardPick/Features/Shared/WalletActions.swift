@@ -37,7 +37,8 @@ enum WalletActions {
         save(context)
     }
 
-    private static func save(_ context: ModelContext) {
+    /// Saves right away, so changes survive even if the app is closed immediately.
+    static func save(_ context: ModelContext) {
         do {
             try context.save()
         } catch {

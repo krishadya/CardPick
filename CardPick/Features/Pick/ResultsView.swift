@@ -24,6 +24,7 @@ struct ResultsView: View {
     @State private var historyEntry: SearchHistoryEntry?
     @State private var isChoosingCategory = false
     @FocusState private var isAmountFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let engine = RecommendationEngine()
 
@@ -175,10 +176,16 @@ struct ResultsView: View {
             .disabled(merchant?.onlineOnly == true)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                HStack(spacing: Spacing.s) {
+                // Side by side normally; stacked at accessibility text sizes.
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
+                    : AnyLayout(HStackLayout(spacing: Spacing.s))
+                layout {
                     Text("Amount")
                         .foregroundStyle(Theme.textSecondary)
-                    Spacer()
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Spacer()
+                    }
                     HStack(spacing: 2) {
                         Text("$")
                             .foregroundStyle(amountText.isEmpty ? Theme.textSecondary : Theme.textPrimary)
@@ -201,6 +208,7 @@ struct ResultsView: View {
             }
             .padding(.horizontal, Spacing.l)
             .padding(.vertical, Spacing.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
             .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
                 .strokeBorder(isAmountFocused ? Theme.accent : Theme.border, lineWidth: 1))
@@ -287,6 +295,7 @@ struct ResultsView: View {
         if isCategoryOnly {
             historyEntry.title = category.displayName
         }
+        HistoryStore.save(modelContext)
     }
 }
 
@@ -294,22 +303,32 @@ struct ResultsView: View {
 
 struct BestCardView: View {
     let recommendation: Recommendation
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var tiedWith: [Recommendation] = []
     /// "Earns ≈ $1.20 more than Active Cash".
     var comparison: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
-            HStack {
+            let isLarge = dynamicTypeSize.isAccessibilitySize
+            let headerLayout = isLarge
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
+                : AnyLayout(HStackLayout())
+            headerLayout {
                 Text(tiedWith.isEmpty ? "BEST CARD" : "BEST CARD · TIE")
                     .font(.caption.weight(.heavy))
                     .tracking(1.2)
                     .foregroundStyle(Theme.accent)
-                Spacer()
+                if !isLarge {
+                    Spacer()
+                }
                 RateKindBadge(recommendation: recommendation)
             }
 
-            HStack(alignment: .center, spacing: Spacing.l) {
+            let bodyLayout = isLarge
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.l))
+                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.l))
+            bodyLayout {
                 CardArtView(name: recommendation.card.name,
                             network: recommendation.card.network,
                             style: recommendation.card.art)
@@ -322,7 +341,7 @@ struct BestCardView: View {
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(RecommendationText.headline(recommendation))
-                        .font(.system(size: 30, weight: .heavy))
+                        .font(.title.weight(.heavy))
                         .foregroundStyle(Theme.accent)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
@@ -415,6 +434,7 @@ struct RateKindBadge: View {
         Text(title)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(recommendation.isConditional ? Theme.warning : Theme.textSecondary)
+            .fixedSize()
             .padding(.horizontal, Spacing.s)
             .padding(.vertical, 3)
             .background(Capsule().strokeBorder(recommendation.isConditional ? Theme.warning.opacity(0.6) : Theme.border))

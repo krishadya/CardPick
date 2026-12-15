@@ -44,6 +44,8 @@ struct BrandHeader: View {
                     .foregroundStyle(Theme.textSecondary)
             }
         }
+        // The brand header is decoration-sized; very large text would push the search field off screen.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("CardPick. Right card. Every time.")
         .accessibilityAddTraits(.isHeader)
