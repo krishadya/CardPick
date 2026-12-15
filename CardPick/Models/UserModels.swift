@@ -55,6 +55,8 @@ final class SearchHistoryEntry {
     var createdAt: Date
     /// Catalog merchant ID, or nil for a category search or an unknown merchant.
     var merchantID: String?
+    /// A merchant name the user typed that isn't in the catalog.
+    var customMerchantName: String?
     /// What the user searched for: a merchant name, typed text or a category name.
     var title: String
     var categoryRaw: String
@@ -63,9 +65,10 @@ final class SearchHistoryEntry {
     /// The winning card when the search was made, shown in the history list.
     var bestCardID: String?
 
-    init(merchantID: String?, title: String, category: SpendCategory, channel: PurchaseChannel,
-         amount: Double?, bestCardID: String?, createdAt: Date = .now) {
+    init(merchantID: String?, customMerchantName: String?, title: String, category: SpendCategory,
+         channel: PurchaseChannel, amount: Double?, bestCardID: String?, createdAt: Date = .now) {
         self.merchantID = merchantID
+        self.customMerchantName = customMerchantName
         self.title = title
         self.categoryRaw = category.rawValue
         self.channelRaw = channel.rawValue

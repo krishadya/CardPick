@@ -85,4 +85,48 @@ final class CardPickUITests: XCTestCase {
         tap(app.tabBars.buttons["Wallet"])
         XCTAssertTrue(app.staticTexts["1 card"].waitForExistence(timeout: 5))
     }
+
+    // MARK: - Pick
+
+    /// Adds two cards from Explore so Pick has something to compare.
+    private func addTwoCards(_ app: XCUIApplication) {
+        tap(app.tabBars.buttons["Explore"])
+        tap(app.buttons["explore-toggle-chase-freedom-unlimited"])
+        tap(app.buttons["explore-toggle-wells-fargo-active-cash"])
+        tap(app.tabBars.buttons["Pick"])
+    }
+
+    func testCategoryTileShowsBestCard() {
+        let app = launchApp(skipOnboarding: true)
+        addTwoCards(app)
+
+        tap(app.buttons["category-dining"])
+        let best = app.descendants(matching: .any)["best-card"]
+        XCTAssertTrue(best.waitForExistence(timeout: 5))
+        XCTAssertTrue(best.label.contains("Freedom Unlimited"), "Unexpected best card: \(best.label)")
+
+        // The search is saved to History.
+        tap(app.tabBars.buttons["History"])
+        XCTAssertTrue(app.staticTexts["Dining"].waitForExistence(timeout: 5))
+    }
+
+    func testMerchantSearchShowsBestCard() {
+        let app = launchApp(skipOnboarding: true)
+        addTwoCards(app)
+
+        tap(app.textFields["merchant-search"])
+        app.textFields["merchant-search"].typeText("Targ")
+        tap(app.buttons["merchant-target"])
+
+        let best = app.descendants(matching: .any)["best-card"]
+        XCTAssertTrue(best.waitForExistence(timeout: 5))
+        XCTAssertTrue(best.label.contains("Active Cash"), "Unexpected best card: \(best.label)")
+    }
+
+    func testPickWithEmptyWalletSuggestsAddingCards() {
+        let app = launchApp(skipOnboarding: true)
+        XCTAssertTrue(app.staticTexts["Add your cards first"].waitForExistence(timeout: 5))
+        tap(app.buttons["Add cards"])
+        XCTAssertTrue(app.navigationBars["Explore"].waitForExistence(timeout: 5))
+    }
 }
