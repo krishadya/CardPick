@@ -44,6 +44,11 @@ struct ResultsView: View {
         merchant?.name ?? query.customName ?? category.displayName
     }
 
+    /// True when the user tapped a category tile rather than a merchant.
+    private var isCategoryOnly: Bool {
+        merchant == nil && query.customName == nil
+    }
+
     private var amount: Double? {
         AmountParser.parse(amountText)
     }
@@ -136,7 +141,9 @@ struct ResultsView: View {
                 Button {
                     isChoosingCategory = true
                 } label: {
-                    ChipLabel(title: category.displayName, systemImage: "pencil", isSelected: true)
+                    // When the title is already the category, the chip just offers to change it.
+                    ChipLabel(title: isCategoryOnly ? "Change category" : category.displayName,
+                              systemImage: "pencil", isSelected: true)
                 }
                 .buttonStyle(.pressable)
                 .accessibilityLabel("Category: \(category.displayName)")
@@ -277,7 +284,7 @@ struct ResultsView: View {
         historyEntry.channel = channel
         historyEntry.amount = amount
         historyEntry.bestCardID = result.best?.card.id
-        if merchant == nil && query.customName == nil {
+        if isCategoryOnly {
             historyEntry.title = category.displayName
         }
     }
