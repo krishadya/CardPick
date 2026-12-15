@@ -2,18 +2,35 @@
 //  RootView.swift
 //  CardPick
 //
-//  The first view of the app. It will decide between onboarding and the main tabs.
-//  Until navigation is built, it shows the design system gallery.
+//  Shows onboarding on first launch and the main tabs afterwards.
 //
 
 import SwiftUI
 
 struct RootView: View {
-    var body: some View {
-        DesignSystemGallery()
-    }
-}
+    @AppStorage(AppStorageKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(AppRouter.self) private var router
 
-#Preview {
-    RootView()
+    var body: some View {
+        Group {
+            if let message = catalog.loadErrorMessage {
+                EmptyStateView(systemImage: "exclamationmark.triangle",
+                               title: "Card data couldn't load",
+                               message: message)
+                    .frame(maxHeight: .infinity)
+                    .screenBackground()
+            } else if hasCompletedOnboarding {
+                MainTabView()
+                    .transition(.opacity)
+            } else {
+                OnboardingView {
+                    router.selectedTab = .pick
+                    hasCompletedOnboarding = true
+                }
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.35), value: hasCompletedOnboarding)
+    }
 }
