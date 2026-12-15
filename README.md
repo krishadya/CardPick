@@ -198,6 +198,8 @@ Full source list and assumptions: [docs/data-sources.md](docs/data-sources.md). 
 | F8 Design and accessibility | Krish Adya | 1.5 |
 | **Total workload** | **Krish Adya** | **12.25** |
 
+**Prototype.** The working UI prototype from Milestone 2 is tagged [`milestone-2-prototype`](https://github.com/krishadya/CardPick/tree/milestone-2-prototype).
+
 **Wireframes** ([overview](wireframes/README.md)):
 [Onboarding](wireframes/01-onboarding.svg) ·
 [Card selection](wireframes/02-card-selection.svg) ·

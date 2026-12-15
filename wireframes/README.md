@@ -2,7 +2,7 @@
 
 Wireframes for every must-have feature, drawn in the approved dark palette. They show layout, flow and content, not final visuals.
 
-**All rates, amounts and card colors in these images are example values for layout only.** Real reward data will come from the verified card catalog. Card art is a stylized placeholder: no issuer logos or official artwork.
+**All rates, amounts and card colors in these images are example values for layout only.** The finished app uses the verified card catalog and its own card designs. Card art here is a placeholder, with no issuer logos or official artwork.
 
 | # | Screen | Covers |
 |---|---|---|
