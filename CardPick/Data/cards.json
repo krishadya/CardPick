@@ -713,7 +713,8 @@
             "prime-video"
           ],
           "requiresMembership": true,
-          "rateWithoutMembership": 3
+          "rateWithoutMembership": 3,
+          "shortLabel": "Amazon and Whole Foods"
         },
         {
           "id": "prime-gas",
@@ -820,7 +821,8 @@
             "period": "year",
             "rateAfterCap": 1,
             "sharedWith": "combined with other gas and EV charging"
-          }
+          },
+          "shortLabel": "gas at Costco"
         },
         {
           "id": "costco-gas",
@@ -862,7 +864,8 @@
           "categories": [],
           "merchantIDs": [
             "costco"
-          ]
+          ],
+          "shortLabel": "Costco"
         }
       ],
       "introOffers": [],
@@ -956,7 +959,8 @@
             "youtube-premium",
             "youtube-tv"
           ],
-          "conditionNote": "Only services on Chase's list of top streaming services earn 3x"
+          "conditionNote": "Only services on Chase's list of top streaming services earn 3x",
+          "shortLabel": "top streaming services"
         },
         {
           "id": "csp-online-grocery",
@@ -974,7 +978,8 @@
             "costco",
             "sams-club"
           ],
-          "conditionNote": "Online pickup or delivery orders only; Target, Walmart and wholesale clubs are excluded"
+          "conditionNote": "Online pickup or delivery orders only; Target, Walmart and wholesale clubs are excluded",
+          "shortLabel": "online groceries"
         },
         {
           "id": "csp-vacation-homes",
@@ -984,7 +989,8 @@
           "merchantIDs": [
             "airbnb",
             "vrbo"
-          ]
+          ],
+          "shortLabel": "vacation rentals"
         },
         {
           "id": "csp-travel",

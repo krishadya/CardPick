@@ -45,6 +45,14 @@ enum Spacing {
     static let screen: CGFloat = 20
 }
 
+/// Widths that keep layouts comfortable on large screens (iPad, landscape).
+enum Layout {
+    /// Scrolling content never gets wider than this, so text lines stay readable.
+    static let readableWidth: CGFloat = 640
+    /// Onboarding pages are a little narrower.
+    static let onboardingWidth: CGFloat = 560
+}
+
 enum Radius {
     static let small: CGFloat = 10
     static let medium: CGFloat = 14

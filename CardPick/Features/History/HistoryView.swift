@@ -31,8 +31,10 @@ struct HistoryView: View {
                     list
                 }
             }
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle("History")
+            .adaptiveTitleDisplayMode()
             .toolbar {
                 if !entries.isEmpty {
                     ToolbarItem(placement: .topBarTrailing) {

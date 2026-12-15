@@ -73,6 +73,17 @@ struct CatalogLoadingTests {
         }
     }
 
+    @Test func everyCardHasAReadableSummary() throws {
+        let cards = try CatalogLoader.loadBundled(CardCatalogFile.self, named: "cards").cards
+        for card in cards {
+            #expect(card.bestForText.count > "Best for ".count + 2, "\(card.id): \(card.bestForText)")
+        }
+        let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+        #expect(byID["amazon-prime-visa"]?.bestForText == "Best for Amazon and Whole Foods")
+        #expect(byID["costco-anywhere-visa"]?.bestForText == "Best for gas at Costco")
+        #expect(byID["bofa-customized-cash"]?.bestForText == "Best for a category you choose")
+    }
+
     @Test func bundledMerchantsDecode() throws {
         let file = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants")
         #expect(file.merchants.count >= 100)

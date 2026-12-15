@@ -78,18 +78,24 @@ extension CardProduct {
 
     /// Where the card earns the most, for example "Best for groceries, online shopping and gas".
     var bestForText: String {
-        let topRate = rules.map(\.rate).max() ?? 0
+        // Limited-time offers don't describe what the card is best for.
+        let ongoingRules = rules.filter { $0.validUntil == nil }
+        let topRate = ongoingRules.map(\.rate).max() ?? 0
         guard topRate > baseRate else { return baseRateDescription }
-        // An online-only rule reads as "online shopping" rather than listing its categories.
-        let labels = rules
+        let labels = ongoingRules
             .filter { $0.rate == topRate }
             .flatMap { rule -> [String] in
+                if let label = rule.shortLabel { return [label] }
+                if rule.choiceID != nil { return ["a category you choose"] }
+                // An online-only rule reads as "online shopping" rather than listing its categories.
                 if rule.channels == [.online] { return ["online shopping"] }
-                return rule.categories.map { $0.displayName.lowercased() }
+                return rule.categories.map { $0 == .evCharging ? "EV charging" : $0.displayName.lowercased() }
             }
             .reduce(into: [String]()) { result, label in
                 if !result.contains(label) { result.append(label) }
             }
-        return "Best for " + labels.formatted(.list(type: .and))
+        guard !labels.isEmpty else { return baseRateDescription }
+        // Keep it short: the card details list every rule.
+        return "Best for " + labels.prefix(3).formatted(.list(type: .and))
     }
 }

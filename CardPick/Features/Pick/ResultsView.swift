@@ -114,9 +114,10 @@ struct ResultsView: View {
             .animation(.spring(response: 0.35, dampingFraction: 0.85), value: result)
         }
         .scrollDismissesKeyboard(.interactively)
+        .readableContentWidth()
         .screenBackground()
         .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.large)
+        .adaptiveTitleDisplayMode()
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()

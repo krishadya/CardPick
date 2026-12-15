@@ -39,10 +39,16 @@ struct WalletView: View {
                             .font(.subheadline)
                             .foregroundStyle(Theme.textSecondary)
 
-                        ForEach(walletCards) { card in
-                            if layout == .cards {
-                                walletCard(card)
-                            } else {
+                        if layout == .cards {
+                            // One column on iPhone; two side by side on wider screens like iPad.
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: Spacing.l, alignment: .top)],
+                                      alignment: .leading, spacing: Spacing.xl) {
+                                ForEach(walletCards) { card in
+                                    walletCard(card)
+                                }
+                            }
+                        } else {
+                            ForEach(walletCards) { card in
                                 compactRow(card)
                             }
                         }
@@ -52,8 +58,10 @@ struct WalletView: View {
                     .padding(.bottom, Spacing.xxl)
                 }
             }
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle("Wallet")
+            .adaptiveTitleDisplayMode()
             .sensoryFeedback(.selection, trigger: layout)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -180,6 +188,7 @@ struct EditWalletSheet: View {
             CardSelectionList(cards: catalog.cards, selection: $selection)
                 .padding(.horizontal, Spacing.screen)
                 .padding(.top, Spacing.s)
+                .readableContentWidth()
                 .screenBackground()
                 .navigationTitle("Your cards")
                 .navigationBarTitleDisplayMode(.inline)

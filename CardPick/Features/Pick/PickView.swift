@@ -54,6 +54,7 @@ struct PickView: View {
                 .animation(.easeInOut(duration: 0.2), value: trimmedSearch.isEmpty)
             }
             .scrollDismissesKeyboard(.interactively)
+            .readableContentWidth()
             .screenBackground()
             // The brand header replaces the navigation bar here; the title is still
             // used for the back button on pushed screens.
@@ -409,6 +410,7 @@ struct MoreCategoriesSheet: View {
                 .padding(.horizontal, Spacing.screen)
                 .padding(.bottom, Spacing.xl)
             }
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle("More categories")
             .navigationBarTitleDisplayMode(.inline)

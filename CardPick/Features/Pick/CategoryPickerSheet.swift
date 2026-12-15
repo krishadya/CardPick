@@ -36,6 +36,7 @@ struct CategoryPickerSheet: View {
                 .padding(.horizontal, Spacing.screen)
                 .padding(.bottom, Spacing.xl)
             }
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle(merchant.map { "Category for \($0.name)" } ?? "Category")
             .navigationBarTitleDisplayMode(.inline)

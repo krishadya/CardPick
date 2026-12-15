@@ -34,6 +34,7 @@ struct CardDetailView: View {
                     .frame(maxHeight: .infinity)
             }
         }
+        .readableContentWidth()
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: isOwned)
@@ -43,6 +44,8 @@ struct CardDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 CardArtView(name: card.name, network: card.network, style: card.art)
+                    .frame(maxWidth: 420)
+                    .frame(maxWidth: .infinity)
                     .padding(.horizontal, Spacing.l)
                     .padding(.top, Spacing.s)
 

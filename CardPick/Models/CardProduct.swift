@@ -95,6 +95,9 @@ struct RewardRule: Codable, Hashable, Identifiable {
     var validUntil: String?
     /// A condition the user should know about when this rule wins.
     var conditionNote: String?
+    /// A few words for "Best for ..." summaries, used when the categories alone
+    /// don't describe the rule (for example a reward at specific merchants).
+    var shortLabel: String?
 }
 
 /// A bonus category the cardholder picks themselves (for example on the

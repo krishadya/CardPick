@@ -49,6 +49,10 @@ struct OnboardingView: View {
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
+        // Keeps onboarding at a comfortable width on iPad.
+        .frame(maxWidth: Layout.onboardingWidth)
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
         .animation(.spring(response: 0.45, dampingFraction: 0.88), value: stage)
         .onAppear {
             // If onboarding is shown again later, start from the current wallet.
@@ -61,9 +65,9 @@ struct OnboardingView: View {
     private var intro: some View {
         VStack(spacing: Spacing.xl) {
             TabView(selection: $page) {
-                WelcomePage(cards: Array(catalog.cards.prefix(3))).tag(0)
-                HowItWorksPage().tag(1)
-                PrivacyPage().tag(2)
+                WelcomePage(cards: Array(catalog.cards.prefix(3))).scrollsWhenNeeded().tag(0)
+                HowItWorksPage().scrollsWhenNeeded().tag(1)
+                PrivacyPage().scrollsWhenNeeded().tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
 

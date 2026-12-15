@@ -75,8 +75,10 @@ struct ExploreView: View {
                 .padding(.bottom, Spacing.xxl)
             }
             .scrollDismissesKeyboard(.immediately)
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle("Explore")
+            .adaptiveTitleDisplayMode()
             .searchable(text: $searchText,
                         placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Search cards")
@@ -100,6 +102,8 @@ struct ExploreView: View {
                 }
             }
         }
+        // The outer screen already adds side margins on wide screens.
+        .contentMargins(.horizontal, 0, for: .scrollContent)
         .sensoryFeedback(.selection, trigger: filter)
     }
 

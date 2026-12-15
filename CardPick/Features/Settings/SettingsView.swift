@@ -79,6 +79,7 @@ struct SettingsView: View {
             }
             .foregroundStyle(Theme.textPrimary)
             .scrollContentBackground(.hidden)
+            .readableContentWidth()
             .screenBackground()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -129,6 +130,7 @@ struct SourcesView: View {
         }
         .foregroundStyle(Theme.textPrimary)
         .scrollContentBackground(.hidden)
+        .readableContentWidth()
         .screenBackground()
         .navigationTitle("Sources")
         .navigationBarTitleDisplayMode(.inline)

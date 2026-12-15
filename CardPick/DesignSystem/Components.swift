@@ -41,6 +41,53 @@ extension View {
     func screenBackground() -> some View {
         background(Theme.background.ignoresSafeArea())
     }
+
+    /// Shows the view as is when it fits, and inside a scroll view when it doesn't
+    /// (small iPhones or very large text sizes).
+    func scrollsWhenNeeded() -> some View {
+        ViewThatFits(in: .vertical) {
+            self
+            ScrollView { self }
+        }
+    }
+
+    /// Large titles on iPhone; inline titles on wide screens, where a large title
+    /// would sit far to the left of the centered content.
+    func adaptiveTitleDisplayMode() -> some View {
+        modifier(AdaptiveTitleDisplayMode())
+    }
+
+    /// Centers scrolling content at a readable width on wide screens such as iPad.
+    /// On iPhone in portrait this changes nothing.
+    func readableContentWidth() -> some View {
+        modifier(ReadableContentMargins())
+    }
+}
+
+private struct AdaptiveTitleDisplayMode: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        content.navigationBarTitleDisplayMode(sizeClass == .regular ? .inline : .large)
+    }
+}
+
+/// Adds side margins to scroll views and lists when the screen is wider than
+/// `Layout.readableWidth`. It measures the available width with a GeometryReader.
+private struct ReadableContentMargins: ViewModifier {
+    @State private var containerWidth: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .contentMargins(.horizontal, max(0, (containerWidth - Layout.readableWidth) / 2), for: .scrollContent)
+            .background {
+                GeometryReader { proxy in
+                    Color.clear
+                        .onAppear { containerWidth = proxy.size.width }
+                        .onChange(of: proxy.size.width) { _, newWidth in containerWidth = newWidth }
+                }
+            }
+    }
 }
 
 // MARK: - Section header
