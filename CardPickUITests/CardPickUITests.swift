@@ -114,6 +114,45 @@ final class CardPickUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["best-card"].waitForExistence(timeout: 5))
     }
 
+    func testSettingsShowsSourcesForEveryCard() {
+        let app = launchApp(skipOnboarding: true)
+        tap(app.buttons["settings-button"])
+        let sources = app.buttons["sources-link"]
+        XCTAssertTrue(sources.waitForExistence(timeout: 5))
+        sources.tap()
+        XCTAssertTrue(app.navigationBars["Sources"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Chase Freedom Unlimited"].exists)
+    }
+
+    func testMembershipSettingChangesRecommendation() {
+        let app = launchApp(skipOnboarding: true)
+        tap(app.tabBars.buttons["Explore"])
+        tap(app.buttons["explore-toggle-amazon-prime-visa"])
+        tap(app.tabBars.buttons["Pick"])
+
+        searchAndOpen(app, "amazon", merchantID: "amazon")
+        let best = app.descendants(matching: .any)["best-card"]
+        XCTAssertTrue(best.waitForExistence(timeout: 5))
+        XCTAssertTrue(best.label.contains("5%"), "Expected 5% with Prime: \(best.label)")
+
+        // Turn off Prime for the card in Wallet.
+        tap(app.tabBars.buttons["Wallet"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Prime Visa'")).firstMatch)
+        let toggle = app.switches["membership-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.tap()
+
+        tap(app.tabBars.buttons["Pick"])
+        XCTAssertTrue(best.waitForExistence(timeout: 5))
+        XCTAssertTrue(best.label.contains("3%"), "Expected 3% without Prime: \(best.label)")
+    }
+
+    private func searchAndOpen(_ app: XCUIApplication, _ text: String, merchantID: String) {
+        tap(app.textFields["merchant-search"])
+        app.textFields["merchant-search"].typeText(text)
+        tap(app.buttons["merchant-\(merchantID)"])
+    }
+
     func testMisspelledMerchantStillFound() {
         let app = launchApp(skipOnboarding: true)
         addTwoCards(app)

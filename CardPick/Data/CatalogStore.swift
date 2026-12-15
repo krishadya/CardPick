@@ -15,6 +15,8 @@ final class CatalogStore {
     private(set) var merchants: [Merchant] = []
     private(set) var dataStatus: DataStatus = .prototype
     private(set) var dataNotice = ""
+    /// Explains how merchant categories were chosen.
+    private(set) var merchantNotice = ""
     /// Set when a data file could not be loaded, so the UI can explain the problem.
     private(set) var loadErrorMessage: String?
 
@@ -27,6 +29,7 @@ final class CatalogStore {
             merchants = merchantFile.merchants
             dataStatus = cardFile.dataStatus
             dataNotice = cardFile.notice
+            merchantNotice = merchantFile.notice
         } catch {
             loadErrorMessage = error.localizedDescription
         }
