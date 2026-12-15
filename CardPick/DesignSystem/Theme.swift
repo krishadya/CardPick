@@ -9,15 +9,24 @@
 import SwiftUI
 
 enum Theme {
-    // Approved palette
+    // Core palette
     static let background = Color(hex: "#101C17")
-    static let surface = Color(hex: "#102D25")
+    /// Forest green, used for highlighted surfaces such as the best card.
+    static let forest = Color(hex: "#102D25")
     static let accent = Color(hex: "#B9F477")
     static let textPrimary = Color(hex: "#F5F7F2")
-    static let textSecondary = Color(hex: "#81978A")
+    /// Lighter than the original #81978A for better contrast (about 7:1 on the background).
+    static let textSecondary = Color(hex: "#9DAFA3")
     static let border = Color(hex: "#354A3C")
 
-    // Supporting colors derived from the palette
+    // Graphite surfaces, so not every container is green
+    /// Default container color: dark charcoal with a hint of green.
+    static let surface = Color(hex: "#1A201E")
+    /// Controls and nested elements that sit on a surface.
+    static let surfaceRaised = Color(hex: "#232A27")
+    static let graphiteBorder = Color(hex: "#2E3833")
+
+    // Supporting colors
     static let surfaceHighlight = Color(hex: "#16392F")
     static let tabBar = Color(hex: "#0D1813")
     static let onAccent = Color(hex: "#101C17")

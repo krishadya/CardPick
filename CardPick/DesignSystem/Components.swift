@@ -10,7 +10,8 @@ import SwiftUI
 
 // MARK: - Surface card
 
-/// The rounded forest-green container used for most content blocks.
+/// The rounded container used for most content blocks: graphite normally,
+/// forest green with a lime outline when highlighted (for example the best card).
 struct SurfaceCardModifier: ViewModifier {
     var isHighlighted = false
     var padding: CGFloat = Spacing.l
@@ -21,11 +22,11 @@ struct SurfaceCardModifier: ViewModifier {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
-                    .fill(Theme.surface)
+                    .fill(isHighlighted ? Theme.forest : Theme.surface)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
-                    .strokeBorder(isHighlighted ? Theme.accent : Theme.border,
+                    .strokeBorder(isHighlighted ? Theme.accent : Theme.graphiteBorder,
                                   lineWidth: isHighlighted ? 1.5 : 1)
             )
     }

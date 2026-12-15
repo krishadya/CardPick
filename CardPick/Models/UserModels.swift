@@ -11,14 +11,15 @@ import SwiftData
 
 /// User choices that change how a card earns rewards.
 struct CardSettings: Hashable {
-    /// For cards where the user picks a bonus category.
-    var selectedCategory: SpendCategory?
-    /// For cards with rotating categories that must be activated each quarter.
-    var rotatingActivated: Bool
+    /// For cards where the user picks a bonus category: the chosen `RewardChoice` id.
+    /// `nil` means the card's default choice.
+    var selectedChoiceID: String?
+    /// Rotating-category periods the user has activated, by `RotatingPeriod` id.
+    var activatedPeriodIDs: Set<String>
     /// For cards whose rewards depend on a membership such as Amazon Prime.
     var hasMembership: Bool
 
-    static let standard = CardSettings(selectedCategory: nil, rotatingActivated: false, hasMembership: true)
+    static let standard = CardSettings(selectedChoiceID: nil, activatedPeriodIDs: [], hasMembership: true)
 }
 
 /// A card the user owns, identified by its catalog ID.
@@ -26,21 +27,28 @@ struct CardSettings: Hashable {
 final class OwnedCard {
     @Attribute(.unique) var cardID: String
     var addedAt: Date
+    /// The chosen bonus category id (named for the original prototype field).
     var selectedCategoryRaw: String?
-    var rotatingActivated: Bool
+    /// Activated rotating periods, as comma-separated ids.
+    var activatedPeriodsRaw: String?
     var hasMembership: Bool
 
     init(cardID: String, addedAt: Date = .now) {
         self.cardID = cardID
         self.addedAt = addedAt
         self.selectedCategoryRaw = nil
-        self.rotatingActivated = false
+        self.activatedPeriodsRaw = nil
         self.hasMembership = true
     }
 
+    var activatedPeriodIDs: Set<String> {
+        get { Set((activatedPeriodsRaw ?? "").split(separator: ",").map(String.init)) }
+        set { activatedPeriodsRaw = newValue.isEmpty ? nil : newValue.sorted().joined(separator: ",") }
+    }
+
     var settings: CardSettings {
-        CardSettings(selectedCategory: selectedCategoryRaw.flatMap(SpendCategory.init(rawValue:)),
-                     rotatingActivated: rotatingActivated,
+        CardSettings(selectedChoiceID: selectedCategoryRaw,
+                     activatedPeriodIDs: activatedPeriodIDs,
                      hasMembership: hasMembership)
     }
 }

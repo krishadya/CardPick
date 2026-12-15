@@ -88,7 +88,8 @@ struct ResultsView: View {
 
                     if let best = result.best {
                         BestCardView(recommendation: best,
-                                     tiedWith: result.isTie ? result.others.first : nil)
+                                     tiedWith: result.tiedWithBest,
+                                     comparison: RecommendationText.comparison(result))
                             .id(best.card.id)
                             .transition(.opacity.combined(with: .scale(scale: 0.97)))
                     } else {
@@ -155,8 +156,7 @@ struct ResultsView: View {
                 }
             }
 
-            if let merchant, merchant.categoryConfidence == .mayVary, category == merchant.category,
-               let note = merchant.note {
+            if let merchant, category == merchant.category, let note = merchant.note {
                 Label(note, systemImage: "info.circle")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
@@ -228,7 +228,7 @@ struct ResultsView: View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: "Can't use here")
             ForEach(excluded) { item in
-                CardRow(card: item.card, subtitle: "\(item.card.network.displayName) not accepted in store") {
+                CardRow(card: item.card, subtitle: "\(item.card.network.displayName) not accepted \(channel == .inStore ? "in store" : "online")") {
                     Image(systemName: "nosign")
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -294,14 +294,20 @@ struct ResultsView: View {
 
 struct BestCardView: View {
     let recommendation: Recommendation
-    var tiedWith: Recommendation?
+    var tiedWith: [Recommendation] = []
+    /// "Earns ≈ $1.20 more than Active Cash".
+    var comparison: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
-            Text(tiedWith == nil ? "BEST CARD" : "BEST CARD · TIE")
-                .font(.caption.weight(.heavy))
-                .tracking(1.2)
-                .foregroundStyle(Theme.accent)
+            HStack {
+                Text(tiedWith.isEmpty ? "BEST CARD" : "BEST CARD · TIE")
+                    .font(.caption.weight(.heavy))
+                    .tracking(1.2)
+                    .foregroundStyle(Theme.accent)
+                Spacer()
+                RateKindBadge(recommendation: recommendation)
+            }
 
             HStack(alignment: .center, spacing: Spacing.l) {
                 CardArtView(name: recommendation.card.name,
@@ -338,14 +344,29 @@ struct BestCardView: View {
             }
             .font(.subheadline.weight(.medium))
 
+            if let comparison {
+                Label(comparison, systemImage: "arrow.up.right.circle")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+
+            if !tiedWith.isEmpty {
+                Label("Earns the same as \(tiedWith.map(\.card.name).formatted(.list(type: .and))). Any of them is a good choice.",
+                      systemImage: "equal.circle")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             ForEach(recommendation.warnings) { warning in
                 WarningLabel(text: warning.message)
             }
 
-            if let tiedWith {
-                Label("Earns the same as \(tiedWith.card.name)", systemImage: "equal.circle")
+            ForEach(recommendation.tips) { tip in
+                Label(tip.message, systemImage: "lightbulb")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .surfaceCard(isHighlighted: true)
@@ -380,8 +401,39 @@ struct NetworkBanner: View {
     }
 }
 
+/// A small badge saying whether a rate is the card's everyday base rate,
+/// a bonus with no conditions, or a bonus that depends on a condition.
+struct RateKindBadge: View {
+    let recommendation: Recommendation
+
+    private var title: String {
+        if recommendation.isBaseRate { return "Base rate" }
+        return recommendation.isConditional ? "Conditional bonus" : "Bonus rate"
+    }
+
+    var body: some View {
+        Text(title)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(recommendation.isConditional ? Theme.warning : Theme.textSecondary)
+            .padding(.horizontal, Spacing.s)
+            .padding(.vertical, 3)
+            .background(Capsule().strokeBorder(recommendation.isConditional ? Theme.warning.opacity(0.6) : Theme.border))
+            .accessibilityLabel(title)
+    }
+}
+
 /// Short texts describing a recommendation's value.
 enum RecommendationText {
+    /// "Earns ≈ $1.20 more than Active Cash" or "Earns 1 percentage point more than Active Cash".
+    static func comparison(_ result: RecommendationResult) -> String? {
+        guard let advantage = result.advantage, let next = result.nextBest else { return nil }
+        if result.best?.estimatedReward != nil {
+            return "Earns ≈ \(RewardFormat.currency(advantage)) more than \(next.card.name)"
+        }
+        let points = advantage.formatted(.number.precision(.fractionLength(0...2)))
+        return "Earns \(points) percentage point\(advantage == 1 ? "" : "s") more than \(next.card.name)"
+    }
+
     /// "≈ $2.53" with an amount, otherwise "3%".
     static func headline(_ recommendation: Recommendation) -> String {
         if let reward = recommendation.estimatedReward {

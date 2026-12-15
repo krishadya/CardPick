@@ -20,14 +20,29 @@ struct Merchant: Codable, Hashable, Identifiable {
 
     var id: String
     var name: String
-    /// Other names people type, for example "TJ's" for Trader Joe's.
+    /// Other names, abbreviations and common misspellings, for example "TJ" for Trader Joe's.
     var aliases: [String]
     var category: SpendCategory
     var categoryConfidence: CategoryConfidence
-    /// True for merchants you can only buy from online (for example a streaming service).
+    /// True for merchants you can only buy from online or in an app.
     var onlineOnly: Bool
-    /// Networks accepted in physical stores, if the merchant restricts them. `nil` means no known restriction.
+    /// Credit card networks accepted in physical stores, if the merchant restricts them.
+    /// `nil` means no known restriction.
     var inStoreNetworks: [CardNetwork]?
+    /// Credit card networks accepted online, if the merchant restricts them.
+    var onlineNetworks: [CardNetwork]?
     /// A short explanation shown when the category may vary or a restriction applies.
     var note: String?
+    /// A short label for the merchant group shown in search results, for example "Coffee".
+    var group: String?
+
+    /// The accepted networks for a channel, or nil when there's no known restriction.
+    func acceptedNetworks(for channel: PurchaseChannel) -> [CardNetwork]? {
+        channel == .inStore ? inStoreNetworks : onlineNetworks
+    }
+
+    /// Where purchases at this merchant usually happen.
+    var defaultChannel: PurchaseChannel {
+        onlineOnly ? .online : category.defaultChannel
+    }
 }

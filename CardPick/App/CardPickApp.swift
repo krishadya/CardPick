@@ -22,6 +22,7 @@ struct CardPickApp: App {
             // UI tests start from a known state: onboarding reset unless told to skip it.
             UserDefaults.standard.set(arguments.contains(LaunchArguments.skipOnboarding),
                                       forKey: AppStorageKeys.hasCompletedOnboarding)
+            UserDefaults.standard.removeObject(forKey: "walletLayout")
         }
         modelContainer = Self.makeModelContainer(inMemory: isUITesting)
         Appearance.apply()

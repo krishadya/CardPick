@@ -22,11 +22,11 @@ struct PickQuery: Hashable {
     static func merchant(_ merchant: Merchant) -> PickQuery {
         PickQuery(merchantID: merchant.id,
                   category: merchant.category,
-                  channel: merchant.onlineOnly ? .online : .inStore)
+                  channel: merchant.defaultChannel)
     }
 
     static func category(_ category: SpendCategory, customName: String? = nil) -> PickQuery {
-        PickQuery(customName: customName, category: category, channel: category == .onlineShopping ? .online : .inStore)
+        PickQuery(customName: customName, category: category, channel: category.defaultChannel)
     }
 
     static func repeating(_ entry: SearchHistoryEntry) -> PickQuery {

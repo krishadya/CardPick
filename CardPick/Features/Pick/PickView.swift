@@ -18,6 +18,7 @@ struct PickView: View {
     @State private var searchText = ""
     @State private var path = NavigationPath()
     @State private var isShowingSettings = false
+    @State private var isShowingMoreCategories = false
     @FocusState private var isSearchFocused: Bool
 
     private var trimmedSearch: String {
@@ -28,6 +29,8 @@ struct PickView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
+                    header
+
                     SearchField(text: $searchText,
                                 prompt: "Where are you shopping?",
                                 isFocused: $isSearchFocused,
@@ -51,17 +54,10 @@ struct PickView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .screenBackground()
+            // The brand header replaces the navigation bar here; the title is still
+            // used for the back button on pushed screens.
             .navigationTitle("Pick")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isShowingSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel("Settings")
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: PickQuery.self) { query in
                 ResultsView(query: query)
             }
@@ -71,7 +67,34 @@ struct PickView: View {
             .sheet(isPresented: $isShowingSettings) {
                 SettingsView()
             }
+            .sheet(isPresented: $isShowingMoreCategories) {
+                MoreCategoriesSheet { category in
+                    isShowingMoreCategories = false
+                    open(.category(category))
+                }
+            }
         }
+    }
+
+    private var header: some View {
+        HStack(alignment: .center) {
+            BrandHeader()
+            Spacer()
+            Button {
+                isShowingSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(Theme.surface))
+                    .overlay(Circle().strokeBorder(Theme.graphiteBorder))
+            }
+            .buttonStyle(.pressable)
+            .accessibilityLabel("Settings")
+            .accessibilityIdentifier("settings-button")
+        }
+        .padding(.top, Spacing.s)
     }
 
     // MARK: - Navigation
@@ -147,19 +170,20 @@ struct PickView: View {
                             .foregroundStyle(Theme.accent)
                             .frame(width: 24)
                             .accessibilityHidden(true)
-                        Text(category.displayName)
-                            .foregroundStyle(Theme.textPrimary)
+                        CategoryListLabel(category: category)
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.textSecondary)
                     }
                     .padding(.horizontal, Spacing.l)
-                    .frame(minHeight: 48)
+                    .padding(.vertical, Spacing.s)
+                    .frame(minHeight: 52)
                     .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.border, lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
                 }
                 .buttonStyle(.pressable)
+                .accessibilityIdentifier("fallback-\(category.rawValue)")
             }
         }
     }
@@ -179,6 +203,13 @@ struct PickView: View {
                     .buttonStyle(.pressable)
                     .accessibilityIdentifier("category-\(category.rawValue)")
                 }
+                Button {
+                    isShowingMoreCategories = true
+                } label: {
+                    CategoryTileLabel(symbolName: "ellipsis", title: "More", accessibilityLabel: "More categories")
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("category-more")
             }
         }
     }
@@ -235,22 +266,35 @@ struct CategoryTile: View {
     let category: SpendCategory
 
     var body: some View {
+        CategoryTileLabel(symbolName: category.symbolName, title: category.shortName,
+                          accessibilityLabel: category.displayName)
+    }
+}
+
+/// The square tile used for categories and the "More" button.
+struct CategoryTileLabel: View {
+    let symbolName: String
+    let title: String
+    let accessibilityLabel: String
+
+    var body: some View {
         VStack(spacing: Spacing.s) {
-            Image(systemName: category.symbolName)
+            Image(systemName: symbolName)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Theme.accent)
                 .frame(height: 24)
-            Text(category.shortName)
+            Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.7)
         }
+        .padding(.horizontal, 2)
         .frame(maxWidth: .infinity, minHeight: 78)
         .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.border, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(category.displayName)
+        .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -272,8 +316,9 @@ struct MerchantRow: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 HStack(spacing: Spacing.xs) {
-                    Text(merchant.category.displayName)
+                    Text(merchant.subtitle)
                         .foregroundStyle(Theme.textSecondary)
+                        .lineLimit(1)
                     if merchant.onlineOnly {
                         Text("· Online")
                             .foregroundStyle(Theme.textSecondary)
@@ -292,7 +337,79 @@ struct MerchantRow: View {
         }
         .padding(Spacing.m)
         .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.border, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
         .accessibilityElement(children: .combine)
+    }
+}
+
+extension Merchant {
+    /// "Coffee · Dining", or just "Dining" when the group adds nothing.
+    var subtitle: String {
+        guard let group, group != category.displayName else { return category.displayName }
+        return "\(group) · \(category.displayName)"
+    }
+}
+
+/// A category name with a one-line description, used in category lists.
+struct CategoryListLabel: View {
+    let category: SpendCategory
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(category.displayName)
+                .foregroundStyle(Theme.textPrimary)
+            Text(category.summary)
+                .font(.footnote)
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// The categories that don't fit on the Pick screen's grid.
+struct MoreCategoriesSheet: View {
+    let onSelect: (SpendCategory) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Spacing.s) {
+                    ForEach(SpendCategory.moreCategories) { category in
+                        Button {
+                            onSelect(category)
+                        } label: {
+                            HStack(spacing: Spacing.m) {
+                                Image(systemName: category.symbolName)
+                                    .foregroundStyle(Theme.accent)
+                                    .frame(width: 24)
+                                    .accessibilityHidden(true)
+                                CategoryListLabel(category: category)
+                                Spacer()
+                            }
+                            .padding(.horizontal, Spacing.l)
+                            .padding(.vertical, Spacing.s)
+                            .frame(minHeight: 56)
+                            .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
+                            .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder))
+                        }
+                        .buttonStyle(.pressable)
+                        .accessibilityIdentifier("more-\(category.rawValue)")
+                    }
+                }
+                .padding(.horizontal, Spacing.screen)
+                .padding(.bottom, Spacing.xl)
+            }
+            .screenBackground()
+            .navigationTitle("More categories")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
     }
 }

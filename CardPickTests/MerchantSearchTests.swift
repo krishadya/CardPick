@@ -33,7 +33,35 @@ struct MerchantSearchTests {
     }
 
     @Test func matchesLaterWords() {
-        #expect(MerchantSearch.results(for: "foods", in: merchants).first?.id == "whole-foods")
+        let ids = MerchantSearch.results(for: "foods", in: merchants).map(\.id)
+        #expect(ids.contains("whole-foods"))
+        #expect(ids.contains("nob-hill"))
+    }
+
+    @Test func matchesNicknamesAndAbbreviations() {
+        #expect(MerchantSearch.results(for: "TJ", in: merchants).first?.id == "trader-joes")
+        #expect(MerchantSearch.results(for: "mickey ds", in: merchants).first?.id == "mcdonalds")
+        #expect(MerchantSearch.results(for: "Mickey D's", in: merchants).first?.id == "mcdonalds")
+        #expect(MerchantSearch.results(for: "hbo", in: merchants).first?.id == "max")
+    }
+
+    @Test func toleratesSmallTypos() {
+        #expect(MerchantSearch.results(for: "chipolte", in: merchants).first?.id == "chipotle")
+        #expect(MerchantSearch.results(for: "starbcks", in: merchants).first?.id == "starbucks")
+        #expect(MerchantSearch.results(for: "safewya", in: merchants).first?.id == "safeway")
+        #expect(MerchantSearch.results(for: "walgrens", in: merchants).first?.id == "walgreens")
+    }
+
+    @Test func exactMatchesRankAboveTypos() {
+        #expect(MerchantSearch.results(for: "target", in: merchants).first?.id == "target")
+        #expect(MerchantSearch.results(for: "uber", in: merchants).first?.id == "uber")
+    }
+
+    @Test func editDistanceCountsChanges() {
+        #expect(MerchantSearch.editDistance("kitten", "sitting") == 3)
+        #expect(MerchantSearch.editDistance("", "abc") == 3)
+        #expect(MerchantSearch.editDistance("same", "same") == 0)
+        #expect(MerchantSearch.editDistance("safewya", "safeway") == 1, "A swap of two letters counts as one typo")
     }
 
     @Test func emptyQueryReturnsNothing() {

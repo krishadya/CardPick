@@ -2,7 +2,8 @@
 //  CardDetailView.swift
 //  CardPick
 //
-//  Everything about one card: reward rules, fee, benefits, restrictions,
+//  Everything about one card: the user's settings for it (if owned), reward
+//  rules, rotating categories, fees, intro offers, benefits, restrictions,
 //  sources, and a button to add it to or remove it from the wallet.
 //
 
@@ -16,9 +17,11 @@ struct CardDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var ownedCards: [OwnedCard]
 
-    private var isOwned: Bool {
-        ownedCards.contains { $0.cardID == cardID }
+    private var owned: OwnedCard? {
+        ownedCards.first { $0.cardID == cardID }
     }
+
+    private var isOwned: Bool { owned != nil }
 
     var body: some View {
         Group {
@@ -56,10 +59,26 @@ struct CardDetailView: View {
                     PrototypeDataNotice()
                 }
 
+                if let owned, card.hasSettings {
+                    VStack(alignment: .leading, spacing: Spacing.m) {
+                        SectionHeader(title: "Your card settings")
+                        CardSettingsView(card: card, owned: owned)
+                            .surfaceCard(isHighlighted: false, padding: Spacing.l)
+                    }
+                }
+
                 rewardsSection(card)
 
-                if card.program.kind == .points, let note = card.program.valuationNote {
-                    infoSection(title: "Points value", lines: [note])
+                if let rotating = card.rotating {
+                    rotatingSection(rotating, card: card)
+                }
+
+                infoSection(title: "Fees and redemption", lines: feeLines(card))
+
+                if !card.introOffers.isEmpty {
+                    infoSection(title: "Intro offers",
+                                lines: card.introOffers,
+                                footnote: "Limited-time and new-cardmember offers. CardPick never includes them in recommendations.")
                 }
                 if !card.benefits.isEmpty {
                     infoSection(title: "Benefits", lines: card.benefits)
@@ -83,7 +102,7 @@ struct CardDetailView: View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: "Rewards")
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(card.rules) { rule in
+                ForEach(visibleRules(card)) { rule in
                     rewardLine(title: rule.title,
                                rate: card.shortRateLabel(forRate: rule.rate),
                                notes: notes(for: rule, card: card))
@@ -119,21 +138,95 @@ struct CardDetailView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// For cards with a chosen category, shows only the rule for the user's choice
+    /// (or the default choice when the card isn't in the wallet).
+    private func visibleRules(_ card: CardProduct) -> [RewardRule] {
+        let choiceID = owned?.selectedCategoryRaw ?? card.defaultChoiceID
+        return card.rules.filter { $0.choiceID == nil || $0.choiceID == choiceID }
+    }
+
     private func notes(for rule: RewardRule, card: CardProduct) -> [String] {
         var notes: [String] = []
         if let channels = rule.channels, channels.count == 1, let channel = channels.first {
             notes.append("\(channel.displayName) purchases only")
         }
         if let cap = rule.cap {
-            notes.append("Up to \(RewardFormat.wholeCurrency(cap.amount)) per \(cap.period.rawValue), then \(card.rateLabel(forRate: cap.rateAfterCap))")
+            var text = "Up to \(RewardFormat.wholeCurrency(cap.amount)) per \(cap.period.displayName)"
+            if let shared = cap.sharedWith { text += " (\(shared))" }
+            notes.append(text + ", then \(card.rateLabel(forRate: cap.rateAfterCap))")
         }
         if rule.requiresMembership == true, let membership = card.membership {
-            notes.append("Requires \(membership)")
+            if let fallback = rule.rateWithoutMembership {
+                notes.append("Requires \(membership.name); \(card.shortRateLabel(forRate: fallback)) without it")
+            } else {
+                notes.append("Requires \(membership.name)")
+            }
+        }
+        if rule.choiceID != nil {
+            notes.append(isOwned ? "Your chosen category" : "Default choice category; you can pick another")
+        }
+        if let validUntil = rule.validUntil {
+            notes.append("Limited-time offer through \(CatalogDate.display(validUntil))")
+        }
+        if let condition = rule.conditionNote {
+            notes.append(condition)
         }
         return notes
     }
 
-    private func infoSection(title: String, lines: [String]) -> some View {
+    private func rotatingSection(_ rotating: RotatingProgram, card: CardProduct) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            SectionHeader(title: "Rotating \(card.shortRateLabel(forRate: rotating.rate)) categories")
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                ForEach(rotating.periods) { period in
+                    let isCurrent = rotating.period(on: .now)?.id == period.id
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        HStack {
+                            Text(period.title)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.textPrimary)
+                            if isCurrent {
+                                Text("NOW")
+                                    .font(.caption2.weight(.heavy))
+                                    .foregroundStyle(Theme.onAccent)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Capsule().fill(Theme.accent))
+                            }
+                        }
+                        Text(period.categoryTitle)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.textPrimary)
+                        if let note = period.note {
+                            Text(note)
+                                .font(.footnote)
+                                .foregroundStyle(Theme.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                Text("Up to \(RewardFormat.wholeCurrency(rotating.cap.amount)) in purchases per quarter, then \(card.rateLabel(forRate: rotating.cap.rateAfterCap)). \(rotating.requiresActivation ? "Activation required each quarter. " : "")\(rotating.upcomingNote ?? "")")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .surfaceCard(padding: Spacing.m)
+        }
+    }
+
+    private func feeLines(_ card: CardProduct) -> [String] {
+        var lines = [card.annualFeeText]
+        if let note = card.annualFeeNote { lines.append(note) }
+        if let fee = card.foreignTransactionFee {
+            lines.append(fee == "None" ? "No foreign transaction fees" : "Foreign transaction fee: \(fee)")
+        }
+        lines.append("Rewards: \(card.program.name)")
+        if let note = card.program.valuationNote { lines.append(note) }
+        return lines
+    }
+
+    private func infoSection(title: String, lines: [String], footnote: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: title)
             VStack(alignment: .leading, spacing: Spacing.s) {
@@ -146,7 +239,14 @@ struct CardDetailView: View {
                         Text(line)
                             .font(.subheadline)
                             .foregroundStyle(Theme.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                }
+                if let footnote {
+                    Text(footnote)
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .surfaceCard(padding: Spacing.m)
@@ -170,7 +270,7 @@ struct CardDetailView: View {
                         .foregroundStyle(Theme.accent)
                     }
                 }
-                Text(card.verifiedOn.map { "Verified on \($0)" } ?? "Not yet verified against official sources")
+                Text(card.verifiedOn.map { "Checked against these official pages on \(CatalogDate.display($0))" } ?? "Not yet verified against official sources")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
             }

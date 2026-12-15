@@ -2,7 +2,8 @@
 //  OnboardingView.swift
 //  CardPick
 //
-//  First-launch flow: three intro pages, choose your cards, then a confirmation.
+//  First-launch flow: three intro pages, choose your cards, a quick setup for
+//  cards with special rules (only when needed), then a confirmation.
 //
 
 import SwiftData
@@ -15,6 +16,7 @@ struct OnboardingView: View {
     private enum Stage {
         case intro
         case selectCards
+        case quickSetup
         case allSet
     }
 
@@ -38,6 +40,9 @@ struct OnboardingView: View {
                     .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .leading).combined(with: .opacity)))
             case .selectCards:
                 selectCards
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+            case .quickSetup:
+                quickSetup
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             case .allSet:
                 AllSetView(cards: selectedCards, onContinue: onFinish)
@@ -129,7 +134,65 @@ struct OnboardingView: View {
                            catalogOrder: catalog.cards.map(\.id),
                            existing: ownedCards,
                            in: modelContext)
-        stage = .allSet
+        stage = selectedCards.contains(where: \.hasSettings) ? .quickSetup : .allSet
+    }
+
+    // MARK: - Quick setup
+
+    /// Selected cards whose rewards depend on a setting, paired with the saved wallet entry.
+    private var cardsNeedingSetup: [(card: CardProduct, owned: OwnedCard)] {
+        selectedCards.filter(\.hasSettings).compactMap { card in
+            ownedCards.first { $0.cardID == card.id }.map { (card, $0) }
+        }
+    }
+
+    private var quickSetup: some View {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            Button {
+                stage = .selectCards
+            } label: {
+                Label("Back", systemImage: "chevron.left")
+                    .font(.body.weight(.semibold))
+            }
+            .foregroundStyle(Theme.accent)
+
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text("Quick setup")
+                    .font(.largeTitle.bold())
+                    .foregroundStyle(Theme.textPrimary)
+                Text("These cards earn differently depending on your choices. You can change this later in Wallet.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+
+            ScrollView {
+                VStack(spacing: Spacing.l) {
+                    ForEach(cardsNeedingSetup, id: \.card.id) { item in
+                        VStack(alignment: .leading, spacing: Spacing.m) {
+                            HStack(spacing: Spacing.m) {
+                                CardArtView(name: item.card.name, network: item.card.network,
+                                            style: item.card.art, showsShadow: false)
+                                    .frame(width: 56)
+                                    .accessibilityHidden(true)
+                                Text(item.card.fullName)
+                                    .font(.headline)
+                                    .foregroundStyle(Theme.textPrimary)
+                            }
+                            CardSettingsView(card: item.card, owned: item.owned)
+                        }
+                        .surfaceCard()
+                    }
+                }
+            }
+
+            Button("Continue") {
+                stage = .allSet
+            }
+            .buttonStyle(.primary)
+            .padding(.bottom, Spacing.s)
+        }
+        .padding(.horizontal, Spacing.screen)
+        .padding(.top, Spacing.s)
     }
 }
 

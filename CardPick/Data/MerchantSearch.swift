@@ -3,7 +3,9 @@
 //  CardPick
 //
 //  Fast, forgiving search over the bundled merchant list. It ignores case,
-//  accents and punctuation, so "trader joes" finds "Trader Joe's".
+//  accents and punctuation, so "trader joes" finds "Trader Joe's". It also
+//  checks each merchant's aliases ("TJ", "Mickey D's") and tolerates small
+//  typos ("chipolte" finds Chipotle).
 //
 
 import Foundation
@@ -56,6 +58,39 @@ enum MerchantSearch {
         if compactCandidate.hasPrefix(compactQuery) { return 2 }
 
         if candidate.contains(query) { return 3 }
+
+        // Small typos: allow one wrong letter in short queries, two in longer ones.
+        let allowedTypos = compactQuery.count >= 8 ? 2 : (compactQuery.count >= 4 ? 1 : 0)
+        guard allowedTypos > 0 else { return nil }
+        let words = candidate.split(separator: " ").map(String.init) + [compactCandidate]
+        for word in words {
+            let start = String(word.prefix(compactQuery.count))
+            if editDistance(start, compactQuery) <= allowedTypos {
+                return 4
+            }
+        }
         return nil
+    }
+
+    /// The number of single-letter insertions, deletions, substitutions or swaps of
+    /// two neighboring letters needed to turn one string into the other
+    /// (the "optimal string alignment" version of Levenshtein distance).
+    static func editDistance(_ lhs: String, _ rhs: String) -> Int {
+        let a = Array(lhs), b = Array(rhs)
+        if a.isEmpty { return b.count }
+        if b.isEmpty { return a.count }
+        var d = Array(repeating: Array(repeating: 0, count: b.count + 1), count: a.count + 1)
+        for i in 0...a.count { d[i][0] = i }
+        for j in 0...b.count { d[0][j] = j }
+        for i in 1...a.count {
+            for j in 1...b.count {
+                let cost = a[i - 1] == b[j - 1] ? 0 : 1
+                d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] {
+                    d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+                }
+            }
+        }
+        return d[a.count][b.count]
     }
 }

@@ -44,7 +44,7 @@ struct CardRow<Trailing: View>: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .strokeBorder(Theme.border, lineWidth: 1)
+                .strokeBorder(Theme.graphiteBorder, lineWidth: 1)
         )
     }
 }

@@ -1,7 +1,7 @@
 {
-  "catalogVersion": "0.1-prototype",
-  "dataStatus": "prototype",
-  "notice": "PROTOTYPE DATA for UI development only. Reward rates, caps and descriptions are unverified placeholders based on the developer's general knowledge. They will be replaced with values verified against official issuer websites (with source URLs and verification dates) in Phase B. Do not rely on these values.",
+  "catalogVersion": "1.0",
+  "dataStatus": "verified",
+  "notice": "Reward rates, fees and rules were checked against each issuer's official website on December 15, 2026. Issuers change terms often, and introductory offers are shown separately and never used in recommendations. Estimates are not guaranteed.",
   "cards": [
     {
       "id": "chase-freedom-unlimited",
@@ -10,26 +10,51 @@
       "network": "visa",
       "annualFee": 0,
       "program": {
-        "kind": "points",
-        "name": "Chase Ultimate Rewards",
-        "centsPerPoint": 1.0,
-        "valuationNote": "Points valued at 1¢ each, Chase's cash-back redemption value."
+        "kind": "cashBack",
+        "name": "Cash Back rewards",
+        "centsPerPoint": 1,
+        "valuationNote": "Chase tracks this card's cash back as points: 100 points = $1."
       },
       "baseRate": 1.5,
-      "baseRateDescription": "1.5x points on all other purchases",
+      "baseRateDescription": "1.5% cash back on all other purchases",
       "rules": [
-        { "id": "cfu-dining", "title": "3x points on dining", "rate": 3, "categories": ["dining"] },
-        { "id": "cfu-drugstores", "title": "3x points at drugstores", "rate": 3, "categories": ["drugstores"] }
+        {
+          "id": "cfu-dining",
+          "title": "3% cash back on dining at restaurants, including takeout and eligible delivery",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "cfu-drugstores",
+          "title": "3% cash back at drugstores",
+          "rate": 3,
+          "categories": [
+            "drugstores"
+          ]
+        }
+      ],
+      "introOffers": [
+        "$200 bonus after you spend $500 on purchases in the first 3 months",
+        "0% intro APR for 15 months on purchases and balance transfers, then 18.49%–27.99% variable APR"
       ],
       "benefits": [
-        "No annual fee (prototype value)",
-        "Points can be redeemed for cash back"
+        "5% cash back on travel purchased through Chase Travel (not modeled for merchant purchases)",
+        "Cash back doesn't expire while the account is open, with no minimum to redeem",
+        "6 months of complimentary DashPass when activated by December 31, 2029 (then billed monthly)"
       ],
       "restrictions": [
-        "Travel booked through Chase Travel is not modeled in the prototype"
+        "Balance transfers, cash advances, cash-like transactions, gambling and fees don't earn rewards",
+        "Purchases through some third-party wallets or payment processors may not earn bonus categories",
+        "Using points at checkout (Amazon or PayPal) is worth $0.008 per point, less than cash back"
       ],
       "art": {
-        "gradient": ["#163A70", "#2563B0", "#4F8FD8"],
+        "gradient": [
+          "#163A70",
+          "#2563B0",
+          "#4F8FD8"
+        ],
         "pattern": "waves",
         "patternColor": "#FFFFFF",
         "patternOpacity": 0.14,
@@ -40,9 +65,21 @@
         "namePlacement": "bottom"
       },
       "sources": [
-        { "title": "Chase Freedom Unlimited (to be verified)", "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited" }
+        {
+          "title": "Chase Freedom Unlimited",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+        },
+        {
+          "title": "Chase rewards category definitions",
+          "url": "https://www.chase.com/personal/credit-cards/rewards-category-faq"
+        },
+        {
+          "title": "Chase Visa credit cards",
+          "url": "https://creditcards.chase.com/visa-credit-cards"
+        }
       ],
-      "dataStatus": "prototype"
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
     },
     {
       "id": "amex-blue-cash-everyday",
@@ -50,47 +87,85 @@
       "issuer": "American Express",
       "network": "amex",
       "annualFee": 0,
+      "foreignTransactionFee": "2.7% of each transaction",
       "program": {
         "kind": "cashBack",
         "name": "Reward Dollars",
-        "centsPerPoint": 1.0,
-        "valuationNote": "Cash back earned as Reward Dollars."
+        "centsPerPoint": 1,
+        "valuationNote": "Redeemable as a statement credit, a deposit to an American Express savings account, or at Amazon.com checkout."
       },
       "baseRate": 1,
-      "baseRateDescription": "1% cash back on other purchases",
+      "baseRateDescription": "1% cash back on other eligible purchases",
       "rules": [
         {
           "id": "bce-supermarkets",
           "title": "3% cash back at U.S. supermarkets",
           "rate": 3,
-          "categories": ["groceries"],
-          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+          "categories": [
+            "groceries"
+          ],
+          "cap": {
+            "amount": 6000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
         },
         {
           "id": "bce-online-retail",
           "title": "3% cash back on U.S. online retail purchases",
           "rate": 3,
-          "categories": ["onlineShopping", "superstore"],
-          "channels": ["online"],
-          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+          "categories": [
+            "onlineShopping",
+            "superstore",
+            "warehouseClub",
+            "departmentStore",
+            "homeImprovement",
+            "shopping",
+            "drugstores"
+          ],
+          "channels": [
+            "online"
+          ],
+          "cap": {
+            "amount": 6000,
+            "period": "year",
+            "rateAfterCap": 1
+          },
+          "conditionNote": "Amex's full definition of online retail couldn't be loaded, so CardPick only counts online purchases of goods"
         },
         {
           "id": "bce-gas",
           "title": "3% cash back at U.S. gas stations",
           "rate": 3,
-          "categories": ["gas"],
-          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+          "categories": [
+            "gas"
+          ],
+          "cap": {
+            "amount": 6000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
         }
       ],
+      "introOffers": [
+        "Welcome offer as high as $200 cash back after you spend $2,000 in the first 6 months (offers vary)",
+        "0% intro APR for 15 months on purchases and balance transfers, then 19.99%–28.99% variable APR"
+      ],
       "benefits": [
-        "No annual fee (prototype value)"
+        "$84 Disney Streaming Credit: up to $7 back each month on a Disney+, Hulu or ESPN subscription bought on their U.S. websites (enrollment required)",
+        "Reward Dollars can be redeemed as a statement credit, a deposit to an American Express savings account, or at Amazon.com checkout"
       ],
       "restrictions": [
-        "Bonus categories are capped per year, then 1% (prototype value)",
-        "Superstores and warehouse clubs usually do not count as supermarkets"
+        "Each 3% category is limited to $6,000 in purchases per year, then 1%",
+        "Only U.S. supermarkets, U.S. online retail and U.S. gas stations earn 3%",
+        "Some merchants, especially small businesses, may not accept American Express"
       ],
       "art": {
-        "gradient": ["#C6E1F6", "#8CC0EA", "#5A97D0"],
+        "gradient": [
+          "#C6E1F6",
+          "#8CC0EA",
+          "#5A97D0"
+        ],
         "pattern": "pinstripes",
         "patternColor": "#FFFFFF",
         "patternOpacity": 0.28,
@@ -101,9 +176,366 @@
         "namePlacement": "top"
       },
       "sources": [
-        { "title": "Amex Blue Cash Everyday (to be verified)", "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/" }
+        {
+          "title": "American Express Blue Cash Everyday",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/"
+        }
       ],
-      "dataStatus": "prototype"
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "capital-one-quicksilver",
+      "name": "Quicksilver",
+      "issuer": "Capital One",
+      "network": "mastercard",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1.5,
+      "baseRateDescription": "1.5% cash back on every purchase",
+      "rules": [],
+      "introOffers": [
+        "$200 cash bonus after you spend $500 on purchases in the first 3 months",
+        "0% intro APR for 15 months on purchases and balance transfers, then 18.74%–28.74% variable APR"
+      ],
+      "benefits": [
+        "5% cash back on hotels, vacation rentals and rental cars booked through Capital One Travel",
+        "5% cash back on tickets bought through Capital One Entertainment",
+        "Rewards don't expire for the life of the account; redeem any amount",
+        "Complimentary Hertz Five Star status (enrollment required)"
+      ],
+      "restrictions": [
+        "The 5% travel and entertainment rates only apply to bookings through Capital One's own platforms"
+      ],
+      "art": {
+        "gradient": [
+          "#3B4148",
+          "#7C858F",
+          "#C2C9D0"
+        ],
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.22,
+        "foreground": "#F4F6F8",
+        "issuerWordmark": "CAPITAL ONE",
+        "issuerStyle": "lightSans",
+        "nameStyle": "wideCaps",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Capital One Quicksilver",
+          "url": "https://www.capitalone.com/credit-cards/quicksilver/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "bofa-customized-cash",
+      "name": "Customized Cash Rewards",
+      "issuer": "Bank of America",
+      "network": "visa",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash rewards",
+        "centsPerPoint": 1,
+        "valuationNote": "Redeem as a statement credit or bank deposit with no minimum."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on all other purchases",
+      "choices": [
+        {
+          "id": "gas",
+          "title": "Gas & EV charging stations"
+        },
+        {
+          "id": "online",
+          "title": "Online shopping"
+        },
+        {
+          "id": "dining",
+          "title": "Dining"
+        },
+        {
+          "id": "travel",
+          "title": "Travel"
+        },
+        {
+          "id": "drugstores",
+          "title": "Drug stores & pharmacies"
+        },
+        {
+          "id": "home",
+          "title": "Home improvement & furnishings"
+        }
+      ],
+      "defaultChoiceID": "gas",
+      "rules": [
+        {
+          "id": "bofa-grocery",
+          "title": "2% cash back at grocery stores and wholesale clubs",
+          "rate": 2,
+          "categories": [
+            "groceries",
+            "warehouseClub"
+          ],
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with your 3% choice category"
+          }
+        },
+        {
+          "id": "bofa-gas",
+          "title": "3% cash back in your choice category: gas & EV charging",
+          "rate": 3,
+          "categories": [
+            "gas",
+            "evCharging"
+          ],
+          "choiceID": "gas",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          }
+        },
+        {
+          "id": "bofa-online",
+          "title": "3% cash back in your choice category: online shopping",
+          "rate": 3,
+          "categories": [],
+          "appliesToAllCategories": true,
+          "excludedCategories": [
+            "utilities"
+          ],
+          "channels": [
+            "online"
+          ],
+          "choiceID": "online",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          },
+          "conditionNote": "Some online payments don't count, such as doctors, government services, insurance, schools and some utilities"
+        },
+        {
+          "id": "bofa-dining",
+          "title": "3% cash back in your choice category: dining",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ],
+          "choiceID": "dining",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          }
+        },
+        {
+          "id": "bofa-travel",
+          "title": "3% cash back in your choice category: travel",
+          "rate": 3,
+          "categories": [
+            "travel",
+            "transit"
+          ],
+          "choiceID": "travel",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          }
+        },
+        {
+          "id": "bofa-drugstores",
+          "title": "3% cash back in your choice category: drug stores",
+          "rate": 3,
+          "categories": [
+            "drugstores"
+          ],
+          "choiceID": "drugstores",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          }
+        },
+        {
+          "id": "bofa-home",
+          "title": "3% cash back in your choice category: home improvement & furnishings",
+          "rate": 3,
+          "categories": [
+            "homeImprovement"
+          ],
+          "choiceID": "home",
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with grocery stores and wholesale clubs"
+          }
+        }
+      ],
+      "introOffers": [
+        "First year only: an extra 3% in your choice category (6% total), within the same quarterly limit",
+        "$200 online bonus after $1,000 in purchases in the first 90 days",
+        "0% intro APR for 15 billing cycles on purchases (and balance transfers in the first 60 days), then 17.74%–27.74% variable APR"
+      ],
+      "benefits": [
+        "Change your 3% category once each calendar month in Online or Mobile Banking",
+        "Cash rewards don't expire while the account is open",
+        "BofA Rewards members can earn a bonus on every purchase (not included in CardPick's estimates)"
+      ],
+      "restrictions": [
+        "The 2% and 3% categories share a $2,500 quarterly limit, then 1%",
+        "Superstores and small stores that sell groceries (like drug stores) don't count as grocery stores",
+        "Online shopping only counts purchases made on a website or app, not in store"
+      ],
+      "art": {
+        "gradient": [
+          "#4A0710",
+          "#8E1222",
+          "#C8102E"
+        ],
+        "pattern": "diagonalBands",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.1,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "BANK OF AMERICA",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Bank of America Customized Cash Rewards",
+          "url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/"
+        },
+        {
+          "title": "Customized Cash categories and exclusions",
+          "url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/cash-back-category-choices/"
+        },
+        {
+          "title": "Customized Cash terms and conditions",
+          "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079537&productoffercode=8H&locale=en_US"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "discover-it-cash-back",
+      "name": "it Cash Back",
+      "issuer": "Discover",
+      "network": "discover",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cashback Bonus",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on all other purchases",
+      "rules": [],
+      "rotating": {
+        "rate": 5,
+        "cap": {
+          "amount": 1500,
+          "period": "quarter",
+          "rateAfterCap": 1
+        },
+        "requiresActivation": true,
+        "upcomingNote": "Discover announces each quarter's categories about a month ahead.",
+        "periods": [
+          {
+            "id": "2026-q4",
+            "title": "Oct–Dec 2026",
+            "start": "2026-10-01",
+            "end": "2026-12-31",
+            "categoryTitle": "Restaurants, Entertainment and Utilities",
+            "categories": [
+              "dining",
+              "entertainment",
+              "utilities"
+            ],
+            "note": "Restaurants inside hotels or stores and bakeries may not qualify. Streaming subscriptions don't count as entertainment. Utility bills must be paid online or by phone."
+          },
+          {
+            "id": "2027-q1",
+            "title": "Jan–Mar 2027",
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "categoryTitle": "Grocery Stores, Home Improvement Stores and Department Stores",
+            "categories": [
+              "groceries",
+              "homeImprovement",
+              "departmentStore"
+            ],
+            "excludedMerchantIDs": [
+              "walmart",
+              "target"
+            ],
+            "note": "Walmart and Target don't qualify. Wholesale clubs and discount stores may not qualify."
+          }
+        ]
+      },
+      "introOffers": [
+        "Cashback Match: Discover matches all the cash back you earn in your first year",
+        "$200 bonus statement credit after you spend $500 in the first 3 months",
+        "0% intro APR for 15 months on purchases and balance transfers, then 18.74%–28.74% variable APR"
+      ],
+      "benefits": [
+        "5% on rotating quarterly categories (up to $1,500 in purchases each quarter) when you activate",
+        "Cashback Bonus can be redeemed in any amount"
+      ],
+      "restrictions": [
+        "You must activate each quarter to earn 5%",
+        "The 5% categories apply to U.S. merchants only",
+        "Not every merchant accepts Discover"
+      ],
+      "art": {
+        "gradient": [
+          "#1C1F24",
+          "#2C2F35",
+          "#3A3D44"
+        ],
+        "pattern": "dots",
+        "patternColor": "#F58220",
+        "patternOpacity": 0.3,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "DISCOVER",
+        "issuerStyle": "boldSans",
+        "nameStyle": "lightSans",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Discover it Cash Back",
+          "url": "https://www.discover.com/credit-cards/cash-back/it-card.html"
+        },
+        {
+          "title": "Discover 5% Cashback Bonus calendar",
+          "url": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
     },
     {
       "id": "wells-fargo-active-cash",
@@ -114,18 +546,30 @@
       "program": {
         "kind": "cashBack",
         "name": "Cash rewards",
-        "centsPerPoint": 1.0
+        "centsPerPoint": 1
       },
       "baseRate": 2,
-      "baseRateDescription": "2% cash rewards on all purchases",
+      "baseRateDescription": "Unlimited 2% cash rewards on purchases",
       "rules": [],
-      "benefits": [
-        "No annual fee (prototype value)",
-        "Flat rate, no categories to track"
+      "introOffers": [
+        "$100 cash rewards bonus after you spend $500 in the first 3 months",
+        "0% intro APR for 12 months on purchases and qualifying balance transfers, then 18.99%, 24.99% or 28.99% variable APR"
       ],
-      "restrictions": [],
+      "benefits": [
+        "No categories to track and no activation needed",
+        "Cash rewards don't expire while the account is open",
+        "Cellular telephone protection and auto rental collision damage waiver",
+        "Visa Signature Concierge and Luxury Hotel Collection"
+      ],
+      "restrictions": [
+        "Rewards are earned on net purchases only"
+      ],
       "art": {
-        "gradient": ["#5E0B16", "#A3192A", "#D9443F"],
+        "gradient": [
+          "#5E0B16",
+          "#A3192A",
+          "#D9443F"
+        ],
         "pattern": "concentricCircles",
         "patternColor": "#FFD9B0",
         "patternOpacity": 0.18,
@@ -136,9 +580,483 @@
         "namePlacement": "bottom"
       },
       "sources": [
-        { "title": "Wells Fargo Active Cash (to be verified)", "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/" }
+        {
+          "title": "Wells Fargo Active Cash",
+          "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/"
+        }
       ],
-      "dataStatus": "prototype"
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "capital-one-savor",
+      "name": "Savor",
+      "issuer": "Capital One",
+      "network": "mastercard",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on all other purchases",
+      "rules": [
+        {
+          "id": "savor-grocery",
+          "title": "3% cash back at grocery stores",
+          "rate": 3,
+          "categories": [
+            "groceries"
+          ],
+          "conditionNote": "Superstores like Walmart and Target are excluded"
+        },
+        {
+          "id": "savor-dining",
+          "title": "3% cash back on dining",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "savor-entertainment",
+          "title": "3% cash back on entertainment",
+          "rate": 3,
+          "categories": [
+            "entertainment"
+          ],
+          "conditionNote": "Covers tickets at theaters, live events and attractions; golf, collegiate sports and memberships are excluded"
+        },
+        {
+          "id": "savor-streaming",
+          "title": "3% cash back on popular streaming services",
+          "rate": 3,
+          "categories": [
+            "streaming"
+          ],
+          "excludedMerchantIDs": [
+            "prime-video"
+          ],
+          "conditionNote": "Eligible services only; Prime Video, audiobooks and fitness programming are excluded"
+        }
+      ],
+      "introOffers": [
+        "$200 cash bonus after you spend $500 on purchases in the first 3 months",
+        "0% intro APR for 12 months on purchases and balance transfers, then 18.74%–28.74% variable APR"
+      ],
+      "benefits": [
+        "8% cash back on tickets bought through Capital One Entertainment",
+        "5% cash back on hotels, vacation rentals and rental cars booked through Capital One Travel",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "Superstores like Walmart and Target don't count as grocery stores",
+        "Cable, digital streaming and membership services don't count as entertainment"
+      ],
+      "art": {
+        "gradient": [
+          "#2B1A14",
+          "#5C3626",
+          "#9A5B3C"
+        ],
+        "pattern": "facets",
+        "patternColor": "#F2C9A6",
+        "patternOpacity": 0.16,
+        "foreground": "#FBEDE2",
+        "issuerWordmark": "CAPITAL ONE",
+        "issuerStyle": "lightSans",
+        "nameStyle": "wideCaps",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Capital One Savor",
+          "url": "https://www.capitalone.com/credit-cards/savor/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "amazon-prime-visa",
+      "name": "Prime Visa",
+      "issuer": "Chase",
+      "network": "visa",
+      "annualFee": 0,
+      "annualFeeNote": "Requires an eligible Amazon Prime membership for 5% back",
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "% back rewards",
+        "centsPerPoint": 1,
+        "valuationNote": "Chase tracks this card's rewards as points: 1 point = 1 cent."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% back on all other purchases",
+      "membership": {
+        "name": "Amazon Prime",
+        "affectsRewards": true,
+        "note": "With an eligible Prime membership you earn 5% at Amazon.com and Whole Foods Market; without it, 3%."
+      },
+      "rules": [
+        {
+          "id": "prime-amazon",
+          "title": "5% back at Amazon.com, Prime Video and Whole Foods Market with Prime",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "amazon",
+            "amazon-fresh",
+            "whole-foods",
+            "prime-video"
+          ],
+          "requiresMembership": true,
+          "rateWithoutMembership": 3
+        },
+        {
+          "id": "prime-gas",
+          "title": "2% back at gas stations",
+          "rate": 2,
+          "categories": [
+            "gas"
+          ]
+        },
+        {
+          "id": "prime-dining",
+          "title": "2% back at restaurants",
+          "rate": 2,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "prime-transit",
+          "title": "2% back on local transit and commuting, including rideshare",
+          "rate": 2,
+          "categories": [
+            "transit"
+          ]
+        }
+      ],
+      "introOffers": [
+        "Limited time: $150 Amazon Gift Card on approval for Prime members"
+      ],
+      "benefits": [
+        "5% back on Chase Travel purchases with Prime (3% without)",
+        "Prime Card Bonus: 10% or more back on rotating items at Amazon.com (limited-time offers, not modeled)",
+        "No foreign transaction fees",
+        "Points don't expire while the account is open"
+      ],
+      "restrictions": [
+        "Amazon Pay purchases on other sites, international Amazon sites and Whole Foods orders through Instacart or Shipt don't earn 5%",
+        "The 5% rate needs an eligible Prime membership; otherwise 3%"
+      ],
+      "art": {
+        "gradient": [
+          "#0B1A2E",
+          "#13304F",
+          "#1D4E7A"
+        ],
+        "pattern": "waves",
+        "patternColor": "#7FD3FF",
+        "patternOpacity": 0.14,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "prime",
+        "issuerStyle": "boldSans",
+        "nameStyle": "lightSans",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Prime Visa (Chase)",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards"
+        },
+        {
+          "title": "Chase rewards category definitions",
+          "url": "https://www.chase.com/personal/credit-cards/rewards-category-faq"
+        },
+        {
+          "title": "Chase Visa credit cards",
+          "url": "https://creditcards.chase.com/visa-credit-cards"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "costco-anywhere-visa",
+      "name": "Costco Anywhere Visa",
+      "issuer": "Citi",
+      "network": "visa",
+      "annualFee": 0,
+      "annualFeeNote": "No annual fee with a paid Costco membership",
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "Costco cash back",
+        "centsPerPoint": 1,
+        "valuationNote": "Paid once a year as a reward certificate, redeemable for cash or merchandise at U.S. Costco warehouses."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on all other purchases",
+      "membership": {
+        "name": "Costco membership",
+        "affectsRewards": false,
+        "note": "You need a current Costco membership to apply. The card doubles as your membership card."
+      },
+      "rules": [
+        {
+          "id": "costco-gas-costco",
+          "title": "5% cash back on gas at Costco",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "costco-gas"
+          ],
+          "cap": {
+            "amount": 7000,
+            "period": "year",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with other gas and EV charging"
+          }
+        },
+        {
+          "id": "costco-gas",
+          "title": "4% cash back on other eligible gas and EV charging",
+          "rate": 4,
+          "categories": [
+            "gas",
+            "evCharging"
+          ],
+          "cap": {
+            "amount": 7000,
+            "period": "year",
+            "rateAfterCap": 1,
+            "sharedWith": "combined with gas at Costco"
+          }
+        },
+        {
+          "id": "costco-dining",
+          "title": "3% cash back at restaurants",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ],
+          "conditionNote": "Certain bakeries and department store restaurants earn 1%"
+        },
+        {
+          "id": "costco-travel",
+          "title": "3% cash back on eligible travel, including Costco Travel",
+          "rate": 3,
+          "categories": [
+            "travel"
+          ],
+          "conditionNote": "Airfare, hotels, car rentals, travel agencies and cruises; timeshares, campgrounds, B&Bs and train travel earn 1%"
+        },
+        {
+          "id": "costco-costco",
+          "title": "2% cash back at Costco and Costco.com",
+          "rate": 2,
+          "categories": [],
+          "merchantIDs": [
+            "costco"
+          ]
+        }
+      ],
+      "introOffers": [],
+      "benefits": [
+        "Cash back arrives as an annual reward certificate after the February statement",
+        "No foreign transaction fees",
+        "Damage & Theft Purchase Protection, Worldwide Car Rental Insurance and roadside dispatch"
+      ],
+      "restrictions": [
+        "Requires an active Costco membership",
+        "Reward certificates must be redeemed in one transaction at a U.S. Costco warehouse by December 31",
+        "Train and commuter travel, campgrounds and timeshares earn only 1%"
+      ],
+      "art": {
+        "gradient": [
+          "#9AA3AD",
+          "#D5DADF",
+          "#F2F4F6"
+        ],
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.35,
+        "foreground": "#1B2A44",
+        "issuerWordmark": "citi",
+        "issuerStyle": "boldSans",
+        "nameStyle": "boldSans",
+        "namePlacement": "top"
+      },
+      "sources": [
+        {
+          "title": "Costco Anywhere Visa Card by Citi",
+          "url": "https://www.citi.com/credit-cards/costco-anywhere-visa-card"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "chase-sapphire-preferred",
+      "name": "Sapphire Preferred",
+      "issuer": "Chase",
+      "network": "visa",
+      "annualFee": 95,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Chase Ultimate Rewards points",
+        "centsPerPoint": 1.0,
+        "valuationNote": "Valued at 1 cent per point, Chase's cash redemption value. Travel transfers can be worth more, but CardPick uses the conservative cash value."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on all other purchases",
+      "rules": [
+        {
+          "id": "csp-dining",
+          "title": "3x points on dining, including takeout and eligible delivery",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "csp-gas",
+          "title": "3x points at gas stations and EV charging",
+          "rate": 3,
+          "categories": [
+            "gas",
+            "evCharging"
+          ]
+        },
+        {
+          "id": "csp-streaming",
+          "title": "3x points on top streaming services",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "apple-music",
+            "apple-tv",
+            "disney-plus",
+            "espn-plus",
+            "fubo",
+            "max",
+            "hulu",
+            "netflix",
+            "pandora",
+            "paramount-plus",
+            "peacock",
+            "siriusxm",
+            "sling",
+            "spotify",
+            "youtube-premium",
+            "youtube-tv"
+          ],
+          "conditionNote": "Only services on Chase's list of top streaming services earn 3x"
+        },
+        {
+          "id": "csp-online-grocery",
+          "title": "3x points on online grocery orders",
+          "rate": 3,
+          "categories": [
+            "groceries"
+          ],
+          "channels": [
+            "online"
+          ],
+          "excludedMerchantIDs": [
+            "walmart",
+            "target",
+            "costco",
+            "sams-club"
+          ],
+          "conditionNote": "Online pickup or delivery orders only; Target, Walmart and wholesale clubs are excluded"
+        },
+        {
+          "id": "csp-vacation-homes",
+          "title": "3x points on vacation homes at top brands",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "airbnb",
+            "vrbo"
+          ]
+        },
+        {
+          "id": "csp-travel",
+          "title": "2x points on other travel",
+          "rate": 2,
+          "categories": [
+            "travel",
+            "transit"
+          ]
+        },
+        {
+          "id": "csp-lyft",
+          "title": "5x points on Lyft rides",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "lyft"
+          ],
+          "validUntil": "2027-09-30"
+        }
+      ],
+      "introOffers": [
+        "75,000 bonus points after you spend $5,000 in the first 3 months"
+      ],
+      "benefits": [
+        "5x points on travel booked through Chase Travel",
+        "Up to $100 in statement credits each account year for hotels booked through Chase Travel",
+        "Up to $120 Global Entry, TSA PreCheck or NEXUS credit every four years",
+        "Complimentary DashPass when activated by December 31, 2029",
+        "A year of complimentary Apple TV when activated by December 31, 2026",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "$95 annual fee",
+        "Points are valued at their 1-cent cash value; other redemptions can be worth more or less",
+        "The first $100 of Chase Travel hotel purchases each year doesn't earn points"
+      ],
+      "art": {
+        "gradient": [
+          "#0A1A3A",
+          "#14306A",
+          "#244C94"
+        ],
+        "pattern": "facets",
+        "patternColor": "#9DB8E8",
+        "patternOpacity": 0.14,
+        "foreground": "#E8EEF8",
+        "issuerWordmark": "CHASE",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "serif",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        {
+          "title": "Chase Sapphire Preferred",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+        },
+        {
+          "title": "Sapphire Preferred rewards program agreement (rev. 04/13/2026)",
+          "url": "https://www.chase.com/sapphirepreferred/rewardsagreement"
+        },
+        {
+          "title": "Chase rewards category definitions",
+          "url": "https://www.chase.com/personal/credit-cards/rewards-category-faq"
+        },
+        {
+          "title": "Chase Visa credit cards",
+          "url": "https://creditcards.chase.com/visa-credit-cards"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-15"
     }
   ]
 }

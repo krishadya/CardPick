@@ -17,7 +17,7 @@ struct CardCatalogFile: Codable {
 
 struct MerchantCatalogFile: Codable {
     var catalogVersion: String
-    var dataStatus: DataStatus
+    /// Explains how merchant categories were chosen.
     var notice: String
     var merchants: [Merchant]
 }

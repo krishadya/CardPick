@@ -71,10 +71,55 @@ final class CardPickUITests: XCTestCase {
 
     func testAllTabsAreReachable() {
         let app = launchApp(skipOnboarding: true)
-        for tab in ["Wallet", "Explore", "History", "Pick"] {
+        for tab in ["Wallet", "Explore", "History"] {
             tap(app.tabBars.buttons[tab])
             XCTAssertTrue(app.navigationBars[tab].waitForExistence(timeout: 5), "\(tab) screen did not appear")
         }
+        // Pick shows the CardPick brand header instead of a navigation bar.
+        tap(app.tabBars.buttons["Pick"])
+        XCTAssertTrue(app.descendants(matching: .any)["brand-header"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings-button"].exists)
+    }
+
+    func testOnboardingQuickSetupForCardsWithRules() {
+        let app = launchApp()
+        goThroughIntro(app)
+        tap(app.buttons["card-option-amazon-prime-visa"])
+        tap(app.buttons["Continue · 1 selected"])
+
+        XCTAssertTrue(app.staticTexts["Quick setup"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["membership-toggle"].exists)
+        tap(app.buttons["Continue"])
+        XCTAssertTrue(app.staticTexts["You're all set"].waitForExistence(timeout: 5))
+    }
+
+    func testWalletLayoutToggle() {
+        let app = launchApp(skipOnboarding: true)
+        tap(app.tabBars.buttons["Explore"])
+        tap(app.buttons["explore-toggle-wells-fargo-active-cash"])
+        tap(app.tabBars.buttons["Wallet"])
+
+        let toggle = app.buttons["wallet-layout-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.label, "Show as list")
+        tap(toggle)
+        XCTAssertEqual(app.buttons["wallet-layout-toggle"].label, "Show as cards")
+    }
+
+    func testMoreCategoriesOpensResults() {
+        let app = launchApp(skipOnboarding: true)
+        addTwoCards(app)
+        tap(app.buttons["category-more"])
+        tap(app.buttons["more-entertainment"])
+        XCTAssertTrue(app.descendants(matching: .any)["best-card"].waitForExistence(timeout: 5))
+    }
+
+    func testMisspelledMerchantStillFound() {
+        let app = launchApp(skipOnboarding: true)
+        addTwoCards(app)
+        tap(app.textFields["merchant-search"])
+        app.textFields["merchant-search"].typeText("Mickey Ds")
+        XCTAssertTrue(app.buttons["merchant-mcdonalds"].waitForExistence(timeout: 5))
     }
 
     func testAddingCardFromExploreUpdatesWallet() {

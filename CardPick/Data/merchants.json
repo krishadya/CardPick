@@ -1,37 +1,2053 @@
 {
-  "catalogVersion": "0.1-prototype",
-  "dataStatus": "prototype",
-  "notice": "PROTOTYPE starter list of 17 merchants for UI development. Categories are typical classifications, not issuer-confirmed. Merchants whose classification is commonly inconsistent are marked mayVary. The full list of 100 merchants is built in Phase B.",
+  "catalogVersion": "1.0",
+  "notice": "A Bay Area-focused list of 178 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
   "merchants": [
-    { "id": "trader-joes", "name": "Trader Joe's", "aliases": ["TJ's", "Trader Joes", "TJs"], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "safeway", "name": "Safeway", "aliases": [], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "whole-foods", "name": "Whole Foods Market", "aliases": ["Whole Foods", "WFM"], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
     {
-      "id": "costco", "name": "Costco", "aliases": ["Costco Wholesale"], "category": "warehouseClub", "categoryConfidence": "typical", "onlineOnly": false,
-      "inStoreNetworks": ["visa"],
-      "note": "Costco warehouses in the U.S. accept Visa as their only credit card network."
+      "id": "trader-joes",
+      "name": "Trader Joe's",
+      "aliases": [
+        "TJ",
+        "TJs",
+        "TJ's",
+        "Trader Joes",
+        "Traders"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
     },
     {
-      "id": "target", "name": "Target", "aliases": [], "category": "superstore", "categoryConfidence": "mayVary", "onlineOnly": false,
-      "note": "Superstores are usually not classified as supermarkets, even when you buy groceries there."
+      "id": "safeway",
+      "name": "Safeway",
+      "aliases": [
+        "Safway",
+        "Safe way"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
     },
     {
-      "id": "walmart", "name": "Walmart", "aliases": ["Walmart Supercenter"], "category": "superstore", "categoryConfidence": "mayVary", "onlineOnly": false,
-      "note": "Superstores are usually not classified as supermarkets, even when you buy groceries there."
+      "id": "whole-foods",
+      "name": "Whole Foods Market",
+      "aliases": [
+        "Whole Foods",
+        "WFM",
+        "Whole Paycheck"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
     },
-    { "id": "chevron", "name": "Chevron", "aliases": [], "category": "gas", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "shell", "name": "Shell", "aliases": [], "category": "gas", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "in-n-out", "name": "In-N-Out Burger", "aliases": ["In N Out", "InNOut"], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "chipotle", "name": "Chipotle", "aliases": ["Chipotle Mexican Grill"], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "starbucks", "name": "Starbucks", "aliases": [], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "cvs", "name": "CVS Pharmacy", "aliases": ["CVS"], "category": "drugstores", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "walgreens", "name": "Walgreens", "aliases": [], "category": "drugstores", "categoryConfidence": "typical", "onlineOnly": false },
-    { "id": "amazon", "name": "Amazon", "aliases": ["Amazon.com", "AMZN"], "category": "onlineShopping", "categoryConfidence": "typical", "onlineOnly": true },
-    { "id": "netflix", "name": "Netflix", "aliases": [], "category": "streaming", "categoryConfidence": "typical", "onlineOnly": true },
     {
-      "id": "uber", "name": "Uber", "aliases": ["Uber rides"], "category": "transit", "categoryConfidence": "mayVary", "onlineOnly": true,
-      "note": "Rideshare may count as travel or transit depending on the card."
+      "id": "lucky",
+      "name": "Lucky",
+      "aliases": [
+        "Lucky Supermarkets",
+        "Lucky California"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
     },
-    { "id": "united-airlines", "name": "United Airlines", "aliases": ["United"], "category": "travel", "categoryConfidence": "typical", "onlineOnly": false }
+    {
+      "id": "sprouts",
+      "name": "Sprouts Farmers Market",
+      "aliases": [
+        "Sprouts"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "berkeley-bowl",
+      "name": "Berkeley Bowl",
+      "aliases": [
+        "The Bowl"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "rainbow-grocery",
+      "name": "Rainbow Grocery",
+      "aliases": [
+        "Rainbow"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "mollie-stones",
+      "name": "Mollie Stone's Markets",
+      "aliases": [
+        "Mollie Stones",
+        "Molly Stones"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "raleys",
+      "name": "Raley's",
+      "aliases": [
+        "Raleys"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "nob-hill",
+      "name": "Nob Hill Foods",
+      "aliases": [
+        "Nob Hill"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "bi-rite",
+      "name": "Bi-Rite Market",
+      "aliases": [
+        "Birite",
+        "Bi Rite"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "99-ranch",
+      "name": "99 Ranch Market",
+      "aliases": [
+        "99 Ranch",
+        "Ranch 99",
+        "Ninety Nine Ranch"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "h-mart",
+      "name": "H Mart",
+      "aliases": [
+        "HMart"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "grocery-outlet",
+      "name": "Grocery Outlet",
+      "aliases": [
+        "Grocery Outlet Bargain Market",
+        "GO"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "A discount grocer; some issuers may treat discount stores differently from supermarkets."
+    },
+    {
+      "id": "foodmaxx",
+      "name": "FoodMaxx",
+      "aliases": [
+        "Food Maxx"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "smart-and-final",
+      "name": "Smart & Final",
+      "aliases": [
+        "Smart and Final",
+        "Smart Final"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "A warehouse-style grocery store; some issuers may classify it as a wholesale club rather than a supermarket."
+    },
+    {
+      "id": "draegers",
+      "name": "Draeger's Market",
+      "aliases": [
+        "Draegers"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "andronicos",
+      "name": "Andronico's Community Markets",
+      "aliases": [
+        "Andronicos"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "instacart",
+      "name": "Instacart",
+      "aliases": [
+        "Insta cart"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Grocery delivery",
+      "note": "Delivery orders may be classified as grocery or as a delivery service, depending on the store and issuer."
+    },
+    {
+      "id": "amazon-fresh",
+      "name": "Amazon Fresh",
+      "aliases": [
+        "Fresh"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Grocery delivery",
+      "note": "Amazon Fresh orders are bought on Amazon.com; cards with Amazon-specific rewards treat them as Amazon purchases."
+    },
+    {
+      "id": "costco",
+      "name": "Costco",
+      "aliases": [
+        "Costco Wholesale",
+        "Cosco",
+        "Costco.com"
+      ],
+      "category": "warehouseClub",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Wholesale club",
+      "inStoreNetworks": [
+        "visa"
+      ],
+      "onlineNetworks": [
+        "visa",
+        "mastercard"
+      ],
+      "note": "Costco warehouses accept Visa as their only credit card network; Costco.com also accepts Mastercard."
+    },
+    {
+      "id": "costco-gas",
+      "name": "Costco Gasoline",
+      "aliases": [
+        "Costco Gas",
+        "Costco Fuel"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas",
+      "inStoreNetworks": [
+        "visa"
+      ],
+      "note": "Costco gas stations accept Visa as their only credit card network."
+    },
+    {
+      "id": "sams-club",
+      "name": "Sam's Club",
+      "aliases": [
+        "Sams Club",
+        "Sams"
+      ],
+      "category": "warehouseClub",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Wholesale club"
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "aliases": [
+        "Tarjay",
+        "Targit"
+      ],
+      "category": "superstore",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Superstore",
+      "note": "Superstores are usually excluded from grocery bonuses, even for food."
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "aliases": [
+        "Wal-Mart",
+        "Walmart Supercenter",
+        "Wally World"
+      ],
+      "category": "superstore",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Superstore",
+      "note": "Superstores are usually excluded from grocery bonuses, even for food."
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "aliases": [
+        "McDonalds",
+        "Mickey D's",
+        "Mickey Ds",
+        "McD",
+        "Maccas",
+        "Mcdonals"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "in-n-out",
+      "name": "In-N-Out Burger",
+      "aliases": [
+        "In N Out",
+        "Innout",
+        "In and Out"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "chipotle",
+      "name": "Chipotle",
+      "aliases": [
+        "Chipotle Mexican Grill",
+        "Chipolte"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "taco-bell",
+      "name": "Taco Bell",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "burger-king",
+      "name": "Burger King",
+      "aliases": [
+        "BK"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "wendys",
+      "name": "Wendy's",
+      "aliases": [
+        "Wendys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "chick-fil-a",
+      "name": "Chick-fil-A",
+      "aliases": [
+        "Chick fil a",
+        "Chikfila",
+        "CFA"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "panda-express",
+      "name": "Panda Express",
+      "aliases": [
+        "Panda"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "subway",
+      "name": "Subway",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "jack-in-the-box",
+      "name": "Jack in the Box",
+      "aliases": [
+        "Jack's",
+        "JITB"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "popeyes",
+      "name": "Popeyes",
+      "aliases": [
+        "Popeye's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "kfc",
+      "name": "KFC",
+      "aliases": [
+        "Kentucky Fried Chicken"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "five-guys",
+      "name": "Five Guys",
+      "aliases": [
+        "5 Guys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "shake-shack",
+      "name": "Shake Shack",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "wingstop",
+      "name": "Wingstop",
+      "aliases": [
+        "Wing Stop"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "el-pollo-loco",
+      "name": "El Pollo Loco",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "jollibee",
+      "name": "Jollibee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "super-duper",
+      "name": "Super Duper Burgers",
+      "aliases": [
+        "Super Duper"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "sweetgreen",
+      "name": "Sweetgreen",
+      "aliases": [
+        "Sweet green"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "mendocino-farms",
+      "name": "Mendocino Farms",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "cheesecake-factory",
+      "name": "The Cheesecake Factory",
+      "aliases": [
+        "Cheesecake Factory"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "olive-garden",
+      "name": "Olive Garden",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "ihop",
+      "name": "IHOP",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "dennys",
+      "name": "Denny's",
+      "aliases": [
+        "Dennys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's",
+      "aliases": [
+        "Dominos",
+        "Domino's Pizza"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "pizza-hut",
+      "name": "Pizza Hut",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "round-table",
+      "name": "Round Table Pizza",
+      "aliases": [
+        "Round Table"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "little-caesars",
+      "name": "Little Caesars",
+      "aliases": [
+        "Little Caesar's",
+        "Little Ceasars"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "tartine",
+      "name": "Tartine Bakery",
+      "aliases": [
+        "Tartine"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "aliases": [
+        "Sbux",
+        "Starbuck's",
+        "Starbuks",
+        "Starbies"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee",
+      "note": "Starbucks counters inside other stores, such as Target or Safeway, are charged as that store."
+    },
+    {
+      "id": "peets",
+      "name": "Peet's Coffee",
+      "aliases": [
+        "Peets",
+        "Peet's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "philz",
+      "name": "Philz Coffee",
+      "aliases": [
+        "Philz",
+        "Phils Coffee"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "blue-bottle",
+      "name": "Blue Bottle Coffee",
+      "aliases": [
+        "Blue Bottle"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "dunkin",
+      "name": "Dunkin'",
+      "aliases": [
+        "Dunkin Donuts",
+        "Dunkin"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "ritual-coffee",
+      "name": "Ritual Coffee Roasters",
+      "aliases": [
+        "Ritual"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "sightglass",
+      "name": "Sightglass Coffee",
+      "aliases": [
+        "Sight glass"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "boba-guys",
+      "name": "Boba Guys",
+      "aliases": [
+        "Bobaguys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "doordash",
+      "name": "DoorDash",
+      "aliases": [
+        "Door Dash",
+        "Dasher"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Food delivery",
+      "note": "Restaurant orders through delivery apps usually count as dining, but some purchases (such as grocery orders or memberships) may be classified differently."
+    },
+    {
+      "id": "uber-eats",
+      "name": "Uber Eats",
+      "aliases": [
+        "UberEats"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Food delivery",
+      "note": "Restaurant orders through delivery apps usually count as dining, but some purchases (such as grocery orders or memberships) may be classified differently."
+    },
+    {
+      "id": "grubhub",
+      "name": "Grubhub",
+      "aliases": [
+        "Grub hub",
+        "Seamless"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Food delivery",
+      "note": "Restaurant orders through delivery apps usually count as dining, but some purchases (such as grocery orders or memberships) may be classified differently."
+    },
+    {
+      "id": "chevron",
+      "name": "Chevron",
+      "aliases": [
+        "Chevron gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "aliases": [
+        "Shell gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "arco",
+      "name": "ARCO",
+      "aliases": [
+        "Arco ampm",
+        "ampm"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "76",
+      "name": "76",
+      "aliases": [
+        "Seventy Six",
+        "Union 76"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "valero",
+      "name": "Valero",
+      "aliases": [],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "tesla-supercharger",
+      "name": "Tesla Supercharger",
+      "aliases": [
+        "Supercharger",
+        "Tesla charging"
+      ],
+      "category": "evCharging",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "EV charging",
+      "note": "EV charging may be classified as gas, utilities or other, depending on the network and the issuer."
+    },
+    {
+      "id": "chargepoint",
+      "name": "ChargePoint",
+      "aliases": [
+        "Charge Point"
+      ],
+      "category": "evCharging",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "EV charging",
+      "note": "EV charging may be classified as gas, utilities or other, depending on the network and the issuer."
+    },
+    {
+      "id": "electrify-america",
+      "name": "Electrify America",
+      "aliases": [
+        "EA charging"
+      ],
+      "category": "evCharging",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "EV charging",
+      "note": "EV charging may be classified as gas, utilities or other, depending on the network and the issuer."
+    },
+    {
+      "id": "evgo",
+      "name": "EVgo",
+      "aliases": [
+        "EV go"
+      ],
+      "category": "evCharging",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "EV charging",
+      "note": "EV charging may be classified as gas, utilities or other, depending on the network and the issuer."
+    },
+    {
+      "id": "bart",
+      "name": "BART",
+      "aliases": [
+        "Bay Area Rapid Transit"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "muni",
+      "name": "Muni",
+      "aliases": [
+        "SFMTA",
+        "San Francisco Muni"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "caltrain",
+      "name": "Caltrain",
+      "aliases": [
+        "Cal train"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "clipper",
+      "name": "Clipper Card",
+      "aliases": [
+        "Clipper"
+      ],
+      "category": "transit",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Transit",
+      "note": "Clipper reloads are usually transit, but autoload and reloads through other apps or stores may be classified differently."
+    },
+    {
+      "id": "ac-transit",
+      "name": "AC Transit",
+      "aliases": [
+        "ACT"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "vta",
+      "name": "VTA",
+      "aliases": [
+        "Valley Transportation Authority",
+        "Santa Clara VTA"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "sf-bay-ferry",
+      "name": "San Francisco Bay Ferry",
+      "aliases": [
+        "SF Bay Ferry",
+        "Bay Ferry"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "golden-gate-transit",
+      "name": "Golden Gate Transit & Ferry",
+      "aliases": [
+        "Golden Gate Ferry",
+        "Golden Gate Transit"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Transit"
+    },
+    {
+      "id": "fastrak",
+      "name": "FasTrak",
+      "aliases": [
+        "Fastrack",
+        "Bridge toll",
+        "Bay Area tolls"
+      ],
+      "category": "transit",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Transit",
+      "note": "Tolls count as travel or transit for many issuers, but not all."
+    },
+    {
+      "id": "parkmobile",
+      "name": "ParkMobile",
+      "aliases": [
+        "Park Mobile"
+      ],
+      "category": "transit",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Transit",
+      "note": "Parking counts as travel or transit for many issuers, but not all."
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
+      "aliases": [
+        "Uber rides"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Rideshare",
+      "note": "For Uber Eats orders, search Uber Eats instead."
+    },
+    {
+      "id": "lyft",
+      "name": "Lyft",
+      "aliases": [
+        "Lift"
+      ],
+      "category": "transit",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Rideshare"
+    },
+    {
+      "id": "waymo",
+      "name": "Waymo",
+      "aliases": [
+        "Waymo One",
+        "Robotaxi"
+      ],
+      "category": "transit",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Rideshare",
+      "note": "A newer service; it may be classified as rideshare, taxi or other depending on the issuer."
+    },
+    {
+      "id": "zipcar",
+      "name": "Zipcar",
+      "aliases": [
+        "Zip car"
+      ],
+      "category": "travel",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Car sharing",
+      "note": "Car sharing may be treated as a car rental (travel) or excluded from travel and transit bonuses."
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "aliases": [
+        "Lime scooter",
+        "Lime bike"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Scooters & bikes",
+      "note": "Bike and scooter rentals are excluded from some issuers' transit categories."
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak",
+      "aliases": [
+        "Capitol Corridor"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Train"
+    },
+    {
+      "id": "united",
+      "name": "United Airlines",
+      "aliases": [
+        "United",
+        "UA"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "alaska-airlines",
+      "name": "Alaska Airlines",
+      "aliases": [
+        "Alaska"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "southwest",
+      "name": "Southwest Airlines",
+      "aliases": [
+        "Southwest",
+        "SWA"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "delta",
+      "name": "Delta Air Lines",
+      "aliases": [
+        "Delta"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "american-airlines",
+      "name": "American Airlines",
+      "aliases": [
+        "American",
+        "AA"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "jetblue",
+      "name": "JetBlue",
+      "aliases": [
+        "Jet Blue"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Airline"
+    },
+    {
+      "id": "marriott",
+      "name": "Marriott",
+      "aliases": [
+        "Marriot",
+        "Bonvoy"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Hotel"
+    },
+    {
+      "id": "hilton",
+      "name": "Hilton",
+      "aliases": [],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Hotel"
+    },
+    {
+      "id": "hyatt",
+      "name": "Hyatt",
+      "aliases": [],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Hotel"
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "aliases": [
+        "Air bnb",
+        "AirBnB"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Vacation rental"
+    },
+    {
+      "id": "vrbo",
+      "name": "Vrbo",
+      "aliases": [
+        "VRBO",
+        "HomeAway"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Vacation rental"
+    },
+    {
+      "id": "expedia",
+      "name": "Expedia",
+      "aliases": [],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Travel site"
+    },
+    {
+      "id": "booking-com",
+      "name": "Booking.com",
+      "aliases": [
+        "Booking"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Travel site"
+    },
+    {
+      "id": "hertz",
+      "name": "Hertz",
+      "aliases": [],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Car rental"
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise Rent-A-Car",
+      "aliases": [
+        "Enterprise"
+      ],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Car rental"
+    },
+    {
+      "id": "avis",
+      "name": "Avis",
+      "aliases": [],
+      "category": "travel",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Car rental"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "aliases": [
+        "Amazon.com",
+        "Amzn",
+        "Amazon Prime",
+        "Amazn"
+      ],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "aliases": [
+        "E bay"
+      ],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "aliases": [],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "temu",
+      "name": "Temu",
+      "aliases": [],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "shein",
+      "name": "Shein",
+      "aliases": [
+        "SHEIN"
+      ],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "chewy",
+      "name": "Chewy",
+      "aliases": [
+        "Chewy.com"
+      ],
+      "category": "onlineShopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Online store"
+    },
+    {
+      "id": "wayfair",
+      "name": "Wayfair",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Home furnishings"
+    },
+    {
+      "id": "best-buy",
+      "name": "Best Buy",
+      "aliases": [
+        "BestBuy",
+        "Geek Squad"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Electronics"
+    },
+    {
+      "id": "apple-store",
+      "name": "Apple Store",
+      "aliases": [
+        "Apple Retail",
+        "Apple.com"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Electronics",
+      "note": "For App Store, iCloud or Apple subscriptions, search Apple services instead."
+    },
+    {
+      "id": "central-computers",
+      "name": "Central Computers",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Electronics"
+    },
+    {
+      "id": "uniqlo",
+      "name": "Uniqlo",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "gap",
+      "name": "Gap",
+      "aliases": [
+        "The Gap"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "old-navy",
+      "name": "Old Navy",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "aliases": [
+        "Nike Store"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "rei",
+      "name": "REI",
+      "aliases": [
+        "REI Co-op"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Outdoor"
+    },
+    {
+      "id": "sephora",
+      "name": "Sephora",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Beauty"
+    },
+    {
+      "id": "ulta",
+      "name": "Ulta Beauty",
+      "aliases": [
+        "Ulta"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Beauty"
+    },
+    {
+      "id": "ross",
+      "name": "Ross Dress for Less",
+      "aliases": [
+        "Ross"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Off-price",
+      "note": "Off-price stores may be classified as department, clothing or discount stores."
+    },
+    {
+      "id": "tj-maxx",
+      "name": "T.J. Maxx",
+      "aliases": [
+        "TJ Maxx",
+        "TJMaxx"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Off-price",
+      "note": "Off-price stores may be classified as department, clothing or discount stores."
+    },
+    {
+      "id": "marshalls",
+      "name": "Marshalls",
+      "aliases": [
+        "Marshall's"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Off-price",
+      "note": "Off-price stores may be classified as department, clothing or discount stores."
+    },
+    {
+      "id": "macys",
+      "name": "Macy's",
+      "aliases": [
+        "Macys"
+      ],
+      "category": "departmentStore",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Department store"
+    },
+    {
+      "id": "nordstrom",
+      "name": "Nordstrom",
+      "aliases": [
+        "Nordstroms"
+      ],
+      "category": "departmentStore",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Department store"
+    },
+    {
+      "id": "nordstrom-rack",
+      "name": "Nordstrom Rack",
+      "aliases": [
+        "The Rack"
+      ],
+      "category": "departmentStore",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Department store",
+      "note": "Off-price stores may be classified as department, clothing or discount stores."
+    },
+    {
+      "id": "kohls",
+      "name": "Kohl's",
+      "aliases": [
+        "Kohls"
+      ],
+      "category": "departmentStore",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Department store"
+    },
+    {
+      "id": "bloomingdales",
+      "name": "Bloomingdale's",
+      "aliases": [
+        "Bloomingdales",
+        "Bloomies"
+      ],
+      "category": "departmentStore",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Department store"
+    },
+    {
+      "id": "home-depot",
+      "name": "The Home Depot",
+      "aliases": [
+        "Home Depot",
+        "HD"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "lowes",
+      "name": "Lowe's",
+      "aliases": [
+        "Lowes"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "ace-hardware",
+      "name": "Ace Hardware",
+      "aliases": [
+        "Ace"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "ikea",
+      "name": "IKEA",
+      "aliases": [
+        "Ikea"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "crate-and-barrel",
+      "name": "Crate & Barrel",
+      "aliases": [
+        "Crate and Barrel"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "pottery-barn",
+      "name": "Pottery Barn",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "williams-sonoma",
+      "name": "Williams Sonoma",
+      "aliases": [
+        "Williams-Sonoma"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "cvs",
+      "name": "CVS Pharmacy",
+      "aliases": [
+        "CVS"
+      ],
+      "category": "drugstores",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pharmacy",
+      "note": "CVS counters inside Target are charged as Target."
+    },
+    {
+      "id": "walgreens",
+      "name": "Walgreens",
+      "aliases": [
+        "Wallgreens",
+        "Walgreen's"
+      ],
+      "category": "drugstores",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pharmacy"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "aliases": [
+        "Netflx"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "aliases": [],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "disney-plus",
+      "name": "Disney+",
+      "aliases": [
+        "Disney Plus"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "aliases": [
+        "HBO Max",
+        "HBO"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "aliases": [
+        "Apple TV+",
+        "Apple TV Plus"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "apple-music",
+      "name": "Apple Music",
+      "aliases": [],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "aliases": [
+        "Spotfy"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "youtube-premium",
+      "name": "YouTube Premium",
+      "aliases": [
+        "YouTube Music",
+        "YT Premium"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "youtube-tv",
+      "name": "YouTube TV",
+      "aliases": [
+        "YTTV"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock",
+      "aliases": [],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "paramount-plus",
+      "name": "Paramount+",
+      "aliases": [
+        "Paramount Plus"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "espn-plus",
+      "name": "ESPN+",
+      "aliases": [
+        "ESPN Plus",
+        "ESPN"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "fubo",
+      "name": "Fubo",
+      "aliases": [
+        "FuboTV",
+        "Fubo TV"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "pandora",
+      "name": "Pandora",
+      "aliases": [],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "siriusxm",
+      "name": "SiriusXM",
+      "aliases": [
+        "Sirius",
+        "Sirius XM"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "sling",
+      "name": "Sling TV",
+      "aliases": [
+        "Sling"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "aliases": [
+        "Crunchy roll"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming"
+    },
+    {
+      "id": "prime-video",
+      "name": "Prime Video",
+      "aliases": [
+        "Amazon Prime Video",
+        "Amazon Video"
+      ],
+      "category": "streaming",
+      "categoryConfidence": "typical",
+      "onlineOnly": true,
+      "group": "Streaming",
+      "note": "Prime Video is billed by Amazon, so some cards treat it as an Amazon purchase."
+    },
+    {
+      "id": "amc",
+      "name": "AMC Theatres",
+      "aliases": [
+        "AMC",
+        "AMC Theaters"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "cinemark",
+      "name": "Cinemark",
+      "aliases": [
+        "Century Theatres",
+        "Century"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "alamo-drafthouse",
+      "name": "Alamo Drafthouse",
+      "aliases": [
+        "Alamo"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster",
+      "aliases": [
+        "Ticket master",
+        "Live Nation"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Tickets",
+      "note": "Ticket sellers and resale sites may be classified as entertainment or as general online retail."
+    },
+    {
+      "id": "stubhub",
+      "name": "StubHub",
+      "aliases": [
+        "Stub hub"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Tickets",
+      "note": "Ticket sellers and resale sites may be classified as entertainment or as general online retail."
+    },
+    {
+      "id": "exploratorium",
+      "name": "Exploratorium",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "cal-academy",
+      "name": "California Academy of Sciences",
+      "aliases": [
+        "Cal Academy",
+        "Academy of Sciences"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "sf-zoo",
+      "name": "San Francisco Zoo",
+      "aliases": [
+        "SF Zoo"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Zoo"
+    },
+    {
+      "id": "great-america",
+      "name": "California's Great America",
+      "aliases": [
+        "Great America"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Theme park"
+    },
+    {
+      "id": "six-flags",
+      "name": "Six Flags Discovery Kingdom",
+      "aliases": [
+        "Six Flags",
+        "Discovery Kingdom"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Theme park"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "aliases": [
+        "Anthropic",
+        "Claude Pro",
+        "Claude AI"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "AI subscription",
+      "note": "Software and AI subscriptions don't fit a standard bonus category; some online-shopping bonuses may or may not count them."
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "aliases": [
+        "OpenAI",
+        "ChatGPT Plus",
+        "Chat GPT"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "AI subscription",
+      "note": "Software and AI subscriptions don't fit a standard bonus category; some online-shopping bonuses may or may not count them."
+    },
+    {
+      "id": "apple-services",
+      "name": "Apple services",
+      "aliases": [
+        "App Store",
+        "iCloud",
+        "Apple One",
+        "iTunes"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Subscription",
+      "note": "Software and AI subscriptions don't fit a standard bonus category; some online-shopping bonuses may or may not count them."
+    },
+    {
+      "id": "google-one",
+      "name": "Google One",
+      "aliases": [
+        "Google Storage",
+        "Google Play"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Subscription",
+      "note": "Software and AI subscriptions don't fit a standard bonus category; some online-shopping bonuses may or may not count them."
+    },
+    {
+      "id": "microsoft-365",
+      "name": "Microsoft 365",
+      "aliases": [
+        "Office 365",
+        "Microsoft Office"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Subscription",
+      "note": "Software and AI subscriptions don't fit a standard bonus category; some online-shopping bonuses may or may not count them."
+    },
+    {
+      "id": "pge",
+      "name": "PG&E",
+      "aliases": [
+        "PGE",
+        "Pacific Gas and Electric",
+        "PG and E"
+      ],
+      "category": "utilities",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Utility"
+    },
+    {
+      "id": "xfinity",
+      "name": "Xfinity",
+      "aliases": [
+        "Comcast",
+        "Xfinity Internet"
+      ],
+      "category": "utilities",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Utility"
+    },
+    {
+      "id": "att",
+      "name": "AT&T",
+      "aliases": [
+        "ATT",
+        "AT and T"
+      ],
+      "category": "utilities",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Phone"
+    },
+    {
+      "id": "verizon",
+      "name": "Verizon",
+      "aliases": [
+        "Verizon Wireless",
+        "Verizon Fios"
+      ],
+      "category": "utilities",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Phone"
+    },
+    {
+      "id": "t-mobile",
+      "name": "T-Mobile",
+      "aliases": [
+        "TMobile",
+        "T Mobile"
+      ],
+      "category": "utilities",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Phone"
+    }
   ]
 }
