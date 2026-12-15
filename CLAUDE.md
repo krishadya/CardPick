@@ -84,7 +84,7 @@ CardPickTests           Swift Testing: engine + catalog loading
 
 ## Technical decisions
 
-- **Minimum iOS:** 17.0 (applied). iPhone only, portrait, dark appearance.
+- **Minimum iOS:** 17.0 (applied). iPhone in portrait and iPad in all orientations (iPad added in the final phase; wide screens use `readableContentWidth()`), dark appearance. Version 1.0.0.
 - **Swift language mode:** Swift 5, with Xcode's newer default concurrency settings (default actor isolation, approachable concurrency) turned off.
 - **Xcode compatibility:** the project file is in the Xcode 16 format (`project.pbxproj`, objectVersion 77) with strict project validation turned off.
   - It uses folder-synced groups: any file placed under `CardPick/` is automatically part of the app target, and JSON files become bundle resources.
