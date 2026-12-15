@@ -2,29 +2,21 @@
 //  CardPickUITests.swift
 //  CardPickUITests
 //
-//  Created by Krish Adya on 12/14/26.
+//  UI tests use XCTest so the project also works with Xcode 16.
 //
 
-import Testing
-import XCUIAutomation
+import XCTest
 
-@MainActor
-struct CardPickUITests {
-    let app = XCUIApplication()
+final class CardPickUITests: XCTestCase {
 
-    init() {
-        // UI tests must launch the application that they test.
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+
+    func testAppLaunches() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
         app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }
-
-    @Test func example() {
-        // Use APIs like `#expect(...)` to check expected conditions.
-
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
-
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
-    }
-
 }
