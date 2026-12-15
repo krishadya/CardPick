@@ -25,7 +25,7 @@ struct DesignSystemGallery: View {
 
                 SectionHeader(title: "Thumbnail")
                 CardArtView(name: "Thumbnail", network: .visa,
-                            style: Self.sampleStyle(pattern: .waves), showsShadow: false)
+                            style: Self.sampleStyle(pattern: .brushed), showsShadow: false)
                     .frame(width: 64)
 
                 SectionHeader(title: "Buttons and chips", actionTitle: "Action", action: {})

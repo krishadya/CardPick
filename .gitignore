@@ -19,8 +19,15 @@ DerivedData/
 *.dSYM.zip
 *.dSYM
 
-# Test results
+# Test results and profiling data
 *.xcresult
+*.profraw
+timeline.xctimeline
+
+# Editors
+.vscode/
+.idea/
+*.swp
 
 # Swift Package Manager
 .build/

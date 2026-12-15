@@ -29,12 +29,7 @@ struct CardArtStyle: Codable, Hashable {
     /// A decorative pattern drawn on top of the gradient.
     enum Pattern: String, Codable, CaseIterable {
         case none
-        case diagonalBands
-        case pinstripes
-        case concentricCircles
-        case waves
-        case dots
-        case facets
+        /// Many thin horizontal lines, like brushed metal.
         case brushed
         /// One bright curved streak of light (Chase Freedom Unlimited).
         case lightStreak
