@@ -36,6 +36,16 @@ struct CardArtStyle: Codable, Hashable {
         case dots
         case facets
         case brushed
+        /// One bright curved streak of light (Chase Freedom Unlimited).
+        case lightStreak
+        /// Thin crossing lines of light (Chase Sapphire Preferred).
+        case crossingLines
+        /// Broad, soft curved bands (Bank of America).
+        case sweepingBands
+        /// A diagonal color sweep with a thin accent line (Wells Fargo Active Cash).
+        case diagonalSweep
+        /// Fine flowing guilloche lines with accent marks on the edge (Costco Anywhere Visa).
+        case guilloche
     }
 
     /// A typography style for the issuer wordmark and product name.
@@ -44,15 +54,53 @@ struct CardArtStyle: Codable, Hashable {
         case lightSans
         case serif
         case wideCaps
+        /// Spaced-out light capitals, like "QUICKSILVER".
+        case spacedCaps
+        /// Heavy condensed capitals, like "AMERICAN EXPRESS".
+        case condensedCaps
+        /// Bold italic lowercase, like "freedom".
+        case boldItalic
     }
 
     /// Where the product name sits on the card.
     enum NamePlacement: String, Codable {
         case top
+        case topTrailing
+        case belowChip
         case bottom
+        /// On the same line as a centered wordmark (for example "DISCOVER it").
+        case afterWordmark
+        /// Not printed on the front, like many real cards.
+        case hidden
     }
 
-    /// Two or three hex colors, drawn top-left to bottom-right.
+    /// Where the issuer wordmark sits on the card.
+    enum WordmarkPosition: String, Codable {
+        case topLeading
+        case topTrailing
+        case center
+    }
+
+    enum GradientDirection: String, Codable {
+        case diagonal
+        case vertical
+    }
+
+    enum ChipFinish: String, Codable {
+        case gold
+        case silver
+    }
+
+    /// A soft radial highlight, given as a color and a position from 0 to 1.
+    struct Glow: Codable, Hashable {
+        var color: String
+        var x: Double
+        var y: Double
+        var radius: Double
+        var opacity: Double
+    }
+
+    /// Two or three hex colors, drawn top-left to bottom-right (or top to bottom).
     var gradient: [String]
     var pattern: Pattern
     var patternColor: String
@@ -64,4 +112,23 @@ struct CardArtStyle: Codable, Hashable {
     var issuerStyle: TypeStyle
     var nameStyle: TypeStyle
     var namePlacement: NamePlacement
+
+    // Optional details. Each has a sensible default so simple cards stay short in JSON.
+
+    var gradientDirection: GradientDirection?
+    var glow: Glow?
+    /// A second color for patterns, subtitles or edge marks.
+    var accentColor: String?
+    var wordmarkPosition: WordmarkPosition?
+    var wordmarkColor: String?
+    /// Size of the wordmark relative to the default.
+    var wordmarkScale: Double?
+    /// The product name as printed on the card, when it differs from the app's name
+    /// (for example "freedom" with "UNLIMITED" underneath).
+    var printedName: String?
+    var printedSubtitle: String?
+    var nameScale: Double?
+    var chip: ChipFinish?
+    /// Some cards don't print the network on the front.
+    var showsNetwork: Bool?
 }

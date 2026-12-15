@@ -51,18 +51,24 @@
       ],
       "art": {
         "gradient": [
-          "#163A70",
-          "#2563B0",
-          "#4F8FD8"
+          "#0B1240",
+          "#131D5A",
+          "#1A2A74"
         ],
-        "pattern": "waves",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0.14,
+        "pattern": "lightStreak",
+        "patternColor": "#3FCFF2",
+        "patternOpacity": 0.9,
         "foreground": "#FFFFFF",
         "issuerWordmark": "CHASE",
         "issuerStyle": "wideCaps",
-        "nameStyle": "boldSans",
-        "namePlacement": "bottom"
+        "nameStyle": "boldItalic",
+        "namePlacement": "top",
+        "wordmarkScale": 0.75,
+        "printedName": "freedom",
+        "printedSubtitle": "UNLIMITED",
+        "nameScale": 1.3,
+        "accentColor": "#8DC63F",
+        "chip": "silver"
       },
       "sources": [
         {
@@ -162,18 +168,29 @@
       ],
       "art": {
         "gradient": [
-          "#C6E1F6",
-          "#8CC0EA",
-          "#5A97D0"
+          "#0B4DB5",
+          "#1C70D8",
+          "#0C44A2"
         ],
-        "pattern": "pinstripes",
+        "pattern": "none",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0.28,
-        "foreground": "#0B2B4C",
-        "issuerWordmark": "AMERICAN EXPRESS",
-        "issuerStyle": "wideCaps",
-        "nameStyle": "serif",
-        "namePlacement": "top"
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "AMERICAN\nEXPRESS",
+        "issuerStyle": "condensedCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "glow": {
+          "color": "#9AD4FF",
+          "x": 0.3,
+          "y": 0.5,
+          "radius": 0.5,
+          "opacity": 0.6
+        },
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 1.55,
+        "chip": "silver",
+        "showsNetwork": false
       },
       "sources": [
         {
@@ -214,18 +231,24 @@
       ],
       "art": {
         "gradient": [
-          "#3B4148",
-          "#7C858F",
-          "#C2C9D0"
+          "#45525F",
+          "#6D7A87",
+          "#B3BDC6"
         ],
         "pattern": "brushed",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0.22,
+        "patternOpacity": 0.07,
         "foreground": "#F4F6F8",
-        "issuerWordmark": "CAPITAL ONE",
-        "issuerStyle": "lightSans",
-        "nameStyle": "wideCaps",
-        "namePlacement": "bottom"
+        "issuerWordmark": "Capital One",
+        "issuerStyle": "boldItalic",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "belowChip",
+        "gradientDirection": "vertical",
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 0.95,
+        "printedName": "QUICKSILVER",
+        "chip": "silver",
+        "showsNetwork": false
       },
       "sources": [
         {
@@ -409,18 +432,21 @@
       ],
       "art": {
         "gradient": [
-          "#4A0710",
-          "#8E1222",
-          "#C8102E"
+          "#A90D22",
+          "#D0182F",
+          "#B11026"
         ],
-        "pattern": "diagonalBands",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0.1,
+        "pattern": "sweepingBands",
+        "patternColor": "#E9475B",
+        "patternOpacity": 0.55,
         "foreground": "#FFFFFF",
         "issuerWordmark": "BANK OF AMERICA",
         "issuerStyle": "wideCaps",
         "nameStyle": "boldSans",
-        "namePlacement": "bottom"
+        "namePlacement": "hidden",
+        "wordmarkPosition": "center",
+        "wordmarkScale": 1.05,
+        "chip": "silver"
       },
       "sources": [
         {
@@ -511,18 +537,24 @@
       ],
       "art": {
         "gradient": [
-          "#1C1F24",
-          "#2C2F35",
-          "#3A3D44"
+          "#5AA6D3",
+          "#8DCBEA",
+          "#5FA4CF"
         ],
-        "pattern": "dots",
-        "patternColor": "#F58220",
-        "patternOpacity": 0.3,
-        "foreground": "#FFFFFF",
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.22,
+        "foreground": "#13284A",
         "issuerWordmark": "DISCOVER",
         "issuerStyle": "boldSans",
-        "nameStyle": "lightSans",
-        "namePlacement": "bottom"
+        "nameStyle": "boldItalic",
+        "namePlacement": "afterWordmark",
+        "wordmarkPosition": "center",
+        "wordmarkScale": 1.9,
+        "printedName": "it",
+        "nameScale": 1.1,
+        "chip": "silver",
+        "showsNetwork": false
       },
       "sources": [
         {
@@ -566,18 +598,23 @@
       ],
       "art": {
         "gradient": [
-          "#5E0B16",
-          "#A3192A",
-          "#D9443F"
+          "#62676C",
+          "#A9AEB3",
+          "#575C61"
         ],
-        "pattern": "concentricCircles",
-        "patternColor": "#FFD9B0",
-        "patternOpacity": 0.18,
+        "pattern": "diagonalSweep",
+        "patternColor": "#C8102E",
+        "patternOpacity": 1.0,
         "foreground": "#FFFFFF",
         "issuerWordmark": "WELLS FARGO",
-        "issuerStyle": "boldSans",
+        "issuerStyle": "serif",
         "nameStyle": "lightSans",
-        "namePlacement": "bottom"
+        "namePlacement": "topTrailing",
+        "accentColor": "#FFCD41",
+        "wordmarkScale": 1.1,
+        "printedName": "ACTIVE\nCASH",
+        "nameScale": 0.9,
+        "chip": "silver"
       },
       "sources": [
         {
@@ -657,18 +694,24 @@
       ],
       "art": {
         "gradient": [
-          "#2B1A14",
-          "#5C3626",
-          "#9A5B3C"
+          "#8A2318",
+          "#A9392A",
+          "#DA6A2D"
         ],
-        "pattern": "facets",
-        "patternColor": "#F2C9A6",
-        "patternOpacity": 0.16,
-        "foreground": "#FBEDE2",
-        "issuerWordmark": "CAPITAL ONE",
-        "issuerStyle": "lightSans",
-        "nameStyle": "wideCaps",
-        "namePlacement": "bottom"
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFF4EC",
+        "issuerWordmark": "Capital One",
+        "issuerStyle": "boldItalic",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "belowChip",
+        "gradientDirection": "vertical",
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 0.95,
+        "printedName": "SAVOR",
+        "chip": "silver",
+        "showsNetwork": false
       },
       "sources": [
         {
@@ -706,6 +749,7 @@
           "title": "5% back at Amazon.com, Prime Video and Whole Foods Market with Prime",
           "rate": 5,
           "categories": [],
+          "shortLabel": "Amazon and Whole Foods",
           "merchantIDs": [
             "amazon",
             "amazon-fresh",
@@ -713,8 +757,7 @@
             "prime-video"
           ],
           "requiresMembership": true,
-          "rateWithoutMembership": 3,
-          "shortLabel": "Amazon and Whole Foods"
+          "rateWithoutMembership": 3
         },
         {
           "id": "prime-gas",
@@ -756,18 +799,22 @@
       ],
       "art": {
         "gradient": [
-          "#0B1A2E",
-          "#13304F",
-          "#1D4E7A"
+          "#0A1527",
+          "#132748",
+          "#1B345E"
         ],
-        "pattern": "waves",
-        "patternColor": "#7FD3FF",
-        "patternOpacity": 0.14,
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.07,
         "foreground": "#FFFFFF",
         "issuerWordmark": "prime",
         "issuerStyle": "boldSans",
-        "nameStyle": "lightSans",
-        "namePlacement": "bottom"
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "wordmarkPosition": "topTrailing",
+        "wordmarkColor": "#1A98FF",
+        "wordmarkScale": 1.9,
+        "chip": "silver"
       },
       "sources": [
         {
@@ -816,13 +863,13 @@
           "merchantIDs": [
             "costco-gas"
           ],
+          "shortLabel": "gas at Costco",
           "cap": {
             "amount": 7000,
             "period": "year",
             "rateAfterCap": 1,
             "sharedWith": "combined with other gas and EV charging"
-          },
-          "shortLabel": "gas at Costco"
+          }
         },
         {
           "id": "costco-gas",
@@ -881,18 +928,21 @@
       ],
       "art": {
         "gradient": [
-          "#9AA3AD",
-          "#D5DADF",
-          "#F2F4F6"
+          "#050505",
+          "#141414",
+          "#232323"
         ],
-        "pattern": "brushed",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0.35,
-        "foreground": "#1B2A44",
+        "pattern": "guilloche",
+        "patternColor": "#6A6E73",
+        "patternOpacity": 1.0,
+        "foreground": "#FFFFFF",
         "issuerWordmark": "citi",
         "issuerStyle": "boldSans",
         "nameStyle": "boldSans",
-        "namePlacement": "top"
+        "namePlacement": "hidden",
+        "accentColor": "#E31837",
+        "wordmarkScale": 1.7,
+        "chip": "silver"
       },
       "sources": [
         {
@@ -959,8 +1009,8 @@
             "youtube-premium",
             "youtube-tv"
           ],
-          "conditionNote": "Only services on Chase's list of top streaming services earn 3x",
-          "shortLabel": "top streaming services"
+          "shortLabel": "top streaming services",
+          "conditionNote": "Only services on Chase's list of top streaming services earn 3x"
         },
         {
           "id": "csp-online-grocery",
@@ -972,14 +1022,14 @@
           "channels": [
             "online"
           ],
+          "shortLabel": "online groceries",
           "excludedMerchantIDs": [
             "walmart",
             "target",
             "costco",
             "sams-club"
           ],
-          "conditionNote": "Online pickup or delivery orders only; Target, Walmart and wholesale clubs are excluded",
-          "shortLabel": "online groceries"
+          "conditionNote": "Online pickup or delivery orders only; Target, Walmart and wholesale clubs are excluded"
         },
         {
           "id": "csp-vacation-homes",
@@ -1030,18 +1080,31 @@
       ],
       "art": {
         "gradient": [
-          "#0A1A3A",
-          "#14306A",
-          "#244C94"
+          "#020611",
+          "#061F48",
+          "#010510"
         ],
-        "pattern": "facets",
-        "patternColor": "#9DB8E8",
-        "patternOpacity": 0.14,
-        "foreground": "#E8EEF8",
+        "pattern": "crossingLines",
+        "patternColor": "#8FD8FF",
+        "patternOpacity": 0.75,
+        "foreground": "#FFFFFF",
         "issuerWordmark": "CHASE",
         "issuerStyle": "wideCaps",
-        "nameStyle": "serif",
-        "namePlacement": "bottom"
+        "nameStyle": "spacedCaps",
+        "namePlacement": "top",
+        "glow": {
+          "color": "#0F5FA3",
+          "x": 0.4,
+          "y": 0.45,
+          "radius": 0.55,
+          "opacity": 0.7
+        },
+        "wordmarkScale": 0.75,
+        "printedName": "SAPPHIRE",
+        "printedSubtitle": "PREFERRED",
+        "nameScale": 1.05,
+        "chip": "silver",
+        "showsNetwork": false
       },
       "sources": [
         {
