@@ -7,7 +7,7 @@
 | **Developer** | Krish Adya (solo project) |
 | **Course** | CSC 660/680, San Francisco State University |
 | **Platform** | iOS (Swift, SwiftUI, SwiftData) |
-| **Status** | Planning complete. Implementation not started. |
+| **Status** | Working prototype (Phase A) complete. Full catalog, verified data and remaining features in progress. |
 
 ---
 
@@ -118,7 +118,8 @@ CardPick/
 ├── Engine/          RecommendationEngine (pure Swift, no UI) and its result types
 ├── Features/        Onboarding, Pick, Wallet, Explore, History, Settings
 └── DesignSystem/    Colors, typography, CardArtView, buttons, shared components
-CardPickTests/       Swift Testing tests for the engine and catalog loading
+CardPickTests/       Swift Testing unit tests for the engine, catalog loading and merchant search
+CardPickUITests/     XCTest UI tests for onboarding, navigation, wallet and Pick flows
 ```
 
 **Where data lives**
@@ -151,13 +152,42 @@ CardPickTests/       Swift Testing tests for the engine and catalog loading
 
 | Decision | Plan | Status |
 |---|---|---|
-| Minimum iOS version | iOS 17.0, the lowest version with SwiftData and `@Observable` | Planned. Tested on a copy of the project, not yet applied. |
-| Xcode compatibility | Convert the project file to the Xcode 16 format so it opens in Xcode 16 and newer | Planned. Tested on a copy of the project, not yet applied. |
-| Swift language mode | Swift 5 | Current |
-| Testing | Swift Testing for unit tests | Current |
+| Minimum iOS version | iOS 17.0, the lowest version with SwiftData and `@Observable` | Applied. Builds and unit tests pass on iOS 17.2 and iOS 27.3 simulators. |
+| Xcode compatibility | Project file converted to the Xcode 16 format (strict project validation turned off) so it opens in Xcode 16 and newer | Applied. Converted and built with Xcode 27.3; not yet opened in Xcode 16 itself. |
+| Swift language mode | Swift 5, with Xcode's newer default concurrency settings turned off | Applied |
+| Device and appearance | iPhone only, portrait, dark appearance | Applied |
+| Testing | Swift Testing for unit tests, XCTest for UI tests | Applied |
 | Dependencies | None (Apple frameworks only) | Current |
 
+## Current status
+
+**Phase A (working prototype) is complete** and tagged `milestone-2-prototype`. Working and tested on the simulator:
+
+- Onboarding: welcome, how it works, privacy, choosing your cards, and a confirmation screen. Completion is remembered.
+- Four tabs: Pick, Wallet, Explore and History.
+- Wallet saved with SwiftData (verified across app relaunches), card details, and removing cards.
+- Explore: search, filters and adding cards to the wallet.
+- Pick: merchant search with autocomplete, 8 category tiles, recent searches, and a category fallback for unknown merchants.
+- Results: best card with the reason it wins, other cards ranked, cards that can't be used at the merchant, cap warnings, In store / Online, optional amount with estimated reward, and category correction.
+- History: the last 25 searches; repeating one recalculates with the current wallet.
+- Basic Settings: how estimates work, data status, privacy, and replaying onboarding.
+- Tests: 33 unit tests (engine, catalog loading, merchant search) and 8 UI tests.
+
+**Important:** the prototype uses **placeholder data** (3 cards, 17 merchants) that has **not been verified** against issuer websites. It is clearly labeled as prototype data in the app. Verified data for all 10 cards and 100 merchants comes in Phase B.
+
+**Still to do (Phase B):** the full verified catalog, card-specific settings (rotating activation, selectable category, membership), the complete Settings with per-card sources, the remaining warnings (activation, membership, exclusions in the UI), and an accessibility and polish pass.
+
+### Build and test
+
+Open `CardPick.xcodeproj` in Xcode 16 or newer and run the `CardPick` scheme on an iPhone simulator with iOS 17 or later. From the command line (adjust the simulator name to one you have installed):
+
+```bash
+xcodebuild -project CardPick.xcodeproj -scheme CardPick -destination 'platform=iOS Simulator,name=iPhone 15' test
+```
+
 ## University milestones
+
+All deliverables are submitted together at the end of the semester. The three milestones below are internal checkpoints, and every item stays listed until the final submission. Krish submits the project to iLearn manually.
 
 ### Milestone 1: Getting set up
 - [x] Decide individual or group: working individually
@@ -176,7 +206,7 @@ CardPickTests/       Swift Testing tests for the engine and catalog loading
 - [x] Feature ownership assigned and total workload calculated (solo: Krish Adya, 12.25 h)
 - [x] Wireframes for every must-have feature
 - [x] Must-have features finalized (committed December 15, 2026)
-- [ ] Working UI prototype of key parts of the app
+- [x] Working UI prototype of key parts of the app (tagged `milestone-2-prototype`; uses unverified placeholder data)
 
 ### Milestone 3: Submission
 - [ ] Every committed must-have feature implemented
@@ -184,7 +214,7 @@ CardPickTests/       Swift Testing tests for the engine and catalog loading
 
 ## AI assistance and attributions
 
-**AI assistance.** This project is developed with the help of Claude Code (Anthropic), an AI coding assistant. So far it has been used for project setup, product planning, this proposal, the wireframes (generated SVGs) and the development guidelines in `CLAUDE.md`. It will also assist with writing code. The developer directs the work, makes the product decisions, and reviews and tests AI-assisted work before relying on it. This section will be kept up to date as the project progresses.
+**AI assistance.** This project is developed with the help of Claude Code (Anthropic), an AI coding assistant. So far it has been used for project setup, product planning, this proposal, the wireframes (generated SVGs), the development guidelines in `CLAUDE.md`, and writing the Phase A prototype code and tests: the Xcode project conversion, design system and card art, catalog models and loading, onboarding, wallet, Explore, Pick, the recommendation engine, results, history and settings. It also ran the builds and tests and checked the screens in the simulator. The developer directs the work, makes the product decisions, and reviews and tests AI-assisted work before relying on it. This section will be kept up to date as the project progresses.
 
 **Attributions**
 - No third-party code or packages are used so far. Any adapted tutorial code will be credited in a comment next to it.

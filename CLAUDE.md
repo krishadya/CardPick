@@ -83,13 +83,13 @@ CardPickTests           Swift Testing: engine + catalog loading
 
 ## Technical decisions
 
-- **Minimum iOS:** 17.0 (planned; requires a project change that needs approval).
-- **Swift language mode:** Swift 5.
-- **Xcode compatibility:** the project is currently in Xcode 27's `project.xcproj` format.
-  - Testing on a scratch copy showed it can be converted to the Xcode 16 format with `xcodebuild -convert-project`, after turning off strict project validation.
-  - That converted copy built, and its tests passed, on an iOS 17.2 simulator.
-  - Conversion has not been applied to the repository yet; it needs the developer's approval.
-  - Avoid iOS 18+ and iOS 26+ only APIs unless they are guarded with `if #available`.
+- **Minimum iOS:** 17.0 (applied). iPhone only, portrait, dark appearance.
+- **Swift language mode:** Swift 5, with Xcode's newer default concurrency settings (default actor isolation, approachable concurrency) turned off.
+- **Xcode compatibility:** the project file is in the Xcode 16 format (`project.pbxproj`, objectVersion 77) with strict project validation turned off.
+  - It uses folder-synced groups: any file placed under `CardPick/` is automatically part of the app target, and JSON files become bundle resources.
+  - Xcode 15 cannot open it, because folder-synced groups need Xcode 16.
+  - Avoid iOS 18+ and iOS 26+ only APIs unless they are guarded with `if #available`. Check UI on both an iOS 17 and a current simulator.
+- **Testing:** Swift Testing for unit tests (`CardPickTests`), XCTest for UI tests (`CardPickUITests`). UI tests launch with `-uiTesting` (in-memory store, onboarding reset); `-skipOnboarding` skips onboarding.
 - **Dependencies:** none. Adding any requires approval.
 
 Build and test (adjust the simulator name to an installed one):
@@ -105,6 +105,8 @@ xcodebuild -project CardPick.xcodeproj -scheme CardPick -destination 'platform=i
 ## University project requirements (mandatory)
 
 General: an original app solving a meaningful, non-trivial problem; demonstrates what was learned in class; scope fits a solo developer; multiple screens and meaningful technical functionality. Attribute other people's work (SPM dependency files are enough for packages; copied or adapted tutorial code must cite its source in a comment; code from class needs no attribution).
+
+All deliverables are submitted together at the end; the milestones are internal checkpoints. Keep every deliverable listed in the README checklist.
 
 **Milestone 1 (Getting set up):** individual or group decision (individual) · GitHub project · link submitted to iLearn (Krish does this manually) · README with proposal and the developer's name · must-have and nice-to-have features · basic wireframes · scope appropriate for team size.
 
