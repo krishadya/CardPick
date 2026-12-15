@@ -155,6 +155,7 @@ Full source list and assumptions: [docs/data-sources.md](docs/data-sources.md). 
 
 ## Acknowledgments
 
+- Developed with assistance from AI development tools.
 - No third-party code or packages are used.
 - The app icon and card art are original designs drawn in code. No issuer artwork or logos are included.
 - Card product names are trademarks of their respective issuers. CardPick is not affiliated with or endorsed by any card issuer or merchant.
