@@ -1,0 +1,37 @@
+{
+  "catalogVersion": "0.1-prototype",
+  "dataStatus": "prototype",
+  "notice": "PROTOTYPE starter list of 17 merchants for UI development. Categories are typical classifications, not issuer-confirmed. Merchants whose classification is commonly inconsistent are marked mayVary. The full list of 100 merchants is built in Phase B.",
+  "merchants": [
+    { "id": "trader-joes", "name": "Trader Joe's", "aliases": ["TJ's", "Trader Joes", "TJs"], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "safeway", "name": "Safeway", "aliases": [], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "whole-foods", "name": "Whole Foods Market", "aliases": ["Whole Foods", "WFM"], "category": "groceries", "categoryConfidence": "typical", "onlineOnly": false },
+    {
+      "id": "costco", "name": "Costco", "aliases": ["Costco Wholesale"], "category": "warehouseClub", "categoryConfidence": "typical", "onlineOnly": false,
+      "inStoreNetworks": ["visa"],
+      "note": "Costco warehouses in the U.S. accept Visa as their only credit card network."
+    },
+    {
+      "id": "target", "name": "Target", "aliases": [], "category": "superstore", "categoryConfidence": "mayVary", "onlineOnly": false,
+      "note": "Superstores are usually not classified as supermarkets, even when you buy groceries there."
+    },
+    {
+      "id": "walmart", "name": "Walmart", "aliases": ["Walmart Supercenter"], "category": "superstore", "categoryConfidence": "mayVary", "onlineOnly": false,
+      "note": "Superstores are usually not classified as supermarkets, even when you buy groceries there."
+    },
+    { "id": "chevron", "name": "Chevron", "aliases": [], "category": "gas", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "shell", "name": "Shell", "aliases": [], "category": "gas", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "in-n-out", "name": "In-N-Out Burger", "aliases": ["In N Out", "InNOut"], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "chipotle", "name": "Chipotle", "aliases": ["Chipotle Mexican Grill"], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "starbucks", "name": "Starbucks", "aliases": [], "category": "dining", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "cvs", "name": "CVS Pharmacy", "aliases": ["CVS"], "category": "drugstores", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "walgreens", "name": "Walgreens", "aliases": [], "category": "drugstores", "categoryConfidence": "typical", "onlineOnly": false },
+    { "id": "amazon", "name": "Amazon", "aliases": ["Amazon.com", "AMZN"], "category": "onlineShopping", "categoryConfidence": "typical", "onlineOnly": true },
+    { "id": "netflix", "name": "Netflix", "aliases": [], "category": "streaming", "categoryConfidence": "typical", "onlineOnly": true },
+    {
+      "id": "uber", "name": "Uber", "aliases": ["Uber rides"], "category": "transit", "categoryConfidence": "mayVary", "onlineOnly": true,
+      "note": "Rideshare may count as travel or transit depending on the card."
+    },
+    { "id": "united-airlines", "name": "United Airlines", "aliases": ["United"], "category": "travel", "categoryConfidence": "typical", "onlineOnly": false }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "catalogVersion": "0.1-prototype",
+  "dataStatus": "prototype",
+  "notice": "PROTOTYPE DATA for UI development only. Reward rates, caps and descriptions are unverified placeholders based on the developer's general knowledge. They will be replaced with values verified against official issuer websites (with source URLs and verification dates) in Phase B. Do not rely on these values.",
+  "cards": [
+    {
+      "id": "chase-freedom-unlimited",
+      "name": "Freedom Unlimited",
+      "issuer": "Chase",
+      "network": "visa",
+      "annualFee": 0,
+      "program": {
+        "kind": "points",
+        "name": "Chase Ultimate Rewards",
+        "centsPerPoint": 1.0,
+        "valuationNote": "Points valued at 1¢ each, Chase's cash-back redemption value."
+      },
+      "baseRate": 1.5,
+      "baseRateDescription": "1.5x points on all other purchases",
+      "rules": [
+        { "id": "cfu-dining", "title": "3x points on dining", "rate": 3, "categories": ["dining"] },
+        { "id": "cfu-drugstores", "title": "3x points at drugstores", "rate": 3, "categories": ["drugstores"] }
+      ],
+      "benefits": [
+        "No annual fee (prototype value)",
+        "Points can be redeemed for cash back"
+      ],
+      "restrictions": [
+        "Travel booked through Chase Travel is not modeled in the prototype"
+      ],
+      "art": {
+        "gradient": ["#163A70", "#2563B0", "#4F8FD8"],
+        "pattern": "waves",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.14,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "CHASE",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        { "title": "Chase Freedom Unlimited (to be verified)", "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited" }
+      ],
+      "dataStatus": "prototype"
+    },
+    {
+      "id": "amex-blue-cash-everyday",
+      "name": "Blue Cash Everyday",
+      "issuer": "American Express",
+      "network": "amex",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Reward Dollars",
+        "centsPerPoint": 1.0,
+        "valuationNote": "Cash back earned as Reward Dollars."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on other purchases",
+      "rules": [
+        {
+          "id": "bce-supermarkets",
+          "title": "3% cash back at U.S. supermarkets",
+          "rate": 3,
+          "categories": ["groceries"],
+          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+        },
+        {
+          "id": "bce-online-retail",
+          "title": "3% cash back on U.S. online retail purchases",
+          "rate": 3,
+          "categories": ["onlineShopping", "superstore"],
+          "channels": ["online"],
+          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+        },
+        {
+          "id": "bce-gas",
+          "title": "3% cash back at U.S. gas stations",
+          "rate": 3,
+          "categories": ["gas"],
+          "cap": { "amount": 6000, "period": "year", "rateAfterCap": 1 }
+        }
+      ],
+      "benefits": [
+        "No annual fee (prototype value)"
+      ],
+      "restrictions": [
+        "Bonus categories are capped per year, then 1% (prototype value)",
+        "Superstores and warehouse clubs usually do not count as supermarkets"
+      ],
+      "art": {
+        "gradient": ["#C6E1F6", "#8CC0EA", "#5A97D0"],
+        "pattern": "pinstripes",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.28,
+        "foreground": "#0B2B4C",
+        "issuerWordmark": "AMERICAN EXPRESS",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "serif",
+        "namePlacement": "top"
+      },
+      "sources": [
+        { "title": "Amex Blue Cash Everyday (to be verified)", "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/" }
+      ],
+      "dataStatus": "prototype"
+    },
+    {
+      "id": "wells-fargo-active-cash",
+      "name": "Active Cash",
+      "issuer": "Wells Fargo",
+      "network": "visa",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash rewards",
+        "centsPerPoint": 1.0
+      },
+      "baseRate": 2,
+      "baseRateDescription": "2% cash rewards on all purchases",
+      "rules": [],
+      "benefits": [
+        "No annual fee (prototype value)",
+        "Flat rate, no categories to track"
+      ],
+      "restrictions": [],
+      "art": {
+        "gradient": ["#5E0B16", "#A3192A", "#D9443F"],
+        "pattern": "concentricCircles",
+        "patternColor": "#FFD9B0",
+        "patternOpacity": 0.18,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "WELLS FARGO",
+        "issuerStyle": "boldSans",
+        "nameStyle": "lightSans",
+        "namePlacement": "bottom"
+      },
+      "sources": [
+        { "title": "Wells Fargo Active Cash (to be verified)", "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/" }
+      ],
+      "dataStatus": "prototype"
+    }
+  ]
+}
