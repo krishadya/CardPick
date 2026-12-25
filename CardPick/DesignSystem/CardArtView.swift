@@ -3,8 +3,8 @@
 //  CardPick
 //
 //  Draws a stylized credit card from a CardArtStyle: gradient, pattern, gloss,
-//  chip, contactless symbol, issuer wordmark, product name and network.
-//  Everything is drawn in code. No official artwork, logos or card numbers are used.
+//  chip, contactless symbol, issuer wordmark, product name and network mark.
+//  Everything is drawn in code. No official artwork, issuer logos or card numbers are used.
 //
 
 import SwiftUI
@@ -43,19 +43,22 @@ struct CardArtView: View {
                                 accent: style.accentColor.map { Color(hex: $0) })
                     .opacity(style.patternOpacity)
 
-                // Soft gloss so the card reads as a physical object.
-                LinearGradient(colors: [.white.opacity(0.16), .white.opacity(0)],
-                               startPoint: .topLeading,
-                               endPoint: .center)
+                CardFinishView(finish: style.finish ?? .gloss)
 
                 if width >= 120 {
                     CardFace(name: name, network: network, style: style, width: width)
                 } else {
-                    // Thumbnails are too small for text, so only show the chip.
+                    // Thumbnails are too small for text, so only show the chip and network.
                     CardChipView(finish: style.chip ?? .gold)
                         .frame(width: width * 0.2, height: width * 0.15)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                         .padding(.leading, width * 0.1)
+                    if style.showsNetwork ?? true, network != .discover {
+                        NetworkMark(network: network, cardWidth: width * 1.7)
+                            .foregroundStyle(Color(hex: style.foreground))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                            .padding(width * 0.08)
+                    }
                 }
             }
             .clipShape(shape)
@@ -134,7 +137,8 @@ private struct CardFace: View {
                     }
                 }
                 .foregroundStyle(Color(hex: style.foreground))
-                .offset(y: width * 0.04)
+                // Below the chip and contactless symbol; larger wordmarks need more room.
+                .offset(y: width * (0.045 + 0.025 * (style.wordmarkScale ?? 1)))
             }
         }
     }
@@ -142,9 +146,26 @@ private struct CardFace: View {
     @ViewBuilder
     private var wordmark: some View {
         if !style.issuerWordmark.isEmpty {
-            styledText(style.issuerWordmark, style: style.issuerStyle, size: wordmarkSize)
+            wordmarkText
                 .foregroundStyle(Color(hex: style.wordmarkColor ?? style.foreground))
                 .multilineTextAlignment(wordmarkPosition == .topTrailing ? .trailing : .leading)
+        }
+    }
+
+    /// On metal, a thin edge makes text look engraved: light under dark text, dark under light text.
+    private var engravingColor: Color {
+        guard style.finish == .metal else { return .clear }
+        let isLightText = (RGB(hex: style.foreground)?.brightness ?? 0) > 0.6
+        return isLightText ? .black.opacity(0.4) : .white.opacity(0.75)
+    }
+
+    @ViewBuilder
+    private var wordmarkText: some View {
+        if let dot = style.wordmarkDotColor {
+            DottedWordmark(text: style.issuerWordmark, dotColor: Color(hex: dot),
+                           font: style.issuerStyle.font(size: wordmarkSize), size: wordmarkSize)
+        } else {
+            styledText(style.issuerWordmark, style: style.issuerStyle, size: wordmarkSize)
         }
     }
 
@@ -167,6 +188,7 @@ private struct CardFace: View {
             .lineLimit(2)
             .minimumScaleFactor(0.6)
             .fixedSize(horizontal: false, vertical: true)
+            .shadow(color: engravingColor, radius: 0, x: width * 0.002, y: width * 0.003)
     }
 }
 
@@ -235,9 +257,41 @@ struct CardChipView: View {
     }
 }
 
+// MARK: - Surface
+
+/// The light on a card's surface, which makes plastic and metal look different.
+private struct CardFinishView: View {
+    let finish: CardArtStyle.Finish
+
+    var body: some View {
+        switch finish {
+        case .matte:
+            LinearGradient(colors: [.white.opacity(0.12), .clear], startPoint: .top, endPoint: .center)
+        case .gloss:
+            // The reflection stops at a hard edge, as on smooth plastic.
+            LinearGradient(stops: [
+                .init(color: .white.opacity(0.17), location: 0),
+                .init(color: .white.opacity(0.04), location: 0.42),
+                .init(color: .clear, location: 0.425),
+                .init(color: .black.opacity(0.14), location: 1),
+            ], startPoint: .topLeading, endPoint: .bottomTrailing)
+        case .metal:
+            // Alternating bands of light and shade, as on brushed metal.
+            LinearGradient(stops: [
+                .init(color: .white.opacity(0.4), location: 0),
+                .init(color: .black.opacity(0.1), location: 0.27),
+                .init(color: .white.opacity(0.42), location: 0.5),
+                .init(color: .black.opacity(0.1), location: 0.74),
+                .init(color: .white.opacity(0.2), location: 1),
+            ], startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+}
+
 // MARK: - Network mark
 
-/// The card network written as styled text (no network logos).
+/// The card network's mark, drawn in code. The marks are trademarks of their
+/// owners and are used only to show which network a card belongs to.
 struct NetworkMark: View {
     let network: CardNetwork
     let cardWidth: CGFloat
@@ -246,22 +300,63 @@ struct NetworkMark: View {
         switch network {
         case .visa:
             Text("VISA")
-                .font(.system(size: cardWidth * 0.085, weight: .black))
+                .font(.system(size: cardWidth * 0.1, weight: .black))
                 .italic()
+                .tracking(-cardWidth * 0.003)
         case .mastercard:
-            Text("mastercard")
-                .font(.system(size: cardWidth * 0.052, weight: .bold))
+            MastercardMark(diameter: cardWidth * 0.115)
         case .amex:
             Text("AMEX")
                 .font(.system(size: cardWidth * 0.045, weight: .heavy))
-                .tracking(cardWidth * 0.004)
-                .padding(.horizontal, cardWidth * 0.015)
-                .padding(.vertical, cardWidth * 0.006)
-                .overlay(RoundedRectangle(cornerRadius: 2).strokeBorder(lineWidth: max(0.5, cardWidth / 250)))
+                .foregroundStyle(.white)
+                .padding(.horizontal, cardWidth * 0.018)
+                .padding(.vertical, cardWidth * 0.02)
+                .background(Color(hex: "#016FD0"), in: RoundedRectangle(cornerRadius: cardWidth * 0.01))
         case .discover:
-            Text("DISCOVER")
-                .font(.system(size: cardWidth * 0.05, weight: .heavy))
-                .tracking(cardWidth * 0.003)
+            DottedWordmark(text: "DISCOVER", dotColor: Color(hex: "#F47216"),
+                           font: .system(size: cardWidth * 0.055, weight: .bold), size: cardWidth * 0.055)
         }
+    }
+}
+
+/// Two overlapping circles with a third color where they meet.
+private struct MastercardMark: View {
+    let diameter: CGFloat
+
+    var body: some View {
+        let shift = diameter * 0.62
+        ZStack(alignment: .leading) {
+            circle("#EB001B")
+            circle("#F79E1B").offset(x: shift)
+            // The right circle again, cut to the part that covers the left one.
+            circle("#FF5F00").offset(x: shift).mask(alignment: .leading) { circle("#000000") }
+        }
+        .frame(width: diameter + shift, height: diameter, alignment: .leading)
+    }
+
+    private func circle(_ hex: String) -> some View {
+        Circle().fill(Color(hex: hex)).frame(width: diameter, height: diameter)
+    }
+}
+
+/// A wordmark whose first "O" is a colored dot, like "DISCOVER".
+private struct DottedWordmark: View {
+    let text: String
+    let dotColor: Color
+    let font: Font
+    let size: CGFloat
+
+    var body: some View {
+        let parts = text.split(separator: "O", maxSplits: 1, omittingEmptySubsequences: false)
+        HStack(spacing: size * 0.04) {
+            Text(parts[0])
+            if parts.count > 1 {
+                Circle().fill(dotColor).frame(width: size * 0.76, height: size * 0.76)
+                Text(parts[1])
+            }
+        }
+        .font(font)
+        .lineLimit(1)
+        .fixedSize()
     }
 }

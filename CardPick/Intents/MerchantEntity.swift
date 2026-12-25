@@ -38,8 +38,13 @@ struct MerchantQuery: EntityStringQuery {
         catalog.searchMerchants(string).map(MerchantEntity.init)
     }
 
-    /// The stores Siri recognizes by name in a spoken phrase.
+    /// Siri allows about 1,000 spoken phrases per app, and every store here adds three.
+    /// The list starts with the well-known chains, so those are the ones Siri learns.
+    static let spokenStoreLimit = 300
+
+    /// The stores Siri recognizes by name in a spoken phrase. All others can still be
+    /// found when Siri asks for the store, through `entities(matching:)`.
     func suggestedEntities() async throws -> [MerchantEntity] {
-        catalog.merchants.map(MerchantEntity.init)
+        catalog.merchants.prefix(Self.spokenStoreLimit).map(MerchantEntity.init)
     }
 }

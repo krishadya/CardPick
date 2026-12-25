@@ -13,7 +13,7 @@ struct NearbyMatcherTests {
     private let merchants = CatalogStore().merchants
 
     private func match(_ name: String, _ category: SpendCategory) -> String? {
-        NearbyMatcher.merchant(named: name, category: category, in: merchants)?.id
+        NearbyMatcher.Index(merchants).merchant(named: name, category: category)?.id
     }
 
     @Test func matchesKnownStores() {
@@ -21,6 +21,8 @@ struct NearbyMatcherTests {
         #expect(match("Costco Wholesale", .shopping) == "costco")
         #expect(match("Philz Coffee", .dining) == "philz")
         #expect(match("76", .gas) == "76")
+        #expect(match("Bi-Rite Creamery", .dining) == "bi-rite-creamery")
+        #expect(match("SFMOMA", .entertainment) == "sfmoma")
     }
 
     @Test func theKindOfPlaceMustAgree() {

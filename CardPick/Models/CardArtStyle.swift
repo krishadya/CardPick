@@ -41,6 +41,19 @@ struct CardArtStyle: Codable, Hashable {
         case diagonalSweep
         /// Fine flowing guilloche lines with accent marks on the edge (Costco Anywhere Visa).
         case guilloche
+        /// Two soft layered waves rising from the bottom (Capital One Savor).
+        case waves
+        /// Large overlapping circles of light (Citi Double Cash).
+        case orbs
+    }
+
+    /// The card's surface, which decides how light falls on it.
+    enum Finish: String, Codable {
+        case matte
+        /// Smooth plastic with a sharp-edged reflection. The default.
+        case gloss
+        /// Brushed metal with bands of light and engraved text.
+        case metal
     }
 
     /// A typography style for the issuer wordmark and product name.
@@ -102,7 +115,7 @@ struct CardArtStyle: Codable, Hashable {
     var patternOpacity: Double
     /// Hex color for the text printed on the card.
     var foreground: String
-    /// The issuer name as text, for example "CHASE". No logos are used.
+    /// The issuer name as text, for example "CHASE". No issuer logos are used.
     var issuerWordmark: String
     var issuerStyle: TypeStyle
     var nameStyle: TypeStyle
@@ -124,6 +137,9 @@ struct CardArtStyle: Codable, Hashable {
     var printedSubtitle: String?
     var nameScale: Double?
     var chip: ChipFinish?
-    /// Some cards don't print the network on the front.
+    /// False when the wordmark already names the network, like American Express.
     var showsNetwork: Bool?
+    var finish: Finish?
+    /// Replaces the first "O" of the wordmark with a dot in this color.
+    var wordmarkDotColor: String?
 }

@@ -107,6 +107,35 @@ struct CardPatternView: View {
                     context.stroke(line, with: .color(accent), lineWidth: hairline * 2.2)
                 }
 
+            case .waves:
+                // Layered waves; each has a thin lit edge so it reads as depth.
+                let waves: [(start: CGFloat, lift: CGFloat, end: CGFloat, alpha: Double)] = [
+                    (0.72, 0.22, 0.44, 0.45), (0.9, 0.36, 0.66, 0.6),
+                ]
+                for wave in waves {
+                    var edge = Path()
+                    edge.move(to: CGPoint(x: -w * 0.05, y: h * wave.start))
+                    edge.addQuadCurve(to: CGPoint(x: w * 1.05, y: h * wave.end),
+                                      control: CGPoint(x: w * 0.42, y: h * wave.lift))
+                    var area = edge
+                    area.addLine(to: CGPoint(x: w * 1.05, y: h * 1.05))
+                    area.addLine(to: CGPoint(x: -w * 0.05, y: h * 1.05))
+                    area.closeSubpath()
+                    context.fill(area, with: .linearGradient(Gradient(colors: [color.opacity(wave.alpha), color.opacity(0)]),
+                                                             startPoint: CGPoint(x: w * 0.6, y: h * wave.lift),
+                                                             endPoint: CGPoint(x: w * 0.4, y: h * 1.1)))
+                    context.stroke(edge, with: .color(color.opacity(0.6)), lineWidth: hairline)
+                }
+
+            case .orbs:
+                for (x, y, radius, alpha) in [(0.84, 0.08, 0.42, 0.5), (1.0, 0.36, 0.42, 0.4), (0.1, 1.15, 0.36, 0.3)] {
+                    let r = w * radius
+                    let circle = Path(ellipseIn: CGRect(x: w * x - r, y: h * y - r, width: r * 2, height: r * 2))
+                    context.fill(circle, with: .linearGradient(Gradient(colors: [color.opacity(alpha), color.opacity(alpha * 0.2)]),
+                                                               startPoint: CGPoint(x: w * x, y: h * y - r),
+                                                               endPoint: CGPoint(x: w * x, y: h * y + r)))
+                }
+
             case .guilloche:
                 // Fine flowing lines that bunch together on the right, like security printing.
                 for index in 0..<36 {
