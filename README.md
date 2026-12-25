@@ -17,7 +17,7 @@ CardPick answers a simple question at the checkout counter: *which of my cards s
 
 Many people carry three or four credit cards, each with different reward rules: 3% at supermarkets, 5% in rotating categories that need activation, 2% on everything, a bonus only online, or a rate that depends on a membership. Almost nobody remembers which card earns the most, so most purchases go on whatever card is on top of the wallet. Existing tools usually require linking bank accounts.
 
-CardPick only needs to know which card *products* you have, and all its data is bundled with the app. It's built **Bay Area first**: its 179 merchants are places people in San Francisco and the Bay Area actually use, from Trader Joe's and Philz Coffee to Clipper, BART and Costco.
+CardPick only needs to know which card *products* you have, and all its data is bundled with the app. It's built **Bay Area first**: its 288 merchants are places people in San Francisco and the Bay Area actually use, from Trader Joe's and Philz Coffee to Clipper, BART and Costco.
 
 ## Screenshots
 
@@ -35,7 +35,7 @@ CardPick only needs to know which card *products* you have, and all its data is 
 
 ## Features
 
-- **Instant recommendations.** Search 179 merchants with nicknames and typo tolerance ("TJ", "Mickey D's", "chipolte"), or pick one of 17 spending categories.
+- **Instant recommendations.** Search 288 merchants with nicknames and typo tolerance ("TJ", "Mickey D's", "chipolte"), or pick one of 17 spending categories.
 - **Stores near me.** See the stores around you on a map, each with your best card. Optional, and the only feature that uses your location.
 - **Widgets.** A search bar with category shortcuts, your best cards for everyday categories, and small and Lock Screen widgets for one category.
 - **Siri and Shortcuts.** Ask CardPick for the best card at a store or for a category.
@@ -125,17 +125,17 @@ Run all tests from the command line (use a simulator you have installed):
 xcodebuild -project CardPick.xcodeproj -scheme CardPick -destination 'platform=iOS Simulator,name=iPhone 15' test
 ```
 
-Results for version 1.1.0 (Xcode 27.3):
+Latest results (Xcode 27.3). The unit tests are from the version 1.2 branch. The full UI suite last ran on the iPhone 18 Pro and iPad with the new card art, before the newest stores were added, and on the iPhone SE for version 1.1.0:
 
 | | iPhone 18 Pro (iOS 27.3) | iPhone SE (iOS 17.2) | iPad Pro 13-inch (iOS 27.3) |
 |---|---|---|---|
-| Unit tests (Swift Testing) | 90 passed | 90 passed | 90 passed |
+| Unit tests (Swift Testing) | 92 passed | 92 passed | 92 passed |
 | UI tests (XCTest) | 15 passed | 15 passed | 15 passed |
 
 - **Unit tests** cover:
   - the recommendation engine: rotating categories and activation, chosen categories, memberships, limited-time rates, caps, ties and network restrictions;
-  - the real catalog: all 25 cards with sources, and the 179 merchants;
-  - merchant search: aliases and typos;
+  - the real catalog: all 25 cards with sources, and the 288 merchants;
+  - merchant search: typos, and every store found by its name and nicknames;
   - widget and Siri answers, widget links, and matching nearby stores;
   - search history;
   - the onboarding demo: every example has one clear winner.

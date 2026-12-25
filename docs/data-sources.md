@@ -58,9 +58,11 @@ Chase's rewards category FAQ and Costco's payment methods page (customerservice.
 
 ## Merchants
 
-The catalog has 179 Bay Area-focused merchants with aliases, nicknames and common misspellings. A merchant's category reflects its main business; it is **not a confirmed merchant category code**. Issuers decide categories from codes that CardPick can't see.
+The catalog has 288 Bay Area-focused merchants with aliases, nicknames and common misspellings. A merchant's category reflects its main business; it is **not a confirmed merchant category code**. Issuers decide categories from codes that CardPick can't see.
 
-Merchants that are commonly classified differently are marked "may vary" with an explanation, and users can always change the category. Examples: delivery apps, bakeries, EV charging, Clipper reloads, ticket resellers, off-price stores, and AI and software subscriptions.
+Merchants that are commonly classified differently are marked "may vary" with an explanation, and users can always change the category. Examples: delivery apps, bakeries, EV charging, Clipper reloads, ticket resellers, off-price stores, convenience stores, gyms, and AI and software subscriptions.
+
+Version 1.2 adds chains found across the Bay Area: groceries, pharmacies, gas, pet, office, fitness and fast food. Web searches helped spot closed chains and check the ones in doubt, but not every chain was checked one by one. A listed store may not have a location in every city.
 
 **Nearby stores** come from Apple Maps. A store CardPick knows uses its catalog entry; any other store gets a category from the kind of place Apple Maps says it is, which users can change.
 

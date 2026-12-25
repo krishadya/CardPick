@@ -1,6 +1,6 @@
 {
   "catalogVersion": "1.0",
-  "notice": "A Bay Area-focused list of 179 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
+  "notice": "A Bay Area-focused list of 288 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
   "merchants": [
     {
       "id": "trader-joes",
@@ -22,7 +22,8 @@
       "name": "Safeway",
       "aliases": [
         "Safway",
-        "Safe way"
+        "Safe way",
+        "Safeway Pharmacy"
       ],
       "category": "groceries",
       "categoryConfidence": "typical",
@@ -246,7 +247,9 @@
       "aliases": [
         "Costco Wholesale",
         "Cosco",
-        "Costco.com"
+        "Costco.com",
+        "Costco Pharmacy",
+        "Costco Business Center"
       ],
       "category": "warehouseClub",
       "categoryConfidence": "typical",
@@ -308,7 +311,9 @@
       "aliases": [
         "Wal-Mart",
         "Walmart Supercenter",
-        "Wally World"
+        "Wally World",
+        "Walmart Pharmacy",
+        "Walmart Neighborhood Market"
       ],
       "category": "superstore",
       "categoryConfidence": "mayVary",
@@ -2060,6 +2065,1205 @@
       "categoryConfidence": "typical",
       "onlineOnly": false,
       "group": "Phone"
+    },
+    {
+      "id": "foods-co",
+      "name": "Foods Co",
+      "aliases": [
+        "FoodsCo",
+        "Food Co"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "cardenas-markets",
+      "name": "Cardenas Markets",
+      "aliases": [
+        "Cardenas"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "seafood-city",
+      "name": "Seafood City",
+      "aliases": [
+        "Seafood City Supermarket"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "island-pacific-market",
+      "name": "Island Pacific Market",
+      "aliases": [
+        "Island Pacific"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "nijiya-market",
+      "name": "Nijiya Market",
+      "aliases": [
+        "Nijiya"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "mitsuwa-marketplace",
+      "name": "Mitsuwa Marketplace",
+      "aliases": [
+        "Mitsuwa"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "marina-food",
+      "name": "Marina Food",
+      "aliases": [
+        "Marina Foods"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "lunardis-markets",
+      "name": "Lunardi's Markets",
+      "aliases": [
+        "Lunardi's"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "weee",
+      "name": "Weee!",
+      "aliases": [
+        "Weee",
+        "Weee Asian Grocery"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Grocery delivery",
+      "note": "Grocery delivery may be classified as groceries or as general online retail, depending on the issuer."
+    },
+    {
+      "id": "good-eggs",
+      "name": "Good Eggs",
+      "aliases": [
+        "GoodEggs"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Grocery delivery",
+      "note": "Grocery delivery may be classified as groceries or as general online retail, depending on the issuer."
+    },
+    {
+      "id": "thrive-market",
+      "name": "Thrive Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Grocery delivery",
+      "note": "Grocery delivery may be classified as groceries or as general online retail, depending on the issuer."
+    },
+    {
+      "id": "kaiser-permanente-pharmacy",
+      "name": "Kaiser Permanente Pharmacy",
+      "aliases": [
+        "Kaiser Pharmacy",
+        "Kaiser"
+      ],
+      "category": "drugstores",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Pharmacy",
+      "note": "Pharmacies inside a hospital or clinic may be classified as medical services instead of a drugstore."
+    },
+    {
+      "id": "cost-plus-drugs",
+      "name": "Cost Plus Drugs",
+      "aliases": [
+        "Mark Cuban Cost Plus Drugs"
+      ],
+      "category": "drugstores",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Pharmacy",
+      "note": "Online pharmacies may be classified as drugstores or as general online retail."
+    },
+    {
+      "id": "rotten-robbie",
+      "name": "Rotten Robbie",
+      "aliases": [
+        "Robbie's gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "speedway",
+      "name": "Speedway",
+      "aliases": [
+        "Speedway Gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "usa-gasoline",
+      "name": "USA Gasoline",
+      "aliases": [
+        "USA Gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "sinclair",
+      "name": "Sinclair",
+      "aliases": [
+        "Sinclair Oil"
+      ],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "quik-stop",
+      "name": "Quik Stop",
+      "aliases": [
+        "Quick Stop"
+      ],
+      "category": "gas",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gas",
+      "note": "Gas bought at the pump usually counts as gas; purchases inside the store may be classified as a convenience store."
+    },
+    {
+      "id": "circle-k",
+      "name": "Circle K",
+      "aliases": [
+        "CircleK"
+      ],
+      "category": "gas",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gas",
+      "note": "Gas bought at the pump usually counts as gas; purchases inside the store may be classified as a convenience store."
+    },
+    {
+      "id": "loop-neighborhood-market",
+      "name": "Loop Neighborhood Market",
+      "aliases": [
+        "Loop Neighborhood"
+      ],
+      "category": "gas",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gas",
+      "note": "Gas bought at the pump usually counts as gas; purchases inside the store may be classified as a convenience store."
+    },
+    {
+      "id": "safeway-fuel-station",
+      "name": "Safeway Fuel Station",
+      "aliases": [
+        "Safeway Gas",
+        "Safeway Fuel"
+      ],
+      "category": "gas",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gas",
+      "note": "Gas at a store's own station usually counts as gas, but it may be charged as the store instead."
+    },
+    {
+      "id": "sams-club-fuel-center",
+      "name": "Sam's Club Fuel Center",
+      "aliases": [
+        "Sams Club Gas",
+        "Sam's Gas"
+      ],
+      "category": "gas",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gas",
+      "note": "Gas at a store's own station usually counts as gas, but it may be charged as the store instead."
+    },
+    {
+      "id": "7-eleven",
+      "name": "7-Eleven",
+      "aliases": [
+        "7 11",
+        "711",
+        "Seven Eleven",
+        "7Eleven"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Convenience store",
+      "note": "Convenience stores may be classified as convenience, gas or grocery, depending on the location and the issuer."
+    },
+    {
+      "id": "petco",
+      "name": "Petco",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pet store"
+    },
+    {
+      "id": "petsmart",
+      "name": "PetSmart",
+      "aliases": [
+        "Pet Smart"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pet store"
+    },
+    {
+      "id": "pet-food-express",
+      "name": "Pet Food Express",
+      "aliases": [
+        "PFE"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pet store"
+    },
+    {
+      "id": "staples",
+      "name": "Staples",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Office supplies"
+    },
+    {
+      "id": "office-depot",
+      "name": "Office Depot",
+      "aliases": [
+        "OfficeMax",
+        "Office Max"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Office supplies"
+    },
+    {
+      "id": "fedex-office",
+      "name": "FedEx Office",
+      "aliases": [
+        "FedEx",
+        "Kinkos"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Shipping & printing",
+      "note": "Shipping and printing services don't fit a standard bonus category for most cards."
+    },
+    {
+      "id": "the-ups-store",
+      "name": "The UPS Store",
+      "aliases": [
+        "UPS Store",
+        "UPS"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Shipping & printing",
+      "note": "Shipping and printing services don't fit a standard bonus category for most cards."
+    },
+    {
+      "id": "usps",
+      "name": "USPS",
+      "aliases": [
+        "Post Office",
+        "US Postal Service"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Shipping & printing",
+      "note": "Shipping and printing services don't fit a standard bonus category for most cards."
+    },
+    {
+      "id": "24-hour-fitness",
+      "name": "24 Hour Fitness",
+      "aliases": [
+        "24hr Fitness",
+        "24 Hr Fitness"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "planet-fitness",
+      "name": "Planet Fitness",
+      "aliases": [
+        "PF Gym"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "crunch-fitness",
+      "name": "Crunch Fitness",
+      "aliases": [
+        "Crunch Gym",
+        "Crunch"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "equinox",
+      "name": "Equinox",
+      "aliases": [],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "fitness-sf",
+      "name": "Fitness SF",
+      "aliases": [
+        "FitnessSF"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "bay-club",
+      "name": "Bay Club",
+      "aliases": [
+        "The Bay Club"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "ymca",
+      "name": "YMCA",
+      "aliases": [
+        "The Y"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "orangetheory-fitness",
+      "name": "Orangetheory Fitness",
+      "aliases": [
+        "Orange Theory",
+        "OTF"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "barrys",
+      "name": "Barry's",
+      "aliases": [
+        "Barry's Bootcamp"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "corepower-yoga",
+      "name": "CorePower Yoga",
+      "aliases": [
+        "Core Power Yoga"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "soulcycle",
+      "name": "SoulCycle",
+      "aliases": [
+        "Soul Cycle"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "club-pilates",
+      "name": "Club Pilates",
+      "aliases": [],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "anytime-fitness",
+      "name": "Anytime Fitness",
+      "aliases": [],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "f45-training",
+      "name": "F45 Training",
+      "aliases": [
+        "F45"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "touchstone-climbing",
+      "name": "Touchstone Climbing",
+      "aliases": [
+        "Mission Cliffs",
+        "Dogpatch Boulders"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "classpass",
+      "name": "ClassPass",
+      "aliases": [
+        "Class Pass"
+      ],
+      "category": "other",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": true,
+      "group": "Gym",
+      "note": "Gyms don't fit CardPick's bonus categories, so the base rate is shown. A few cards may treat fitness separately."
+    },
+    {
+      "id": "carls-jr",
+      "name": "Carl's Jr.",
+      "aliases": [
+        "Carls Junior"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "del-taco",
+      "name": "Del Taco",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "raising-canes",
+      "name": "Raising Cane's",
+      "aliases": [
+        "Canes",
+        "Raising Canes Chicken Fingers"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "the-habit-burger-grill",
+      "name": "The Habit Burger Grill",
+      "aliases": [
+        "Habit Burger",
+        "The Habit"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "arbys",
+      "name": "Arby's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "sonic-drive-in",
+      "name": "Sonic Drive-In",
+      "aliases": [
+        "Sonic"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "daves-hot-chicken",
+      "name": "Dave's Hot Chicken",
+      "aliases": [
+        "Daves Chicken"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "churchs-texas-chicken",
+      "name": "Church's Texas Chicken",
+      "aliases": [
+        "Church's Chicken"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "the-melt",
+      "name": "The Melt",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "jersey-mikes-subs",
+      "name": "Jersey Mike's Subs",
+      "aliases": [
+        "Jersey Mike's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "jimmy-johns",
+      "name": "Jimmy John's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "firehouse-subs",
+      "name": "Firehouse Subs",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "ikes-love-and-sandwiches",
+      "name": "Ike's Love & Sandwiches",
+      "aliases": [
+        "Ike's",
+        "Ike's Sandwiches"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "togos",
+      "name": "Togo's",
+      "aliases": [
+        "Togos Sandwiches"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "mr-pickles",
+      "name": "Mr. Pickle's",
+      "aliases": [
+        "Mr Pickles"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "rubios",
+      "name": "Rubio's",
+      "aliases": [
+        "Rubio's Coastal Grill"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "qdoba",
+      "name": "Qdoba",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "landl-hawaiian-barbecue",
+      "name": "L&L Hawaiian Barbecue",
+      "aliases": [
+        "L&L",
+        "L and L"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "yoshinoya",
+      "name": "Yoshinoya",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "auntie-annes",
+      "name": "Auntie Anne's",
+      "aliases": [
+        "Auntie Anne's Pretzels"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "wetzels-pretzels",
+      "name": "Wetzel's Pretzels",
+      "aliases": [
+        "Wetzels"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "cinnabon",
+      "name": "Cinnabon",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "dairy-queen",
+      "name": "Dairy Queen",
+      "aliases": [
+        "DQ"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "wienerschnitzel",
+      "name": "Wienerschnitzel",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "aandw-restaurants",
+      "name": "A&W Restaurants",
+      "aliases": [
+        "A&W"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "panera-bread",
+      "name": "Panera Bread",
+      "aliases": [
+        "Panera"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "nick-the-greek",
+      "name": "Nick the Greek",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "the-halal-guys",
+      "name": "The Halal Guys",
+      "aliases": [
+        "Halal Guys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "gotts-roadside",
+      "name": "Gott's Roadside",
+      "aliases": [
+        "Gott's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "asian-box",
+      "name": "Asian Box",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "curry-up-now",
+      "name": "Curry Up Now",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "pieology",
+      "name": "Pieology",
+      "aliases": [
+        "Pieology Pizzeria"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "blaze-pizza",
+      "name": "Blaze Pizza",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "mod-pizza",
+      "name": "MOD Pizza",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "papa-johns",
+      "name": "Papa Johns",
+      "aliases": [
+        "Papa John's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "papa-murphys",
+      "name": "Papa Murphy's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "mountain-mikes-pizza",
+      "name": "Mountain Mike's Pizza",
+      "aliases": [
+        "Mountain Mike's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "pizza-my-heart",
+      "name": "Pizza My Heart",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "buffalo-wild-wings",
+      "name": "Buffalo Wild Wings",
+      "aliases": [
+        "BWW",
+        "BDubs"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "baskin-robbins",
+      "name": "Baskin-Robbins",
+      "aliases": [
+        "Baskin Robbins",
+        "31 Flavors"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "cold-stone-creamery",
+      "name": "Cold Stone Creamery",
+      "aliases": [
+        "Cold Stone"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "ben-and-jerrys",
+      "name": "Ben & Jerry's",
+      "aliases": [
+        "Ben and Jerrys"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "yogurtland",
+      "name": "Yogurtland",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "pinkberry",
+      "name": "Pinkberry",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "salt-and-straw",
+      "name": "Salt & Straw",
+      "aliases": [
+        "Salt and Straw"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "jamba",
+      "name": "Jamba",
+      "aliases": [
+        "Jamba Juice"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Smoothies"
+    },
+    {
+      "id": "gong-cha",
+      "name": "Gong Cha",
+      "aliases": [
+        "Gongcha"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "kung-fu-tea",
+      "name": "Kung Fu Tea",
+      "aliases": [
+        "KFT"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "sharetea",
+      "name": "Sharetea",
+      "aliases": [
+        "Share Tea"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "happy-lemon",
+      "name": "Happy Lemon",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "t4",
+      "name": "T4",
+      "aliases": [
+        "T4 Tea"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "teaspoon",
+      "name": "Teaspoon",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "tp-tea",
+      "name": "TP Tea",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "quickly",
+      "name": "Quickly",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "krispy-kreme",
+      "name": "Krispy Kreme",
+      "aliases": [
+        "Krispy Creme"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "crumbl",
+      "name": "Crumbl",
+      "aliases": [
+        "Crumbl Cookies"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "insomnia-cookies",
+      "name": "Insomnia Cookies",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "noahs-ny-bagels",
+      "name": "Noah's NY Bagels",
+      "aliases": [
+        "Noah's Bagels",
+        "Noahs"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "boudin-bakery",
+      "name": "Boudin Bakery",
+      "aliases": [
+        "Boudin"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "85-c-bakery-cafe",
+      "name": "85°C Bakery Cafe",
+      "aliases": [
+        "85C",
+        "85 Degrees"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "paris-baguette",
+      "name": "Paris Baguette",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "nothing-bundt-cakes",
+      "name": "Nothing Bundt Cakes",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
     }
   ]
 }

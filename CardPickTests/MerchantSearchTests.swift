@@ -80,4 +80,29 @@ struct MerchantSearchTests {
         #expect(MerchantSearch.normalize("  In-N-Out  Burger! ") == "in n out burger")
         #expect(MerchantSearch.normalize("Café") == "cafe")
     }
+
+    @Test func everyBundledStoreIsFoundByItsNameAndNicknames() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let index = MerchantSearch.Index(stores)
+        for store in stores {
+            for name in [store.name] + store.aliases {
+                #expect(index.results(for: name).first?.id == store.id, "\(name) should find \(store.name)")
+            }
+        }
+    }
+
+    @Test func bayWideChainsHaveTheRightCategory() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let expected: [(query: String, id: String, category: SpendCategory)] = [
+            ("foodsco", "foods-co", .groceries), ("rotten rob", "rotten-robbie", .gas),
+            ("petsmrt", "petsmart", .shopping), ("office max", "office-depot", .shopping),
+            ("24 hour", "24-hour-fitness", .other), ("canes", "raising-canes", .dining),
+            ("jamba juice", "jamba", .dining), ("costco pharmacy", "costco", .warehouseClub),
+        ]
+        for item in expected {
+            let first = MerchantSearch.results(for: item.query, in: stores).first
+            #expect(first?.id == item.id, "\(item.query)")
+            #expect(first?.category == item.category, "\(item.query)")
+        }
+    }
 }
