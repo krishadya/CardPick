@@ -397,11 +397,12 @@ struct BundledCatalogRecommendationTests {
         let result = engine.recommend(for: context, wallet: allCards())
         #expect(result.ranked.allSatisfy { $0.card.network == .visa })
         #expect(Set(result.excluded.map(\.card.network)) == [.amex, .mastercard, .discover])
-        // Three Visa cards earn 2% here: the Costco card at Costco, Active Cash on
-        // everything and Customized Cash at wholesale clubs.
+        // Four Visa cards earn 2% here: the Costco card at Costco, Active Cash and
+        // Venture X on everything, and Customized Cash at wholesale clubs.
         #expect(result.best?.effectivePercent == 2)
         let tied = Set(([result.best] + result.tiedWithBest).compactMap { $0?.card.id })
-        #expect(tied == ["costco-anywhere-visa", "wells-fargo-active-cash", "bofa-customized-cash"])
+        #expect(tied == ["costco-anywhere-visa", "wells-fargo-active-cash", "bofa-customized-cash",
+                         "capital-one-venture-x"])
     }
 
     @Test func costcoGasEarnsFivePercentOnCostcoCard() {
@@ -443,6 +444,51 @@ struct BundledCatalogRecommendationTests {
     @Test func blueCashEverydayOnlineRetailNeedsOnline() {
         #expect(best("target", channel: .online, wallet: card("amex-blue-cash-everyday"))?.earnRate == 3)
         #expect(best("target", channel: .inStore, wallet: card("amex-blue-cash-everyday"))?.earnRate == 1)
+    }
+
+    // MARK: Cards added in version 1.1
+
+    @Test func amexAndCitiPointsUseTheirLowerCashValues() {
+        let gold = best("chipotle", channel: .inStore, wallet: card("amex-gold"))
+        #expect(gold?.earnRate == 4)
+        #expect(abs((gold?.effectivePercent ?? 0) - 2.4) < 0.0001)
+        #expect(best("chipotle", channel: .inStore, wallet: card("citi-strata-premier"))?.effectivePercent == 1.5)
+    }
+
+    @Test func blueCashPreferredLeadsAtSupermarkets() {
+        #expect(best("safeway", channel: .inStore, wallet: allCards())?.card.id == "amex-blue-cash-preferred")
+        #expect(best("safeway", channel: .inStore, wallet: allCards())?.earnRate == 6)
+    }
+
+    @Test func appleCardNeedsApplePayOutsideApple() {
+        #expect(best("apple-store", channel: .inStore, wallet: card("apple-card"))?.earnRate == 3)
+        let nike = best("nike", channel: .inStore, wallet: card("apple-card"))
+        #expect(nike?.earnRate == 3)
+        #expect(nike?.isConditional == true)
+        let safeway = best("safeway", channel: .inStore, wallet: card("apple-card"))
+        #expect(safeway?.earnRate == 2)
+        #expect(safeway?.isConditional == true)
+    }
+
+    @Test func payPalRateIsOnlineOnly() {
+        #expect(best("nike", channel: .online, wallet: card("paypal-cashback-mastercard"))?.earnRate == 3)
+        #expect(best("nike", channel: .inStore, wallet: card("paypal-cashback-mastercard"))?.earnRate == 1.5)
+        #expect(best("amazon", channel: .online, wallet: card("paypal-cashback-mastercard"))?.earnRate == 1.5)
+    }
+
+    @Test func freedomFlexRotatingNeedsActivation() {
+        let activated = CardSettings(selectedChoiceID: nil, activatedPeriodIDs: ["2026-q4"], hasMembership: true)
+        #expect(best("safeway", channel: .inStore, wallet: card("chase-freedom-flex"))?.earnRate == 1)
+        #expect(best("safeway", channel: .inStore, wallet: card("chase-freedom-flex", activated))?.earnRate == 5)
+        #expect(best("target", channel: .inStore, wallet: card("chase-freedom-flex", activated))?.earnRate == 1)
+    }
+
+    @Test func merchantSpecificRatesOnNewCards() {
+        #expect(best("target", channel: .inStore, wallet: allCards())?.card.id == "target-circle-card")
+        #expect(best("verizon", channel: .online, wallet: card("wells-fargo-autograph"))?.earnRate == 3)
+        #expect(best("pge", channel: .online, wallet: card("wells-fargo-autograph"))?.earnRate == 1)
+        #expect(best("united", channel: .online, wallet: card("chase-sapphire-reserve"))?.earnRate == 4)
+        #expect(best("expedia", channel: .online, wallet: card("chase-sapphire-reserve"))?.earnRate == 1)
     }
 }
 

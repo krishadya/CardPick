@@ -1,7 +1,7 @@
 {
-  "catalogVersion": "1.0",
+  "catalogVersion": "1.1",
   "dataStatus": "verified",
-  "notice": "Reward rates, fees and rules were checked against each issuer's official website on December 15, 2026. Issuers change terms often, and introductory offers are shown separately and never used in recommendations. Estimates are not guaranteed.",
+  "notice": "Reward rates, fees and rules were checked against each issuer's official website between December 15 and December 24, 2026. Issuers change terms often, and introductory offers are shown separately and never used in recommendations. Estimates are not guaranteed.",
   "cards": [
     {
       "id": "chase-freedom-unlimited",
@@ -227,7 +227,8 @@
         "Complimentary Hertz Five Star status (enrollment required)"
       ],
       "restrictions": [
-        "The 5% travel and entertainment rates only apply to bookings through Capital One's own platforms"
+        "The 5% travel and entertainment rates only apply to bookings through Capital One's own platforms",
+        "Capital One issues this card on more than one network, including Discover. Check the logo on your card before shopping at Costco."
       ],
       "art": {
         "gradient": [
@@ -254,6 +255,10 @@
         {
           "title": "Capital One Quicksilver",
           "url": "https://www.capitalone.com/credit-cards/quicksilver/"
+        },
+        {
+          "title": "Capital One cards by network",
+          "url": "https://www.capitalone.com/help-center/credit-cards/extended-warranty-benefits/"
         }
       ],
       "dataStatus": "verified",
@@ -690,7 +695,8 @@
       ],
       "restrictions": [
         "Superstores like Walmart and Target don't count as grocery stores",
-        "Cable, digital streaming and membership services don't count as entertainment"
+        "Cable, digital streaming and membership services don't count as entertainment",
+        "Capital One issues this card on more than one network, including Discover. Check the logo on your card before shopping at Costco."
       ],
       "art": {
         "gradient": [
@@ -717,6 +723,10 @@
         {
           "title": "Capital One Savor",
           "url": "https://www.capitalone.com/credit-cards/savor/"
+        },
+        {
+          "title": "Capital One cards by network",
+          "url": "https://www.capitalone.com/help-center/credit-cards/extended-warranty-benefits/"
         }
       ],
       "dataStatus": "verified",
@@ -1126,6 +1136,1320 @@
       ],
       "dataStatus": "verified",
       "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "chase-freedom-flex",
+      "name": "Freedom Flex",
+      "issuer": "Chase",
+      "network": "mastercard",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1,
+        "valuationNote": "Chase tracks this card's rewards as points: 1 point = 1 cent."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on all other purchases",
+      "rules": [
+        {
+          "id": "cff-dining",
+          "title": "3% cash back on dining at restaurants, including takeout and eligible delivery",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "cff-drugstores",
+          "title": "3% cash back at drugstores",
+          "rate": 3,
+          "categories": [
+            "drugstores"
+          ]
+        }
+      ],
+      "rotating": {
+        "rate": 5,
+        "cap": {
+          "amount": 1500,
+          "period": "quarter",
+          "rateAfterCap": 1
+        },
+        "requiresActivation": true,
+        "upcomingNote": "Chase announces each quarter's categories ahead of time.",
+        "periods": [
+          {
+            "id": "2026-q4",
+            "title": "Oct–Dec 2026",
+            "start": "2026-10-01",
+            "end": "2026-12-31",
+            "categoryTitle": "Grocery Stores and Dining",
+            "categories": [
+              "groceries",
+              "dining"
+            ],
+            "excludedMerchantIDs": [
+              "walmart",
+              "target"
+            ],
+            "note": "Walmart and Target don't qualify. The activation period for this quarter has closed. American Red Cross donations also earn 5%."
+          },
+          {
+            "id": "2027-q1",
+            "title": "Jan–Mar 2027",
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "categoryTitle": "Grocery Stores and Top Streaming Services",
+            "categories": [
+              "groceries",
+              "streaming"
+            ],
+            "excludedMerchantIDs": [
+              "walmart",
+              "target",
+              "crunchyroll",
+              "prime-video"
+            ],
+            "note": "Walmart and Target don't qualify. Only services on Chase's list of top streaming services earn 5%."
+          },
+          {
+            "id": "2027-q2",
+            "title": "Apr–Jun 2027",
+            "start": "2027-04-01",
+            "end": "2027-06-30",
+            "categoryTitle": "Gas Stations, EV Charging, Public Transit and Live Entertainment",
+            "categories": [
+              "gas",
+              "evCharging",
+              "transit",
+              "entertainment"
+            ],
+            "excludedMerchantIDs": [
+              "uber",
+              "lyft",
+              "waymo",
+              "fastrak",
+              "parkmobile",
+              "amc",
+              "cinemark",
+              "alamo-drafthouse",
+              "exploratorium",
+              "cal-academy",
+              "sf-zoo",
+              "great-america",
+              "six-flags"
+            ],
+            "note": "CardPick doesn't count rideshare, tolls, parking, movie theaters or attractions, because Chase's page doesn't confirm them."
+          }
+        ]
+      },
+      "introOffers": [
+        "$200 bonus after you spend $500 in the first 3 months",
+        "0% intro APR for 15 months on purchases and balance transfers, then 18.49%–27.99% variable APR"
+      ],
+      "benefits": [
+        "5% on rotating quarterly categories (up to $1,500 in combined purchases each quarter) when you activate",
+        "5% on travel purchased through Chase Travel",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "You must activate each quarter to earn 5%"
+      ],
+      "art": {
+        "gradient": [
+          "#0A1A4A",
+          "#123B8C",
+          "#0B2464"
+        ],
+        "pattern": "lightStreak",
+        "patternColor": "#3FA9F5",
+        "patternOpacity": 0.8,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "CHASE",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "boldItalic",
+        "namePlacement": "top",
+        "chip": "silver",
+        "wordmarkScale": 0.75,
+        "printedName": "freedom",
+        "printedSubtitle": "FLEX",
+        "nameScale": 1.3,
+        "glow": {
+          "color": "#4FC3F7",
+          "x": 0.75,
+          "y": 0.6,
+          "radius": 0.5,
+          "opacity": 0.35
+        }
+      },
+      "sources": [
+        {
+          "title": "Chase Freedom Flex",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+        },
+        {
+          "title": "Chase rewards category definitions",
+          "url": "https://www.chase.com/personal/credit-cards/rewards-category-faq"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "chase-sapphire-reserve",
+      "name": "Sapphire Reserve",
+      "issuer": "Chase",
+      "network": "visa",
+      "annualFee": 795,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Chase Ultimate Rewards points",
+        "centsPerPoint": 1,
+        "valuationNote": "Valued at 1 cent per point, Chase's cash redemption value. Travel redemptions can be worth more."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on all other purchases",
+      "rules": [
+        {
+          "id": "csr-flights",
+          "title": "4x points on flights booked directly with airlines",
+          "rate": 4,
+          "categories": [],
+          "merchantIDs": [
+            "united",
+            "alaska-airlines",
+            "southwest",
+            "delta",
+            "american-airlines",
+            "jetblue"
+          ],
+          "shortLabel": "flights booked direct"
+        },
+        {
+          "id": "csr-hotels",
+          "title": "4x points on hotels booked directly",
+          "rate": 4,
+          "categories": [],
+          "merchantIDs": [
+            "marriott",
+            "hilton",
+            "hyatt"
+          ],
+          "shortLabel": "hotels booked direct"
+        },
+        {
+          "id": "csr-dining",
+          "title": "3x points on dining",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "csr-lyft",
+          "title": "5x points on Lyft rides",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "lyft"
+          ],
+          "validUntil": "2027-09-30"
+        }
+      ],
+      "introOffers": [
+        "100,000 bonus points after you spend $6,000 in the first 3 months"
+      ],
+      "benefits": [
+        "8x points on travel booked through Chase Travel",
+        "$300 annual travel credit",
+        "$300 in annual dining credits (terms apply)",
+        "$300 in annual StubHub credits (terms apply)",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "$795 annual fee, plus $195 for each authorized user",
+        "Flights and hotels earn 4x only when booked directly with the airline or hotel"
+      ],
+      "art": {
+        "gradient": [
+          "#0A1020",
+          "#141F38",
+          "#2B3A5C"
+        ],
+        "pattern": "guilloche",
+        "patternColor": "#8E9BB8",
+        "patternOpacity": 0.35,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "CHASE",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "top",
+        "chip": "silver",
+        "glow": {
+          "color": "#E8D3A0",
+          "x": 0.98,
+          "y": 0.08,
+          "radius": 0.4,
+          "opacity": 0.6
+        },
+        "wordmarkScale": 0.75,
+        "printedName": "SAPPHIRE",
+        "printedSubtitle": "RESERVE",
+        "nameScale": 1.05,
+        "showsNetwork": false
+      },
+      "sources": [
+        {
+          "title": "Chase Sapphire Reserve",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "title": "Sapphire Reserve rewards program agreement",
+          "url": "https://www.chase.com/sapphirereserve/rewardsagreement"
+        },
+        {
+          "title": "Chase Visa credit cards",
+          "url": "https://creditcards.chase.com/visa-credit-cards"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "citi-double-cash",
+      "name": "Double Cash",
+      "issuer": "Citi",
+      "network": "mastercard",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1,
+        "valuationNote": "Citi tracks this card's rewards as ThankYou points that can be redeemed for cash back."
+      },
+      "baseRate": 2,
+      "baseRateDescription": "2% cash back on every purchase: 1% when you buy and 1% as you pay",
+      "rules": [],
+      "introOffers": [
+        "$200 cash back after you spend $1,500 in the first 6 months",
+        "0% intro APR for 12 months on purchases and 18 months on balance transfers, then 18.74%–28.99% variable APR"
+      ],
+      "benefits": [
+        "Extra 3% cash back on hotels, car rentals and attractions booked through Citi Travel",
+        "No caps and no category enrollment"
+      ],
+      "restrictions": [
+        "The second 1% is earned as you pay your bill"
+      ],
+      "art": {
+        "gradient": [
+          "#0B3B7A",
+          "#0F6E8C",
+          "#0A5A4A"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "citi",
+        "issuerStyle": "boldSans",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "belowChip",
+        "chip": "silver",
+        "wordmarkScale": 1.7,
+        "printedName": "DOUBLE CASH",
+        "nameScale": 0.8,
+        "glow": {
+          "color": "#4FD0C0",
+          "x": 0.6,
+          "y": 0.45,
+          "radius": 0.4,
+          "opacity": 0.5
+        }
+      },
+      "sources": [
+        {
+          "title": "Citi Double Cash",
+          "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "citi-strata-premier",
+      "name": "Strata Premier",
+      "issuer": "Citi",
+      "network": "mastercard",
+      "annualFee": 95,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Citi ThankYou points",
+        "centsPerPoint": 0.5,
+        "valuationNote": "Valued at 0.5 cents per point, Citi's cash value. Citi shows the same points worth 1 cent each toward travel or gift cards, so those redemptions earn twice what is shown."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on all other purchases",
+      "rules": [
+        {
+          "id": "strata-dining",
+          "title": "3x points at restaurants",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "strata-groceries",
+          "title": "3x points at supermarkets",
+          "rate": 3,
+          "categories": [
+            "groceries"
+          ]
+        },
+        {
+          "id": "strata-gas",
+          "title": "3x points at gas stations and EV charging",
+          "rate": 3,
+          "categories": [
+            "gas",
+            "evCharging"
+          ]
+        },
+        {
+          "id": "strata-travel",
+          "title": "3x points on air travel and hotels",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "united",
+            "alaska-airlines",
+            "southwest",
+            "delta",
+            "american-airlines",
+            "jetblue",
+            "marriott",
+            "hilton",
+            "hyatt"
+          ],
+          "shortLabel": "air travel and hotels"
+        }
+      ],
+      "introOffers": [
+        "60,000 bonus points after you spend $4,000 in the first 3 months"
+      ],
+      "benefits": [
+        "10x points on hotels, car rentals and attractions booked on cititravel.com",
+        "$100 annual hotel benefit (terms apply)",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "$95 annual fee"
+      ],
+      "art": {
+        "gradient": [
+          "#3A3D42",
+          "#5D6167",
+          "#33363B"
+        ],
+        "pattern": "guilloche",
+        "patternColor": "#C9CDD2",
+        "patternOpacity": 0.6,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "citi",
+        "issuerStyle": "boldSans",
+        "nameStyle": "lightSans",
+        "namePlacement": "topTrailing",
+        "chip": "silver",
+        "wordmarkScale": 1.7,
+        "printedName": "Strata\nPremier",
+        "nameScale": 0.85
+      },
+      "sources": [
+        {
+          "title": "Citi Strata Premier",
+          "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        },
+        {
+          "title": "Citi ThankYou points value",
+          "url": "https://www.thankyou.com/pointsTransparency.htm"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "amex-gold",
+      "name": "Gold Card",
+      "issuer": "American Express",
+      "network": "amex",
+      "annualFee": 325,
+      "program": {
+        "kind": "points",
+        "name": "Membership Rewards points",
+        "centsPerPoint": 0.6,
+        "valuationNote": "Valued at 0.6 cents per point, Amex's statement credit value. Amex says points can be worth up to 1 cent for flights booked through Amex Travel, so travel redemptions can earn more than shown."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on other eligible purchases",
+      "rules": [
+        {
+          "id": "gold-dining",
+          "title": "4x points at restaurants worldwide",
+          "rate": 4,
+          "categories": [
+            "dining"
+          ],
+          "cap": {
+            "amount": 50000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
+        },
+        {
+          "id": "gold-groceries",
+          "title": "4x points at U.S. supermarkets",
+          "rate": 4,
+          "categories": [
+            "groceries"
+          ],
+          "cap": {
+            "amount": 25000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
+        },
+        {
+          "id": "gold-flights",
+          "title": "3x points on flights booked directly with airlines",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "united",
+            "alaska-airlines",
+            "southwest",
+            "delta",
+            "american-airlines",
+            "jetblue"
+          ],
+          "shortLabel": "flights"
+        }
+      ],
+      "introOffers": [],
+      "benefits": [
+        "3x points on flights booked through Amex Travel",
+        "5x points on prepaid hotels and 2x points on prepaid cars and cruises booked through Amex Travel",
+        "Dining, Uber Cash, Resy and Dunkin' credits (enrollment and terms apply)"
+      ],
+      "restrictions": [
+        "$325 annual fee",
+        "Only U.S. supermarkets earn 4x",
+        "Some merchants, especially small businesses, may not accept American Express"
+      ],
+      "art": {
+        "gradient": [
+          "#C9A24A",
+          "#EBD68F",
+          "#B88D34"
+        ],
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.18,
+        "foreground": "#3A2C0C",
+        "issuerWordmark": "AMERICAN EXPRESS",
+        "issuerStyle": "condensedCaps",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "bottom",
+        "chip": "silver",
+        "wordmarkScale": 1.45,
+        "showsNetwork": false,
+        "glow": {
+          "color": "#FFF3C4",
+          "x": 0.3,
+          "y": 0.2,
+          "radius": 0.6,
+          "opacity": 0.6
+        },
+        "printedName": "GOLD",
+        "nameScale": 0.8
+      },
+      "sources": [
+        {
+          "title": "American Express Gold Card",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        },
+        {
+          "title": "Amex: what points are worth",
+          "url": "https://www.americanexpress.com/en-us/credit-cards/credit-intel/american-express-points-value/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "amex-blue-cash-preferred",
+      "name": "Blue Cash Preferred",
+      "issuer": "American Express",
+      "network": "amex",
+      "annualFee": 95,
+      "annualFeeNote": "$0 for the first year, then $95",
+      "program": {
+        "kind": "cashBack",
+        "name": "Reward Dollars",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% cash back on other eligible purchases",
+      "rules": [
+        {
+          "id": "bcp-groceries",
+          "title": "6% cash back at U.S. supermarkets",
+          "rate": 6,
+          "categories": [
+            "groceries"
+          ],
+          "cap": {
+            "amount": 6000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
+        },
+        {
+          "id": "bcp-streaming",
+          "title": "6% cash back on select U.S. streaming subscriptions",
+          "rate": 6,
+          "categories": [
+            "streaming"
+          ],
+          "conditionNote": "Only streaming services on Amex's list earn 6%"
+        },
+        {
+          "id": "bcp-transit",
+          "title": "3% cash back on transit, including rideshare, parking, tolls, trains and buses",
+          "rate": 3,
+          "categories": [
+            "transit"
+          ]
+        },
+        {
+          "id": "bcp-gas",
+          "title": "3% cash back at U.S. gas stations",
+          "rate": 3,
+          "categories": [
+            "gas"
+          ]
+        }
+      ],
+      "introOffers": [
+        "$300 back after you spend $3,000 in the first 6 months"
+      ],
+      "benefits": [
+        "$120 Disney Streaming Credit each year (enrollment required)"
+      ],
+      "restrictions": [
+        "$0 intro annual fee for the first year, then $95",
+        "6% at U.S. supermarkets is limited to $6,000 in purchases per year, then 1%",
+        "Some merchants, especially small businesses, may not accept American Express"
+      ],
+      "art": {
+        "gradient": [
+          "#0B1A38",
+          "#16305E",
+          "#091428"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "AMERICAN\nEXPRESS",
+        "issuerStyle": "condensedCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "glow": {
+          "color": "#5E8FC9",
+          "x": 0.3,
+          "y": 0.5,
+          "radius": 0.5,
+          "opacity": 0.5
+        },
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 1.55,
+        "showsNetwork": false
+      },
+      "sources": [
+        {
+          "title": "American Express Blue Cash Preferred",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "amex-platinum",
+      "name": "Platinum Card",
+      "issuer": "American Express",
+      "network": "amex",
+      "annualFee": 895,
+      "program": {
+        "kind": "points",
+        "name": "Membership Rewards points",
+        "centsPerPoint": 0.6,
+        "valuationNote": "Valued at 0.6 cents per point, Amex's statement credit value. Amex says points can be worth up to 1 cent for flights booked through Amex Travel, so travel redemptions can earn more than shown."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on other eligible purchases",
+      "rules": [
+        {
+          "id": "plat-flights",
+          "title": "5x points on flights booked directly with airlines",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "united",
+            "alaska-airlines",
+            "southwest",
+            "delta",
+            "american-airlines",
+            "jetblue"
+          ],
+          "shortLabel": "flights booked direct",
+          "cap": {
+            "amount": 500000,
+            "period": "year",
+            "rateAfterCap": 1
+          }
+        }
+      ],
+      "introOffers": [
+        "As high as 175,000 points after you spend $12,000 in the first 6 months (offers vary)"
+      ],
+      "benefits": [
+        "5x points on flights and prepaid hotels booked through Amex Travel",
+        "Annual travel, dining and lifestyle credits (enrollment and terms apply)"
+      ],
+      "restrictions": [
+        "$895 annual fee",
+        "Most everyday purchases earn 1x, so this card is mainly for flights and its credits",
+        "Some merchants, especially small businesses, may not accept American Express"
+      ],
+      "art": {
+        "gradient": [
+          "#A9AEB4",
+          "#E3E6E9",
+          "#9AA0A6"
+        ],
+        "pattern": "brushed",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.25,
+        "foreground": "#25292E",
+        "issuerWordmark": "AMERICAN EXPRESS",
+        "issuerStyle": "condensedCaps",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "bottom",
+        "chip": "silver",
+        "wordmarkScale": 1.45,
+        "showsNetwork": false,
+        "printedName": "PLATINUM",
+        "nameScale": 0.8
+      },
+      "sources": [
+        {
+          "title": "American Express Platinum Card",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        },
+        {
+          "title": "Amex: what points are worth",
+          "url": "https://www.americanexpress.com/en-us/credit-cards/credit-intel/american-express-points-value/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "capital-one-venture",
+      "name": "Venture Rewards",
+      "issuer": "Capital One",
+      "network": "discover",
+      "annualFee": 95,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Capital One miles",
+        "centsPerPoint": 1,
+        "valuationNote": "Valued at 1 cent per mile toward travel, as shown on Capital One's page. Capital One doesn't publish a cash value there, and cash redemptions can be worth less."
+      },
+      "baseRate": 2,
+      "baseRateDescription": "2x miles on every purchase",
+      "rules": [],
+      "introOffers": [
+        "75,000 bonus miles after you spend $4,000 in the first 3 months"
+      ],
+      "benefits": [
+        "5x miles on hotels, vacation rentals and rental cars booked through Capital One Travel",
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "$95 annual fee",
+        "Capital One's help page lists Venture under Discover, but your card may use another network. Check the logo on your card before shopping at Costco."
+      ],
+      "art": {
+        "gradient": [
+          "#0A2240",
+          "#123A66",
+          "#081A33"
+        ],
+        "pattern": "sweepingBands",
+        "patternColor": "#2C6CA8",
+        "patternOpacity": 0.25,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "Capital One",
+        "issuerStyle": "boldItalic",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "belowChip",
+        "chip": "silver",
+        "gradientDirection": "vertical",
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 0.95,
+        "printedName": "VENTURE",
+        "showsNetwork": false
+      },
+      "sources": [
+        {
+          "title": "Capital One Venture",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        },
+        {
+          "title": "Capital One cards by network",
+          "url": "https://www.capitalone.com/help-center/credit-cards/extended-warranty-benefits/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "capital-one-venture-x",
+      "name": "Venture X",
+      "issuer": "Capital One",
+      "network": "visa",
+      "annualFee": 395,
+      "program": {
+        "kind": "points",
+        "name": "Capital One miles",
+        "centsPerPoint": 1,
+        "valuationNote": "Valued at 1 cent per mile toward travel: Capital One says 10,000 miles equal $100 towards travel. Cash redemptions can be worth less."
+      },
+      "baseRate": 2,
+      "baseRateDescription": "2x miles on every purchase",
+      "rules": [],
+      "introOffers": [
+        "75,000 bonus miles after you spend $4,000 in the first 3 months"
+      ],
+      "benefits": [
+        "10x miles on hotels and rental cars, and 5x miles on flights and vacation rentals, booked through Capital One Travel",
+        "$300 annual credit for Capital One Travel bookings",
+        "10,000 bonus miles every account anniversary"
+      ],
+      "restrictions": [
+        "$395 annual fee"
+      ],
+      "art": {
+        "gradient": [
+          "#06182B",
+          "#0D3A5C",
+          "#0A2A47"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "Capital One",
+        "issuerStyle": "boldItalic",
+        "nameStyle": "spacedCaps",
+        "namePlacement": "belowChip",
+        "chip": "silver",
+        "wordmarkPosition": "topTrailing",
+        "wordmarkScale": 0.95,
+        "printedName": "VENTURE X",
+        "showsNetwork": false,
+        "glow": {
+          "color": "#1E7FA8",
+          "x": 0.9,
+          "y": 0.5,
+          "radius": 0.7,
+          "opacity": 0.45
+        }
+      },
+      "sources": [
+        {
+          "title": "Capital One Venture X",
+          "url": "https://www.capitalone.com/credit-cards/venture-x/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "wells-fargo-autograph",
+      "name": "Autograph",
+      "issuer": "Wells Fargo",
+      "network": "visa",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Wells Fargo Rewards points",
+        "centsPerPoint": 1,
+        "valuationNote": "Valued at 1 cent per point, the value Wells Fargo uses on its card page."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1x points on all other purchases",
+      "rules": [
+        {
+          "id": "auto-dining",
+          "title": "3x points at restaurants",
+          "rate": 3,
+          "categories": [
+            "dining"
+          ]
+        },
+        {
+          "id": "auto-travel",
+          "title": "3x points on travel",
+          "rate": 3,
+          "categories": [
+            "travel"
+          ]
+        },
+        {
+          "id": "auto-gas",
+          "title": "3x points at gas stations and EV charging",
+          "rate": 3,
+          "categories": [
+            "gas",
+            "evCharging"
+          ]
+        },
+        {
+          "id": "auto-transit",
+          "title": "3x points on transit, including taxis, ferries, tolls and parking",
+          "rate": 3,
+          "categories": [
+            "transit"
+          ]
+        },
+        {
+          "id": "auto-streaming",
+          "title": "3x points on popular streaming services",
+          "rate": 3,
+          "categories": [
+            "streaming"
+          ],
+          "conditionNote": "Only popular services on Wells Fargo's list earn 3x"
+        },
+        {
+          "id": "auto-phone",
+          "title": "3x points on phone plans",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "att",
+            "verizon",
+            "t-mobile"
+          ],
+          "shortLabel": "phone plans"
+        }
+      ],
+      "introOffers": [
+        "20,000 bonus points after you spend $1,000 in the first 3 months",
+        "0% intro APR for 12 months on purchases"
+      ],
+      "benefits": [
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "Groceries and general shopping earn 1x"
+      ],
+      "art": {
+        "gradient": [
+          "#3A1D6E",
+          "#7A1F5C",
+          "#D0202E"
+        ],
+        "pattern": "diagonalSweep",
+        "patternColor": "#E0452F",
+        "patternOpacity": 0.45,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "WELLS FARGO",
+        "issuerStyle": "serif",
+        "nameStyle": "lightSans",
+        "namePlacement": "topTrailing",
+        "chip": "silver",
+        "accentColor": "#FFD9A0",
+        "wordmarkScale": 1.1,
+        "printedName": "AUTOGRAPH",
+        "nameScale": 0.9
+      },
+      "sources": [
+        {
+          "title": "Wells Fargo Autograph",
+          "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "bofa-unlimited-cash",
+      "name": "Unlimited Cash Rewards",
+      "issuer": "Bank of America",
+      "network": "visa",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1.5,
+      "baseRateDescription": "1.5% cash back on every purchase",
+      "rules": [],
+      "introOffers": [
+        "$250 online cash rewards bonus after you spend $1,000 in the first 90 days",
+        "0% intro APR for 15 billing cycles, then 17.74%–27.74% variable APR"
+      ],
+      "benefits": [
+        "No categories to track"
+      ],
+      "restrictions": [
+        "Preferred Rewards bonuses aren't included, because they depend on your bank balances"
+      ],
+      "art": {
+        "gradient": [
+          "#8D9298",
+          "#C3C7CB",
+          "#9A9FA5"
+        ],
+        "pattern": "sweepingBands",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0.3,
+        "foreground": "#24303C",
+        "issuerWordmark": "BANK OF AMERICA",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "wordmarkPosition": "center",
+        "wordmarkScale": 1.05
+      },
+      "sources": [
+        {
+          "title": "Bank of America Unlimited Cash Rewards",
+          "url": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "bofa-travel-rewards",
+      "name": "Travel Rewards",
+      "issuer": "Bank of America",
+      "network": "visa",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "points",
+        "name": "Travel Rewards points",
+        "centsPerPoint": 1,
+        "valuationNote": "Valued at 1 cent per point as a statement credit toward travel and dining purchases: 25,000 points equal $250. Other redemptions can be worth less."
+      },
+      "baseRate": 1.5,
+      "baseRateDescription": "1.5x points on every purchase",
+      "rules": [],
+      "introOffers": [
+        "25,000 online bonus points (a $250 value) after meeting the spending requirement"
+      ],
+      "benefits": [
+        "No foreign transaction fees"
+      ],
+      "restrictions": [
+        "Preferred Rewards bonuses aren't included, because they depend on your bank balances"
+      ],
+      "art": {
+        "gradient": [
+          "#0A2A6B",
+          "#1449A6",
+          "#0B2F78"
+        ],
+        "pattern": "sweepingBands",
+        "patternColor": "#2F7BE0",
+        "patternOpacity": 0.5,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "BANK OF AMERICA",
+        "issuerStyle": "wideCaps",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "wordmarkPosition": "center",
+        "wordmarkScale": 1.05
+      },
+      "sources": [
+        {
+          "title": "Bank of America Travel Rewards",
+          "url": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "apple-card",
+      "name": "Apple Card",
+      "issuer": "Apple",
+      "network": "mastercard",
+      "annualFee": 0,
+      "foreignTransactionFee": "None",
+      "program": {
+        "kind": "cashBack",
+        "name": "Daily Cash",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% Daily Cash with the titanium card or card number",
+      "rules": [
+        {
+          "id": "apple-apple",
+          "title": "3% Daily Cash at Apple, including the App Store, Apple Music and Apple TV",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "apple-store",
+            "apple-music",
+            "apple-tv",
+            "apple-services"
+          ],
+          "shortLabel": "Apple"
+        },
+        {
+          "id": "apple-partners",
+          "title": "3% Daily Cash with Apple Pay at this partner",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "nike",
+            "uber",
+            "uber-eats",
+            "walgreens",
+            "exxon-mobil",
+            "chargepoint"
+          ],
+          "shortLabel": "select Apple Pay partners",
+          "conditionNote": "You must pay with Apple Pay"
+        },
+        {
+          "id": "apple-partners-participating",
+          "title": "3% Daily Cash with Apple Pay at participating locations",
+          "rate": 3,
+          "categories": [],
+          "merchantIDs": [
+            "ace-hardware",
+            "hertz"
+          ],
+          "shortLabel": "select Apple Pay partners",
+          "conditionNote": "You must pay with Apple Pay at a participating U.S. location"
+        },
+        {
+          "id": "apple-pay",
+          "title": "2% Daily Cash when you pay with Apple Pay",
+          "rate": 2,
+          "categories": [],
+          "appliesToAllCategories": true,
+          "conditionNote": "Pay with Apple Pay; using the physical card or card number earns 1%"
+        }
+      ],
+      "introOffers": [],
+      "benefits": [
+        "No annual, foreign transaction or late fees",
+        "3% at Booking.com, only through Apple Card's exclusive link"
+      ],
+      "restrictions": [
+        "Partners can change, and 3% partner rates require Apple Pay",
+        "Issued by Goldman Sachs Bank USA"
+      ],
+      "art": {
+        "gradient": [
+          "#F4F4F6",
+          "#E4E5E8",
+          "#D3D5D9"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#55585E",
+        "issuerWordmark": "Apple Card",
+        "issuerStyle": "lightSans",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "wordmarkScale": 1.4,
+        "showsNetwork": false
+      },
+      "sources": [
+        {
+          "title": "Apple Card",
+          "url": "https://www.apple.com/apple-card/"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "target-circle-card",
+      "name": "Target Circle Card Mastercard",
+      "issuer": "Target",
+      "network": "mastercard",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Discounts and rewards",
+        "centsPerPoint": 1,
+        "valuationNote": "The 5% at Target is an instant discount at checkout, so CardPick counts it as 5% back."
+      },
+      "baseRate": 1,
+      "baseRateDescription": "1% on all other purchases",
+      "rules": [
+        {
+          "id": "target-target",
+          "title": "5% off at Target and Target.com",
+          "rate": 5,
+          "categories": [],
+          "merchantIDs": [
+            "target"
+          ],
+          "shortLabel": "Target",
+          "conditionNote": "Some items and services are excluded"
+        },
+        {
+          "id": "target-dining-gas",
+          "title": "2% on dining and gas",
+          "rate": 2,
+          "categories": [
+            "dining",
+            "gas"
+          ]
+        }
+      ],
+      "introOffers": [],
+      "benefits": [
+        "5% off also applies at Starbucks inside Target stores"
+      ],
+      "restrictions": [
+        "These rates are for the Mastercard version. The plain Target Circle credit card only works at Target.",
+        "Issued by TD Bank USA"
+      ],
+      "art": {
+        "gradient": [
+          "#D3160F",
+          "#F03A26",
+          "#B80F0A"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "circle card",
+        "issuerStyle": "boldSans",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "wordmarkScale": 1.6
+      },
+      "sources": [
+        {
+          "title": "Target Circle Card",
+          "url": "https://www.target.com/circlecard"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "paypal-cashback-mastercard",
+      "name": "PayPal Cashback",
+      "issuer": "PayPal",
+      "network": "mastercard",
+      "annualFee": 0,
+      "program": {
+        "kind": "cashBack",
+        "name": "Cash back",
+        "centsPerPoint": 1
+      },
+      "baseRate": 1.5,
+      "baseRateDescription": "1.5% cash back everywhere else Mastercard is accepted",
+      "rules": [
+        {
+          "id": "paypal-checkout",
+          "title": "3% cash back when you check out with PayPal",
+          "rate": 3,
+          "categories": [],
+          "appliesToAllCategories": true,
+          "channels": [
+            "online"
+          ],
+          "excludedMerchantIDs": [
+            "amazon",
+            "amazon-fresh",
+            "whole-foods",
+            "prime-video"
+          ],
+          "shortLabel": "PayPal checkout",
+          "conditionNote": "Only when you pay through PayPal checkout, and not every store offers it; otherwise 1.5%"
+        }
+      ],
+      "introOffers": [],
+      "benefits": [
+        "No rotating categories and no annual fee"
+      ],
+      "restrictions": [
+        "The 3% rate requires paying with PayPal"
+      ],
+      "art": {
+        "gradient": [
+          "#0A1F4D",
+          "#0F2F6E",
+          "#081838"
+        ],
+        "pattern": "none",
+        "patternColor": "#FFFFFF",
+        "patternOpacity": 0,
+        "foreground": "#FFFFFF",
+        "issuerWordmark": "PayPal",
+        "issuerStyle": "boldItalic",
+        "nameStyle": "boldSans",
+        "namePlacement": "hidden",
+        "chip": "silver",
+        "wordmarkScale": 1.7,
+        "glow": {
+          "color": "#2A7DE1",
+          "x": 0.75,
+          "y": 0.7,
+          "radius": 0.55,
+          "opacity": 0.5
+        }
+      },
+      "sources": [
+        {
+          "title": "PayPal Cashback Mastercard",
+          "url": "https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard"
+        }
+      ],
+      "dataStatus": "verified",
+      "verifiedOn": "2026-12-24"
     }
   ]
 }
