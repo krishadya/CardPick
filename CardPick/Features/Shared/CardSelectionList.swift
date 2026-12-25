@@ -54,6 +54,7 @@ struct CardSelectionList: View {
                 .padding(.bottom, Spacing.l)
             }
             .scrollDismissesKeyboard(.immediately)
+            .fadingBottomEdge()
         }
         .sensoryFeedback(.selection, trigger: selection)
     }
@@ -71,6 +72,8 @@ struct CardSelectionList: View {
 struct SearchField: View {
     @Binding var text: String
     let prompt: String
+    /// False when the field sits inside a surface that already has a background and border.
+    var hasSurface = true
     var isFocused: FocusState<Bool>.Binding?
     var onSubmit: () -> Void = {}
 
@@ -88,20 +91,24 @@ struct SearchField: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Theme.textSecondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
+                .padding(.trailing, -Spacing.m)
+                .transition(.scale(scale: 0.6).combined(with: .opacity))
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(.horizontal, Spacing.m)
-        .frame(minHeight: 48)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .fill(Theme.surface)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .strokeBorder(Theme.border, lineWidth: 1)
-        )
+        .animation(Motion.quick, value: text.isEmpty)
+        .padding(.horizontal, Spacing.l)
+        .frame(minHeight: 50)
+        .background {
+            if hasSurface {
+                RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
+                    .fill(Theme.surface)
+                    .strokeBorder(Theme.border, lineWidth: 1)
+            }
+        }
     }
 
     @ViewBuilder
@@ -112,6 +119,8 @@ struct SearchField: View {
             .textInputAutocapitalization(.never)
             .submitLabel(.search)
             .onSubmit(onSubmit)
+            // Placeholder text disappears while typing, so VoiceOver needs its own label.
+            .accessibilityLabel(prompt)
 
         if let isFocused {
             field.focused(isFocused)

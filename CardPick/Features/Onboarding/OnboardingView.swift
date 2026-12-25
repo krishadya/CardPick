@@ -27,37 +27,51 @@ struct OnboardingView: View {
     @State private var stage: Stage = .intro
     @State private var page = 0
     @State private var selection: Set<String> = []
+    /// Selected card ids in the order they were tapped, for the tray.
+    @State private var selectionOrder: [String] = []
+    @State private var demo: OnboardingDemo?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let pageCount = 3
+    /// Cards in the welcome wallet, front to back, chosen for their different colors.
+    private let welcomeCardIDs = ["wells-fargo-active-cash", "chase-freedom-unlimited",
+                                  "capital-one-savor", "amex-blue-cash-everyday"]
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
-
             switch stage {
             case .intro:
                 intro
-                    .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .leading).combined(with: .opacity)))
+                    .transition(stageTransition(from: .leading))
             case .selectCards:
                 selectCards
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    .transition(stageTransition(from: .trailing))
             case .quickSetup:
                 quickSetup
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    .transition(stageTransition(from: .trailing))
             case .allSet:
                 AllSetView(cards: selectedCards, onContinue: onFinish)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    .transition(stageTransition(from: .trailing))
             }
         }
         // Keeps onboarding at a comfortable width on iPad.
         .frame(maxWidth: Layout.onboardingWidth)
         .frame(maxWidth: .infinity)
-        .background(Theme.background.ignoresSafeArea())
-        .animation(.spring(response: 0.45, dampingFraction: 0.88), value: stage)
+        .screenBackground()
+        .animation(Motion.gentle, value: stage)
         .onAppear {
             // If onboarding is shown again later, start from the current wallet.
             selection = Set(ownedCards.map(\.cardID))
+            selectionOrder = ownedCards.map(\.cardID)
         }
+        .onChange(of: selection) { _, newSelection in
+            selectionOrder.removeAll { !newSelection.contains($0) }
+            selectionOrder += newSelection.subtracting(selectionOrder)
+        }
+    }
+
+    private func stageTransition(from edge: Edge) -> AnyTransition {
+        reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity)
     }
 
     // MARK: - Intro pages
@@ -65,9 +79,15 @@ struct OnboardingView: View {
     private var intro: some View {
         VStack(spacing: Spacing.xl) {
             TabView(selection: $page) {
-                WelcomePage(cards: Array(catalog.cards.prefix(3))).scrollsWhenNeeded().tag(0)
-                HowItWorksPage().scrollsWhenNeeded().tag(1)
-                PrivacyPage().scrollsWhenNeeded().tag(2)
+                WelcomePage(cards: welcomeCardIDs.compactMap { catalog.card(id: $0) }, isActive: page == 0)
+                    .scrollsWhenNeeded()
+                    .tag(0)
+                HowItWorksPage(demo: demo ?? OnboardingDemo(catalog: catalog), isActive: page == 1)
+                    .scrollsWhenNeeded()
+                    .tag(1)
+                PrivacyPage(isActive: page == 2)
+                    .scrollsWhenNeeded()
+                    .tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
 
@@ -81,52 +101,55 @@ struct OnboardingView: View {
                 }
             }
             .buttonStyle(.primary)
-            .padding(.horizontal, Spacing.screen)
+            .animation(.easeOut(duration: 0.2), value: page)
+            .screenMargins()
             .padding(.bottom, Spacing.l)
         }
         .sensoryFeedback(.selection, trigger: page)
+        .onAppear {
+            // Worked out once; the answers don't change while onboarding is open.
+            if demo == nil { demo = OnboardingDemo(catalog: catalog) }
+        }
     }
 
     // MARK: - Card selection
 
     private var selectCards: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
-            Button {
+            OnboardingStepHeader(title: "Which cards do you have?",
+                                 message: "Select every card you own. Only the card type is saved, never card numbers.") {
                 stage = .intro
-            } label: {
-                Label("Back", systemImage: "chevron.left")
-                    .font(.body.weight(.semibold))
-            }
-            .foregroundStyle(Theme.accent)
-
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Text("Which cards do you have?")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(Theme.textPrimary)
-                Text("Select every card you own. Only the card type is saved, never card numbers.")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSecondary)
             }
 
             CardSelectionList(cards: catalog.cards, selection: $selection)
 
-            VStack(spacing: Spacing.s) {
-                Button(selection.isEmpty ? "Select your cards" : "Continue · \(selection.count) selected") {
-                    saveSelection()
+            VStack(spacing: Spacing.m) {
+                if !selectionOrder.isEmpty {
+                    SelectedCardsTray(cards: selectionOrder.compactMap { catalog.card(id: $0) })
+                        .transition(.opacity)
                 }
-                .buttonStyle(.primary)
-                .disabled(selection.isEmpty)
 
-                Button("Skip for now") {
-                    saveSelection()
+                VStack(spacing: Spacing.xs) {
+                    Button(selection.isEmpty ? "Select your cards" : "Continue · \(selection.count) selected") {
+                        saveSelection()
+                    }
+                    .buttonStyle(.primary)
+                    .disabled(selection.isEmpty)
+
+                    Button {
+                        saveSelection()
+                    } label: {
+                        Text("Skip for now")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.textSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.textSecondary)
-                .frame(minHeight: 36)
             }
+            .animation(Motion.gentle, value: selectionOrder.isEmpty)
         }
-        .padding(.horizontal, Spacing.screen)
-        .padding(.top, Spacing.s)
+        .screenMargins()
     }
 
     private var selectedCards: [CardProduct] {
@@ -152,26 +175,14 @@ struct OnboardingView: View {
 
     private var quickSetup: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
-            Button {
+            OnboardingStepHeader(title: "Quick setup",
+                                 message: "These cards earn differently depending on your choices. You can change this later in Wallet.") {
                 stage = .selectCards
-            } label: {
-                Label("Back", systemImage: "chevron.left")
-                    .font(.body.weight(.semibold))
-            }
-            .foregroundStyle(Theme.accent)
-
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Text("Quick setup")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(Theme.textPrimary)
-                Text("These cards earn differently depending on your choices. You can change this later in Wallet.")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSecondary)
             }
 
             ScrollView {
                 VStack(spacing: Spacing.l) {
-                    ForEach(cardsNeedingSetup, id: \.card.id) { item in
+                    ForEach(Array(cardsNeedingSetup.enumerated()), id: \.element.card.id) { index, item in
                         VStack(alignment: .leading, spacing: Spacing.m) {
                             HStack(spacing: Spacing.m) {
                                 CardArtView(name: item.card.name, network: item.card.network,
@@ -185,9 +196,12 @@ struct OnboardingView: View {
                             CardSettingsView(card: item.card, owned: item.owned)
                         }
                         .surfaceCard()
+                        .entrance(index + 1)
                     }
                 }
+                .padding(.bottom, Spacing.l)
             }
+            .fadingBottomEdge()
 
             Button("Continue") {
                 stage = .allSet
@@ -195,8 +209,40 @@ struct OnboardingView: View {
             .buttonStyle(.primary)
             .padding(.bottom, Spacing.s)
         }
-        .padding(.horizontal, Spacing.screen)
-        .padding(.top, Spacing.s)
+        .screenMargins()
+    }
+}
+
+// MARK: - Step header
+
+/// The back button, title and short explanation above a setup step.
+private struct OnboardingStepHeader: View {
+    let title: String
+    let message: String
+    let onBack: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: onBack) {
+                Label("Back", systemImage: "chevron.left")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text(title)
+                    .font(.largeTitle.weight(.heavy))
+                    .foregroundStyle(Theme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text(message)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

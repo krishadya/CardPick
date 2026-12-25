@@ -53,6 +53,23 @@ extension View {
         }
     }
 
+    /// The side margins used by every screen. These are the system's own margins, so
+    /// content lines up with the navigation title on every iPhone size.
+    func screenMargins() -> some View {
+        scenePadding(.horizontal)
+    }
+
+    /// Lets a scrolling list fade out at the bottom instead of being cut off above a button.
+    func fadingBottomEdge(height: CGFloat = 24) -> some View {
+        mask {
+            VStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(height: height)
+            }
+        }
+    }
+
     /// Shows the view as is when it fits, and inside a scroll view when it doesn't
     /// (small iPhones or very large text sizes).
     func scrollsWhenNeeded() -> some View {
@@ -117,9 +134,16 @@ struct SectionHeader: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        // A full-size tap target without making the header taller.
+                        .padding(.vertical, Spacing.m)
+                        .padding(.leading, Spacing.l)
+                        .contentShape(Rectangle())
+                }
+                .padding(.vertical, -Spacing.m)
             }
         }
     }

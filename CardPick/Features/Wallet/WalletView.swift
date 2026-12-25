@@ -57,7 +57,7 @@ struct WalletView: View {
                         }
                     }
                     .animation(.spring(response: 0.35, dampingFraction: 0.85), value: layout)
-                    .padding(.horizontal, Spacing.screen)
+                    .screenMargins()
                     .padding(.bottom, Spacing.xxl)
                 }
             }
@@ -193,7 +193,7 @@ struct EditWalletSheet: View {
     var body: some View {
         NavigationStack {
             CardSelectionList(cards: catalog.cards, selection: $selection)
-                .padding(.horizontal, Spacing.screen)
+                .screenMargins()
                 .padding(.top, Spacing.s)
                 .readableContentWidth()
                 .screenBackground()

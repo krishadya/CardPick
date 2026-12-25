@@ -72,7 +72,7 @@ struct ExploreView: View {
                             .padding(.top, Spacing.s)
                     }
                 }
-                .padding(.horizontal, Spacing.screen)
+                .screenMargins()
                 .padding(.bottom, Spacing.xxl)
             }
             .scrollDismissesKeyboard(.immediately)

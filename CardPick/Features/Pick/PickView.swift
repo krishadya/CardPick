@@ -53,7 +53,7 @@ struct PickView: View {
                         }
                     }
                 }
-                .padding(.horizontal, Spacing.screen)
+                .screenMargins()
                 .padding(.bottom, Spacing.xxl)
                 .animation(.easeInOut(duration: 0.2), value: trimmedSearch.isEmpty)
             }
@@ -480,7 +480,7 @@ struct MoreCategoriesSheet: View {
                         .accessibilityIdentifier("more-\(category.rawValue)")
                     }
                 }
-                .padding(.horizontal, Spacing.screen)
+                .screenMargins()
                 .padding(.bottom, Spacing.xl)
             }
             .readableContentWidth()

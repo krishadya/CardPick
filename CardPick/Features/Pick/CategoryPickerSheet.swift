@@ -33,7 +33,7 @@ struct CategoryPickerSheet: View {
                         }
                     }
                 }
-                .padding(.horizontal, Spacing.screen)
+                .screenMargins()
                 .padding(.bottom, Spacing.xl)
             }
             .readableContentWidth()

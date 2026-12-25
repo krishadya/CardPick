@@ -14,13 +14,16 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(Theme.onAccent)
+            .contentTransition(.opacity)
+            // Disabled turns graphite: faded lime looks muddy and is hard to read.
+            .foregroundStyle(isEnabled ? Theme.onAccent : Theme.textSecondary)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, Spacing.l)
-            .background(Capsule().fill(Theme.accent))
-            .opacity(isEnabled ? 1 : 0.4)
+            .background(Capsule().fill(isEnabled ? Theme.accent : Theme.surfaceRaised))
+            .brightness(configuration.isPressed ? -0.06 : 0)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(Motion.quick, value: configuration.isPressed)
+            .animation(.easeOut(duration: 0.2), value: isEnabled)
     }
 }
 
@@ -38,7 +41,7 @@ struct SecondaryButtonStyle: ButtonStyle {
             .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 1))
             .opacity(isEnabled ? 1 : 0.4)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(Motion.quick, value: configuration.isPressed)
     }
 }
 

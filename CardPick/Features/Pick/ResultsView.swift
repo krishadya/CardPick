@@ -114,7 +114,7 @@ struct ResultsView: View {
 
                 footer
             }
-            .padding(.horizontal, Spacing.screen)
+            .screenMargins()
             .padding(.bottom, Spacing.xxl)
             .animation(.spring(response: 0.35, dampingFraction: 0.85), value: result)
         }

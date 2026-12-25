@@ -112,7 +112,7 @@ struct NearbyView: View {
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
             }
-            .padding(.horizontal, Spacing.screen)
+            .screenMargins()
             .padding(.vertical, Spacing.l)
         }
         .readableContentWidth()
@@ -198,7 +198,7 @@ struct NearbySkeleton: View {
                 }
             }
             .shimmer()
-            .padding(.horizontal, Spacing.screen)
+            .screenMargins()
             .padding(.vertical, Spacing.l)
         }
         .scrollDisabled(true)

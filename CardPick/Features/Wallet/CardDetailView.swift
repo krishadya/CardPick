@@ -94,7 +94,7 @@ struct CardDetailView: View {
                 sourcesSection(card)
                 walletButton
             }
-            .padding(.horizontal, Spacing.screen)
+            .screenMargins()
             .padding(.bottom, Spacing.xxl)
         }
         .navigationTitle(card.name)
