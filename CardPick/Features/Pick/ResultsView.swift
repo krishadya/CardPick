@@ -2,9 +2,9 @@
 //  ResultsView.swift
 //  CardPick
 //
-//  Shows the best card for a purchase, why it wins, and how the other cards compare.
-//  The user can switch between in store and online, enter an amount, or correct
-//  the category, and the ranking updates instantly.
+//  Shows the best card for a purchase first, then the choices that can change it
+//  (in store or online, an amount, the category) and how the other cards compare.
+//  The ranking updates instantly.
 //
 
 import SwiftData
@@ -23,6 +23,7 @@ struct ResultsView: View {
     @State private var amountText: String
     @State private var historyEntry: SearchHistoryEntry?
     @State private var isChoosingCategory = false
+    @State private var hasLanded = false
     @FocusState private var isAmountFocused: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -71,47 +72,55 @@ struct ResultsView: View {
         let result = self.result
 
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.xl) {
-                header
-                purchaseControls
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                categoryChips
+                    .entrance()
 
                 if wallet.isEmpty {
                     EmptyStateView(systemImage: "wallet.pass",
+                                   showsWallet: true,
                                    title: "No cards to compare",
                                    message: "Add the cards you own to see which one wins here.",
                                    actionTitle: "Add cards") {
                         router.selectedTab = .explore
                     }
                 } else {
-                    if let firstExclusion = result.excluded.first {
-                        NetworkBanner(message: firstExclusion.reason, excludedCount: result.excluded.count)
-                    }
-
+                    // The answer comes first; everything that can change it follows.
                     if let best = result.best {
                         BestCardView(recommendation: best,
                                      tiedWith: result.tiedWithBest,
                                      comparison: RecommendationText.comparison(result))
-                            .id(best.card.id)
-                            .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                            .entrance()
                     } else {
                         EmptyStateView(systemImage: "creditcard.trianglebadge.exclamationmark",
                                        title: "None of your cards work here",
                                        message: "Based on the merchant's accepted card networks.")
                     }
 
+                    if let firstExclusion = result.excluded.first {
+                        NetworkBanner(message: firstExclusion.reason, excludedCount: result.excluded.count)
+                            .entrance(2)
+                            .transition(.opacity)
+                    }
+
+                    purchaseControls
+                        .entrance(3)
+
                     if !result.others.isEmpty {
                         otherCards(result.others)
+                            .entrance(4)
                     }
                     if !result.excluded.isEmpty {
                         excludedCards(result.excluded)
+                            .entrance(5)
                     }
                 }
 
                 footer
             }
-            .padding(.horizontal, Spacing.screen)
+            .screenMargins()
             .padding(.bottom, Spacing.xxl)
-            .animation(.spring(response: 0.35, dampingFraction: 0.85), value: result)
+            .animation(Motion.gentle, value: result)
         }
         .scrollDismissesKeyboard(.interactively)
         .readableContentWidth()
@@ -130,7 +139,12 @@ struct ResultsView: View {
         }
         .sensoryFeedback(.selection, trigger: channel)
         .sensoryFeedback(.impact(weight: .medium), trigger: result.best?.card.id)
-        .task { recordSearch() }
+        // A light tap as the answer arrives.
+        .sensoryFeedback(.impact(weight: .light), trigger: hasLanded)
+        .task {
+            recordSearch()
+            hasLanded = result.best != nil
+        }
         .onChange(of: category) { updateHistory() }
         .onChange(of: channel) { updateHistory() }
         .onChange(of: amountText) { updateHistory() }
@@ -138,36 +152,34 @@ struct ResultsView: View {
 
     // MARK: - Sections
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: Spacing.m) {
-            HStack(spacing: Spacing.s) {
-                Button {
-                    isChoosingCategory = true
-                } label: {
-                    // When the title is already the category, the chip just offers to change it.
-                    ChipLabel(title: isCategoryOnly ? "Change category" : category.displayName,
-                              systemImage: "pencil", isSelected: true)
-                }
-                .buttonStyle(.pressable)
-                .accessibilityLabel("Category: \(category.displayName)")
-                .accessibilityHint("Change the category")
-                .accessibilityIdentifier("category-chip")
-
-                if merchant?.onlineOnly == true {
-                    ChipLabel(title: "Online only", systemImage: "globe")
-                }
+    private var categoryChips: some View {
+        HStack(spacing: Spacing.s) {
+            Button {
+                isChoosingCategory = true
+            } label: {
+                // When the title is already the category, the chip just offers to change it.
+                ChipLabel(title: isCategoryOnly ? "Change category" : category.displayName,
+                          systemImage: isCategoryOnly ? "pencil" : category.symbolName,
+                          trailingImage: isCategoryOnly ? nil : "chevron.down")
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.pressable)
+            .accessibilityLabel("Category: \(category.displayName)")
+            .accessibilityHint("Change the category")
+            .accessibilityIdentifier("category-chip")
 
-            if let merchant, category == merchant.category, let note = merchant.note {
-                Label(note, systemImage: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
+            if merchant?.onlineOnly == true {
+                ChipLabel(title: "Online only", systemImage: "globe")
             }
         }
+        .padding(.vertical, -Spacing.xs)
     }
 
     private var purchaseControls: some View {
-        VStack(spacing: Spacing.m) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            SectionHeader(title: "Your purchase")
+
             Picker("Purchase type", selection: $channel) {
                 ForEach(PurchaseChannel.allCases) { option in
                     Text(option.displayName).tag(option)
@@ -182,22 +194,26 @@ struct ResultsView: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
                     : AnyLayout(HStackLayout(spacing: Spacing.s))
                 layout {
-                    Text("Amount")
-                        .foregroundStyle(Theme.textSecondary)
+                    HStack(spacing: Spacing.xs) {
+                        Text("Amount")
+                            .foregroundStyle(Theme.textPrimary)
+                        Text("(optional)")
+                            .foregroundStyle(Theme.textSecondary)
+                    }
                     if !dynamicTypeSize.isAccessibilitySize {
                         Spacer()
                     }
                     HStack(spacing: 2) {
                         Text("$")
                             .foregroundStyle(amountText.isEmpty ? Theme.textSecondary : Theme.textPrimary)
-                        TextField("", text: $amountText, prompt: Text("Optional").foregroundStyle(Theme.textSecondary))
+                        TextField("", text: $amountText, prompt: Text("0.00").foregroundStyle(Theme.textSecondary))
                             .keyboardType(.decimalPad)
                             .fixedSize()
                             .focused($isAmountFocused)
                             .accessibilityLabel("Purchase amount in dollars, optional")
                             .accessibilityIdentifier("amount-field")
                     }
-                    .font(.title3.weight(.semibold))
+                    .font(.system(.title3, design: .rounded, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .frame(minHeight: 32)
                 }
@@ -212,40 +228,58 @@ struct ResultsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
             .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .strokeBorder(isAmountFocused ? Theme.accent : Theme.border, lineWidth: 1))
+                .strokeBorder(isAmountFocused ? Theme.accent : Theme.graphiteBorder, lineWidth: isAmountFocused ? 1.5 : 1))
+            .contentShape(Rectangle())
             .onTapGesture { isAmountFocused = true }
+            .animation(Motion.quick, value: isAmountFocused)
+
+            if let merchant, category == merchant.category, let note = merchant.note {
+                Label(note, systemImage: "info.circle")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .padding(.top, Spacing.s)
     }
 
     private func otherCards(_ others: [Recommendation]) -> some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: "Your other cards")
-            ForEach(Array(others.enumerated()), id: \.element.id) { index, recommendation in
+            RowGroup(others) { recommendation in
                 NavigationLink(value: CardRoute(cardID: recommendation.card.id)) {
-                    CardRow(card: recommendation.card, subtitle: RecommendationText.rateLine(recommendation)) {
-                        Text("#\(index + 2)")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(Theme.textSecondary)
+                    CardRow(card: recommendation.card,
+                            subtitle: RecommendationText.detail(recommendation),
+                            hasSurface: false) {
+                        Text(RecommendationText.headline(recommendation))
+                            .font(.system(.title3, design: .rounded, weight: .bold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .contentTransition(.numericText(value: recommendation.rankingValue))
                     }
                 }
-                .buttonStyle(.pressable)
+                .buttonStyle(.row)
             }
         }
+        .padding(.top, Spacing.s)
     }
 
     private func excludedCards(_ excluded: [ExcludedCard]) -> some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             SectionHeader(title: "Can't use here")
-            ForEach(excluded) { item in
-                CardRow(card: item.card, subtitle: "\(item.card.network.displayName) not accepted \(channel == .inStore ? "in store" : "online")") {
+            RowGroup(excluded) { item in
+                CardRow(card: item.card,
+                        subtitle: "\(item.card.network.displayName) not accepted \(channel == .inStore ? "in store" : "online")",
+                        hasSurface: false) {
                     Image(systemName: "nosign")
                         .foregroundStyle(Theme.textSecondary)
                 }
-                .opacity(0.55)
+                .saturation(0.2)
+                .opacity(0.65)
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(item.card.name). \(item.reason)")
             }
         }
+        .padding(.top, Spacing.s)
     }
 
     private var footer: some View {
@@ -302,190 +336,5 @@ struct ResultsView: View {
             historyEntry.title = category.displayName
         }
         HistoryStore.save(modelContext)
-    }
-}
-
-// MARK: - Best card
-
-struct BestCardView: View {
-    let recommendation: Recommendation
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    var tiedWith: [Recommendation] = []
-    /// "Earns ≈ $1.20 more than Active Cash".
-    var comparison: String?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.l) {
-            let isLarge = dynamicTypeSize.isAccessibilitySize
-            let headerLayout = isLarge
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
-                : AnyLayout(HStackLayout())
-            headerLayout {
-                Text(tiedWith.isEmpty ? "BEST CARD" : "BEST CARD · TIE")
-                    .font(.caption.weight(.heavy))
-                    .tracking(1.2)
-                    .foregroundStyle(Theme.accent)
-                if !isLarge {
-                    Spacer()
-                }
-                RateKindBadge(recommendation: recommendation)
-            }
-
-            let bodyLayout = isLarge
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.l))
-                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.l))
-            bodyLayout {
-                CardArtView(name: recommendation.card.name,
-                            network: recommendation.card.network,
-                            style: recommendation.card.art)
-                    .frame(width: 132)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(recommendation.card.name)
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(RecommendationText.headline(recommendation))
-                        .font(.title.weight(.heavy))
-                        .foregroundStyle(Theme.accent)
-                        .minimumScaleFactor(0.7)
-                        .lineLimit(1)
-                    Text(RecommendationText.detail(recommendation))
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecondary)
-                }
-            }
-
-            Divider().overlay(Theme.border)
-
-            Label {
-                Text(recommendation.reason)
-                    .foregroundStyle(Theme.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: "checkmark.seal.fill")
-                    .foregroundStyle(Theme.accent)
-            }
-            .font(.subheadline.weight(.medium))
-
-            if let comparison {
-                Label(comparison, systemImage: "arrow.up.right.circle")
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Theme.textPrimary)
-            }
-
-            if !tiedWith.isEmpty {
-                Label("Earns the same as \(tiedWith.map(\.card.name).formatted(.list(type: .and))). Any of them is a good choice.",
-                      systemImage: "equal.circle")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            ForEach(recommendation.warnings) { warning in
-                WarningLabel(text: warning.message)
-            }
-
-            ForEach(recommendation.tips) { tip in
-                Label(tip.message, systemImage: "lightbulb")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .surfaceCard(isHighlighted: true)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("best-card")
-    }
-}
-
-/// A banner explaining that some cards can't be used at this merchant.
-struct NetworkBanner: View {
-    let message: String
-    let excludedCount: Int
-
-    var body: some View {
-        HStack(alignment: .top, spacing: Spacing.m) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(Theme.warning)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(message)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                Text(excludedCount == 1 ? "1 of your cards can't be used here." : "\(excludedCount) of your cards can't be used here.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
-            }
-        }
-        .padding(Spacing.m)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.warning.opacity(0.1)))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.warning.opacity(0.6), lineWidth: 1))
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// A small badge saying whether a rate is the card's everyday base rate,
-/// a bonus with no conditions, or a bonus that depends on a condition.
-struct RateKindBadge: View {
-    let recommendation: Recommendation
-
-    private var title: String {
-        if recommendation.isBaseRate { return "Base rate" }
-        return recommendation.isConditional ? "Conditional bonus" : "Bonus rate"
-    }
-
-    var body: some View {
-        Text(title)
-            .font(.caption2.weight(.semibold))
-            .foregroundStyle(recommendation.isConditional ? Theme.warning : Theme.textSecondary)
-            .fixedSize()
-            .padding(.horizontal, Spacing.s)
-            .padding(.vertical, 3)
-            .background(Capsule().strokeBorder(recommendation.isConditional ? Theme.warning.opacity(0.6) : Theme.border))
-            .accessibilityLabel(title)
-    }
-}
-
-/// Short texts describing a recommendation's value.
-enum RecommendationText {
-    /// "Earns ≈ $1.20 more than Active Cash" or "Earns 1 percentage point more than Active Cash".
-    static func comparison(_ result: RecommendationResult) -> String? {
-        guard let advantage = result.advantage, let next = result.nextBest else { return nil }
-        if result.best?.estimatedReward != nil {
-            return "Earns ≈ \(RewardFormat.currency(advantage)) more than \(next.card.name)"
-        }
-        let points = advantage.formatted(.number.precision(.fractionLength(0...2)))
-        return "Earns \(points) percentage point\(advantage == 1 ? "" : "s") more than \(next.card.name)"
-    }
-
-    /// "≈ $2.53" with an amount, otherwise "3%".
-    static func headline(_ recommendation: Recommendation) -> String {
-        if let reward = recommendation.estimatedReward {
-            return "≈ \(RewardFormat.currency(reward))"
-        }
-        return RewardFormat.percent(recommendation.effectivePercent)
-    }
-
-    /// "3% cash back" or "3x points · worth ≈ 3%".
-    static func detail(_ recommendation: Recommendation) -> String {
-        let card = recommendation.card
-        let label = card.rateLabel(forRate: recommendation.earnRate)
-        if card.program.kind == .points {
-            return "\(label) · worth ≈ \(RewardFormat.percent(recommendation.effectivePercent))"
-        }
-        return label
-    }
-
-    /// "2% · ≈ $1.68" for the comparison rows.
-    static func rateLine(_ recommendation: Recommendation) -> String {
-        var line = recommendation.card.program.kind == .points
-            ? "\(recommendation.card.rateLabel(forRate: recommendation.earnRate)) (≈ \(RewardFormat.percent(recommendation.effectivePercent)))"
-            : RewardFormat.percent(recommendation.effectivePercent)
-        if let reward = recommendation.estimatedReward {
-            line += " · ≈ \(RewardFormat.currency(reward))"
-        }
-        return line
     }
 }

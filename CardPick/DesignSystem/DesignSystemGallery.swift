@@ -49,7 +49,8 @@ struct DesignSystemGallery: View {
                                actionTitle: "Add cards",
                                action: {})
             }
-            .padding(Spacing.screen)
+            .padding(.vertical, Spacing.l)
+            .screenMargins()
         }
         .screenBackground()
     }

@@ -16,7 +16,11 @@ struct CardRoute: Hashable {
 struct CardRow<Trailing: View>: View {
     let card: CardProduct
     let subtitle: String
+    /// False when the row sits in a `RowGroup`, which draws one surface for all rows.
+    var hasSurface = true
     @ViewBuilder var trailing: Trailing
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: Spacing.m) {
@@ -31,21 +35,21 @@ struct CardRow<Trailing: View>: View {
                 Text(subtitle)
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             trailing
         }
-        .padding(Spacing.m)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .fill(Theme.surface)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-                .strokeBorder(Theme.graphiteBorder, lineWidth: 1)
-        )
+        .padding(.horizontal, hasSurface ? Spacing.m : Spacing.l)
+        .padding(.vertical, Spacing.m)
+        .background {
+            if hasSurface {
+                RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
+                    .fill(Theme.surface)
+                    .strokeBorder(Theme.graphiteBorder, lineWidth: 1)
+            }
+        }
     }
 }
 
@@ -71,7 +75,7 @@ struct SelectionIndicator: View {
             }
         }
         .frame(width: 26, height: 26)
-        .animation(.spring(response: 0.25, dampingFraction: 0.7), value: isSelected)
+        .animation(Motion.quick, value: isSelected)
         .accessibilityHidden(true)
     }
 }

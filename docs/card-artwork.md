@@ -23,6 +23,28 @@ On December 15, 2026, each design was compared with the card image on the issuer
 | Costco Anywhere Visa by Citi | citi.com/credit-cards/view-all-credit-cards | Black with silver guilloche lines and red marks on the edge, "citi" top left, Visa |
 | Chase Sapphire Preferred | creditcards.chase.com/rewards-credit-cards/sapphire/preferred | Near-black navy with a blue glow and crossing light lines, "SAPPHIRE PREFERRED", no network on the front |
 
+### Added in version 1.1
+
+These follow the same rules: recognizable colors and printed text only, with no logos, portraits or emblems.
+
+| Card | Features recreated |
+|---|---|
+| Chase Freedom Flex | Blue with a cyan light streak, "freedom FLEX" |
+| Chase Sapphire Reserve | Deep navy with fine lines, "SAPPHIRE RESERVE", no network on the front |
+| Citi Double Cash | Blue-to-green gradient, "citi", "DOUBLE CASH" |
+| Citi Strata Premier | Graphite with fine silver lines, "Strata Premier" |
+| American Express Gold | Brushed gold, "AMERICAN EXPRESS" |
+| American Express Blue Cash Preferred | Dark navy with a light glow, "AMERICAN EXPRESS" |
+| American Express Platinum | Brushed silver, "AMERICAN EXPRESS" |
+| Capital One Venture | Navy with soft bands, "VENTURE" |
+| Capital One Venture X | Dark blue with a teal glow, "VENTURE X" |
+| Wells Fargo Autograph | Purple-to-red sweep, "AUTOGRAPH" |
+| Bank of America Unlimited Cash Rewards | Silver with sweeping bands |
+| Bank of America Travel Rewards | Blue with sweeping bands |
+| Apple Card | Plain white, "Apple Card" as text |
+| Target Circle Card | Red, "circle card" |
+| PayPal Cashback Mastercard | Navy with a blue glow, "PayPal" as text |
+
 ## Adding or updating a design
 
 Change the card's `art` values in `cards.json`; no Swift code is needed unless a new pattern is required. Optional fields such as `wordmarkPosition`, `printedName`, `printedSubtitle`, `glow`, `chip` and `showsNetwork` are documented in `CardPick/Models/CardArtStyle.swift`.

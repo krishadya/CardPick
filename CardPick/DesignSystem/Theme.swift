@@ -41,8 +41,6 @@ enum Spacing {
     static let l: CGFloat = 16
     static let xl: CGFloat = 24
     static let xxl: CGFloat = 32
-    /// Horizontal padding used by every screen.
-    static let screen: CGFloat = 20
 }
 
 /// Widths that keep layouts comfortable on large screens (iPad, landscape).

@@ -11,6 +11,7 @@ struct RootView: View {
     @AppStorage(AppStorageKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     @Environment(CatalogStore.self) private var catalog
     @Environment(AppRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Group {
@@ -22,7 +23,8 @@ struct RootView: View {
                     .screenBackground()
             } else if hasCompletedOnboarding {
                 MainTabView()
-                    .transition(.opacity)
+                    // Comes forward slightly as onboarding fades away.
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
             } else {
                 OnboardingView {
                     router.selectedTab = .pick
@@ -31,6 +33,7 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.35), value: hasCompletedOnboarding)
+        .animation(.easeInOut(duration: 0.4), value: hasCompletedOnboarding)
+        .background(Theme.background.ignoresSafeArea())
     }
 }

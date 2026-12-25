@@ -24,13 +24,13 @@ enum Appearance {
         UITabBar.appearance().standardAppearance = tabBar
         UITabBar.appearance().scrollEdgeAppearance = tabBar
 
-        // Segmented controls (In store / Online) use the lime accent for the selected segment.
+        // Segmented controls (In store / Online) stay neutral, so lime keeps pointing at the answer.
         let segmented = UISegmentedControl.appearance()
-        segmented.selectedSegmentTintColor = UIColor(Theme.accent)
+        segmented.selectedSegmentTintColor = UIColor(Theme.border)
         segmented.backgroundColor = UIColor(Theme.surface)
-        segmented.setTitleTextAttributes([.foregroundColor: UIColor(Theme.onAccent),
-                                          .font: UIFont.systemFont(ofSize: 15, weight: .semibold)], for: .selected)
         segmented.setTitleTextAttributes([.foregroundColor: UIColor(Theme.textPrimary),
+                                          .font: UIFont.systemFont(ofSize: 15, weight: .semibold)], for: .selected)
+        segmented.setTitleTextAttributes([.foregroundColor: UIColor(Theme.textSecondary),
                                           .font: UIFont.systemFont(ofSize: 15, weight: .medium)], for: .normal)
     }
 }

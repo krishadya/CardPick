@@ -14,12 +14,16 @@ struct CatalogLoadingTests {
 
     @Test func bundledCardsDecode() throws {
         let file = try CatalogLoader.loadBundled(CardCatalogFile.self, named: "cards")
-        #expect(file.cards.count == 10)
+        #expect(file.cards.count == 25)
         #expect(Set(file.cards.map(\.id)).count == file.cards.count, "Card IDs must be unique")
         #expect(Set(file.cards.map(\.id)) == [
             "chase-freedom-unlimited", "amex-blue-cash-everyday", "capital-one-quicksilver",
             "bofa-customized-cash", "discover-it-cash-back", "wells-fargo-active-cash",
             "capital-one-savor", "amazon-prime-visa", "costco-anywhere-visa", "chase-sapphire-preferred",
+            "chase-freedom-flex", "chase-sapphire-reserve", "citi-double-cash", "citi-strata-premier",
+            "amex-gold", "amex-blue-cash-preferred", "amex-platinum", "capital-one-venture",
+            "capital-one-venture-x", "wells-fargo-autograph", "bofa-unlimited-cash", "bofa-travel-rewards",
+            "apple-card", "target-circle-card", "paypal-cashback-mastercard",
         ])
     }
 
@@ -124,7 +128,7 @@ struct CatalogLoadingTests {
     @Test func storeLoadsBundledData() {
         let store = CatalogStore()
         #expect(store.loadErrorMessage == nil)
-        #expect(store.cards.count == 10)
+        #expect(store.cards.count == 25)
         #expect(store.merchants.count >= 100)
         #expect(store.card(id: "wells-fargo-active-cash")?.name == "Active Cash")
         #expect(store.merchant(id: "costco")?.inStoreNetworks == [.visa])

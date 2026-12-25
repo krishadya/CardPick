@@ -11,28 +11,35 @@ A privacy-first iOS app that helps you pick the right credit card for every purc
 
 ---
 
-CardPick answers a simple question at the checkout counter: *which of my cards should I use here?* Search a store or tap a category. CardPick ranks the cards you already own, explains in plain language why the winner wins, and warns you about spending caps, activation, card-network restrictions and membership requirements. It works fully offline and never asks for card numbers or bank logins.
+CardPick answers a simple question at the checkout counter: *which of my cards should I use here?* Search a store or tap a category. CardPick ranks the cards you already own, explains in plain language why the winner wins, and warns you about spending caps, activation, card-network restrictions and membership requirements. Everything except the optional nearby map works offline, and it never asks for card numbers or bank logins.
 
 ## Motivation
 
 Many people carry three or four credit cards, each with different reward rules: 3% at supermarkets, 5% in rotating categories that need activation, 2% on everything, a bonus only online, or a rate that depends on a membership. Almost nobody remembers which card earns the most, so most purchases go on whatever card is on top of the wallet. Existing tools usually require linking bank accounts.
 
-CardPick only needs to know which card *products* you have, and all its data is bundled with the app. It's built **Bay Area first**: its 178 merchants are places people in San Francisco and the Bay Area actually use, from Trader Joe's and Philz Coffee to Clipper, BART and Costco.
+CardPick only needs to know which card *products* you have, and all its data is bundled with the app. It's built **Bay Area first**: its 179 merchants are places people in San Francisco and the Bay Area actually use, from Trader Joe's and Philz Coffee to Clipper, BART and Costco.
 
 ## Screenshots
 
 | Pick | Results | Card details | Wallet |
 |---|---|---|---|
-| ![Pick screen with merchant search and category tiles](docs/screenshots/pick.png) | ![Results for Costco in store](docs/screenshots/results.png) | ![Freedom Unlimited card details](docs/screenshots/card-details.png) | ![Wallet with card art](docs/screenshots/wallet.png) |
+| ![Pick screen with merchant search and category tiles](docs/screenshots/pick.png) | ![Results for Trader Joe's with the best card, its rate and the reasons](docs/screenshots/results.png) | ![Freedom Unlimited card details](docs/screenshots/card-details.png) | ![Wallet with card art](docs/screenshots/wallet.png) |
+
+| Welcome | How it works | Stores near me | Widgets |
+|---|---|---|---|
+| <img src="docs/screenshots/onboarding-welcome.png" width="240" alt="Welcome page with cards rising out of a wallet"> | <img src="docs/screenshots/onboarding-demo.png" width="240" alt="Demo page showing the best card for Trader Joe's"> | <img src="docs/screenshots/nearby.png" width="240" alt="Map and list of nearby stores with the best card for each"> | <img src="docs/screenshots/widgets.png" width="240" alt="Search bar widget and best card widget on the Home Screen"> |
 
 **iPad**
 
-<img src="docs/screenshots/ipad-wallet.png" width="520" alt="Wallet on iPad with all 10 cards in a two-column grid">
+<img src="docs/screenshots/ipad-wallet.png" width="520" alt="Wallet on iPad with 10 cards in a two-column grid">
 
 ## Features
 
-- **Instant recommendations.** Search 178 merchants with nicknames and typo tolerance ("TJ", "Mickey D's", "chipolte"), or pick one of 17 spending categories.
-- **Clear explanations.** See the best card, why it wins (base rate, bonus or conditional bonus), how much more it earns than the next card, and clearly shown ties.
+- **Instant recommendations.** Search 179 merchants with nicknames and typo tolerance ("TJ", "Mickey D's", "chipolte"), or pick one of 17 spending categories.
+- **Stores near me.** See the stores around you on a map, each with your best card. Optional, and the only feature that uses your location.
+- **Widgets.** A search bar with category shortcuts, your best cards for everyday categories, and small and Lock Screen widgets for one category.
+- **Siri and Shortcuts.** Ask CardPick for the best card at a store or for a category.
+- **Clear explanations.** See the best card first, why it wins (base rate, bonus or conditional bonus), how much more it earns than the next card, and clearly shown ties.
 - **Real-world rules.** Supports:
   - spending caps, including caps shared between categories;
   - rotating 5% categories that need activation;
@@ -44,10 +51,10 @@ CardPick only needs to know which card *products* you have, and all its data is 
 - **Wallet.** Your cards are shown as realistic card art or a compact list, with card-specific settings, full reward details, fees, intro offers, benefits and official sources.
 - **Explore.** Browse, search and filter the catalog, and add cards.
 - **History.** Your last 25 searches; repeating one recalculates with your current wallet.
-- **Onboarding.** Three intro pages, card selection, and a quick setup step only for cards with special rules.
-- **Polish.** Dark design, haptics, animations, empty states, Dynamic Type up to the largest accessibility sizes, VoiceOver labels, and layouts for every iPhone size and iPad.
+- **Onboarding.** Three intro pages, including a short demo that uses the real recommendation engine, then card selection and a quick setup step only for cards with special rules.
+- **Polish.** Dark design, haptics, smooth animations (reduced with Reduce Motion), loading placeholders, empty states, Dynamic Type up to the largest accessibility sizes, VoiceOver labels, and layouts for every iPhone size and iPad.
 
-**Supported cards:** Chase Freedom Unlimited · American Express Blue Cash Everyday · Capital One Quicksilver · Bank of America Customized Cash Rewards · Discover it Cash Back · Wells Fargo Active Cash · Capital One Savor · Amazon Prime Visa · Costco Anywhere Visa by Citi · Chase Sapphire Preferred.
+**Supported cards (25):** Chase Freedom Unlimited · American Express Blue Cash Everyday · Capital One Quicksilver · Bank of America Customized Cash Rewards · Discover it Cash Back · Wells Fargo Active Cash · Capital One Savor · Amazon Prime Visa · Costco Anywhere Visa by Citi · Chase Sapphire Preferred · Chase Freedom Flex · Chase Sapphire Reserve · Citi Double Cash · Citi Strata Premier · American Express Gold Card · American Express Blue Cash Preferred · American Express Platinum Card · Capital One Venture Rewards · Capital One Venture X · Wells Fargo Autograph · Bank of America Unlimited Cash Rewards · Bank of America Travel Rewards · Apple Card · Target Circle Card Mastercard · PayPal Cashback.
 
 ## Tech stack
 
@@ -55,7 +62,8 @@ CardPick only needs to know which card *products* you have, and all its data is 
 |---|---|
 | Language | Swift |
 | UI | SwiftUI |
-| Persistence | SwiftData (wallet, history), `@AppStorage` (preferences) |
+| System features | WidgetKit, App Intents, MapKit, Core Location |
+| Persistence | SwiftData (wallet, history), `@AppStorage` (preferences), App Group (widgets) |
 | Data | Bundled JSON decoded with `Codable` |
 | Testing | Swift Testing (unit), XCTest (UI) |
 | Dependencies | None |
@@ -67,8 +75,11 @@ CardPick/App            Entry point, tab view, onboarding gate
 CardPick/Models         Catalog types (Codable) and SwiftData models
 CardPick/Data           cards.json, merchants.json, catalog loader, merchant search
 CardPick/Engine         RecommendationEngine (pure Swift)
-CardPick/Features       Onboarding, Pick, Wallet, Explore, History, Settings
+CardPick/Features       Onboarding, Pick, Nearby, Wallet, Explore, History, Settings
+CardPick/Intents        Siri and Shortcuts actions
+CardPick/Shared         Code used by both the app and the widgets
 CardPick/DesignSystem   Colors, layout, card art renderer, shared components
+CardPickWidgets         Home Screen and Lock Screen widgets
 CardPickTests           Unit tests        CardPickUITests   UI tests
 ```
 
@@ -93,7 +104,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
    ```
 3. Choose the `CardPick` scheme and an iPhone or iPad simulator running iOS 17 or later, then press **Run**.
 
-No accounts, keys or network connection are needed. To regenerate the app icon, run `swift scripts/make_app_icon.swift`.
+No accounts or keys are needed, and only the nearby map uses the network. To run on a physical device, choose your own team, bundle identifiers and App Group in Signing & Capabilities. To regenerate the app icon, run `swift scripts/make_app_icon.swift`.
 
 ## Device compatibility
 
@@ -104,7 +115,7 @@ No accounts, keys or network connection are needed. To regenerate the app icon, 
 | iPad | All orientations; content stays at a readable width |
 | Appearance | Dark |
 
-Tested in the simulator on iPhone SE (3rd generation) and iPhone 15 with iOS 17.2, and on iPhone 18 Pro and iPad Pro 13-inch with iOS 27.3.
+Tested in the simulator on iPhone SE (3rd generation) with iOS 17.2, and on iPhone 18 Pro and iPad Pro 13-inch with iOS 27.3.
 
 ## Testing
 
@@ -114,29 +125,32 @@ Run all tests from the command line (use a simulator you have installed):
 xcodebuild -project CardPick.xcodeproj -scheme CardPick -destination 'platform=iOS Simulator,name=iPhone 15' test
 ```
 
-Results for version 1.0.0 (Xcode 27.3):
+Results for version 1.1.0 (Xcode 27.3):
 
-| | iOS 27.3 (iPhone 18 Pro) | iOS 17.2 (iPhone 15) |
-|---|---|---|
-| Unit tests (Swift Testing) | 65 passed | 65 passed |
-| UI tests (XCTest) | 14 passed | 14 passed |
+| | iPhone 18 Pro (iOS 27.3) | iPhone SE (iOS 17.2) | iPad Pro 13-inch (iOS 27.3) |
+|---|---|---|---|
+| Unit tests (Swift Testing) | 90 passed | 90 passed | 90 passed |
+| UI tests (XCTest) | 15 passed | 15 passed | 15 passed |
 
 - **Unit tests** cover:
   - the recommendation engine: rotating categories and activation, chosen categories, memberships, limited-time rates, caps, ties and network restrictions;
-  - the real catalog: all 10 cards with sources, and the 178 merchants;
+  - the real catalog: all 25 cards with sources, and the 179 merchants;
   - merchant search: aliases and typos;
-  - search history.
-- **UI tests** cover onboarding, every tab, the wallet, category and merchant searches, and settings.
+  - widget and Siri answers, widget links, and matching nearby stores;
+  - search history;
+  - the onboarding demo: every example has one clear winner.
+- **UI tests** cover onboarding, every tab, the wallet, category and merchant searches, nearby, and settings.
 
 ## Privacy
 
 - CardPick stores only which card *products* you own and your search history, on your device.
 - It never asks for card numbers, CVVs, expiration dates, bank logins or other personal financial information.
+- Location is optional. When you open Stores near me, your location is sent to Apple Maps to find stores, and CardPick doesn't save it.
 - No accounts, servers or analytics.
 
 ## Data sources and limitations
 
-- All reward data comes from **official issuer websites**, checked on **December 15, 2026**. Each card lists its sources in the app.
+- All reward data comes from **official issuer websites**, checked between **December 15 and December 24, 2026**. Each card lists its sources in the app.
 - Anything that couldn't be verified was left out.
 - Points are valued conservatively. Welcome bonuses and intro offers are shown but never used in recommendations.
 - Merchant categories reflect each store's main business, not issuer data. Uncertain ones are labeled "may vary" and can be changed.
@@ -148,10 +162,10 @@ Full source list and assumptions: [docs/data-sources.md](docs/data-sources.md). 
 
 ## Roadmap
 
-- Nearby merchant discovery with MapKit
 - Annual rewards calculator
 - Remote catalog updates
-- Home Screen widget
+
+Added in version 1.1: nearby stores, widgets, Siri and Shortcuts, and 15 more cards.
 
 ## Acknowledgments
 
@@ -181,7 +195,7 @@ Full source list and assumptions: [docs/data-sources.md](docs/data-sources.md). 
 | F7 | Settings, sources and disclaimers |
 | F8 | Polished, accessible interface (Dynamic Type, VoiceOver, haptics) |
 
-**Nice-to-have features:** the four [Roadmap](#roadmap) items (MapKit nearby merchants, annual rewards calculator, remote catalog updates, Home Screen widget).
+**Nice-to-have features:** MapKit nearby merchants and a Home Screen widget (both added in version 1.1), an annual rewards calculator and remote catalog updates.
 
 **Estimated hours and ownership.** Every feature is owned by Krish Adya.
 

@@ -68,7 +68,8 @@ extension CardProduct {
         if low == high {
             return "\(RewardFormat.percent(low)) on everything"
         }
-        return "\(RewardFormat.percent(low))–\(RewardFormat.percent(high)) back"
+        // The invisible word joiners (U+2060) keep the range together on one line.
+        return "\(RewardFormat.percent(low))\u{2060}–\u{2060}\(RewardFormat.percent(high)) back"
     }
 
     /// One line for catalog rows: "No annual fee · 1%–3% back".

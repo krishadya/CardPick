@@ -12,7 +12,7 @@
 
 import Foundation
 
-enum SpendCategory: String, Codable, CaseIterable, Identifiable, Hashable {
+enum SpendCategory: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
     case dining
     case groceries
     case gas

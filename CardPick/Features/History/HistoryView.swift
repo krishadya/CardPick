@@ -62,7 +62,8 @@ struct HistoryView: View {
                 Section {
                     ForEach(day.entries) { entry in
                         NavigationLink(value: PickQuery.repeating(entry)) {
-                            HistoryRow(entry: entry, showsBackground: false)
+                            HistoryRow(entry: entry)
+                                .padding(.vertical, Spacing.xs)
                         }
                         .listRowBackground(Theme.surface)
                     }
@@ -99,15 +100,18 @@ struct HistoryView: View {
         for entry in entries {
             modelContext.delete(entry)
         }
-        HistoryStore.save(modelContext)
+        withAnimation(Motion.gentle) { HistoryStore.save(modelContext) }
     }
 }
 
-/// One past search: what was searched, its details and the card that won.
+/// One past search: the card that won, what was searched and its details.
 struct HistoryRow: View {
     let entry: SearchHistoryEntry
-    var showsBackground = true
     @Environment(CatalogStore.self) private var catalog
+
+    private var bestCard: CardProduct? {
+        entry.bestCardID.flatMap { catalog.card(id: $0) }
+    }
 
     private var details: String {
         var parts: [String] = []
@@ -125,6 +129,9 @@ struct HistoryRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.m) {
+            thumbnail
+                .frame(width: 52)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(entry.title)
                     .font(.headline)
@@ -132,32 +139,27 @@ struct HistoryRow: View {
                 Text(details)
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)
-                if let cardID = entry.bestCardID, let card = catalog.card(id: cardID) {
-                    Text("Best: \(card.name)")
+                if let bestCard {
+                    Text("Best: \(bestCard.name)")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Theme.accent)
                 }
             }
-            Spacer()
-            if showsBackground {
-                Image(systemName: "arrow.clockwise")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.textSecondary)
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(showsBackground ? Spacing.m : 0)
-        .background {
-            if showsBackground {
-                RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface)
-            }
-        }
-        .overlay {
-            if showsBackground {
-                RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.border, lineWidth: 1)
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .combine)
         .accessibilityHint("Repeats this search with your current cards")
+    }
+
+    @ViewBuilder
+    private var thumbnail: some View {
+        if let bestCard {
+            CardArtView(name: bestCard.name, network: bestCard.network, style: bestCard.art, showsShadow: false)
+        } else {
+            // No card could be used, so there is nothing to show but its place.
+            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                .strokeBorder(Theme.border, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                .aspectRatio(CardArtView.aspectRatio, contentMode: .fit)
+        }
     }
 }
