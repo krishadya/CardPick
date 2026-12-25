@@ -99,7 +99,7 @@ struct HistoryView: View {
         for entry in entries {
             modelContext.delete(entry)
         }
-        HistoryStore.save(modelContext)
+        withAnimation(Motion.gentle) { HistoryStore.save(modelContext) }
     }
 }
 

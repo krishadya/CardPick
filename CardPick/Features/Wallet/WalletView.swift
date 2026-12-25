@@ -15,6 +15,7 @@ struct WalletView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \OwnedCard.addedAt) private var ownedCards: [OwnedCard]
     @State private var isEditingWallet = false
+    @Namespace private var cardZoom
     @AppStorage("walletLayout") private var layout: WalletLayout = .cards
 
     /// Owned cards that exist in the catalog. Unknown IDs are skipped quietly.
@@ -38,6 +39,7 @@ struct WalletView: View {
                         Text(walletCards.count == 1 ? "1 card" : "\(walletCards.count) cards")
                             .font(.subheadline)
                             .foregroundStyle(Theme.textSecondary)
+                            .contentTransition(.numericText())
 
                         if layout == .cards {
                             // One column on iPhone; two side by side on wider screens like iPad.
@@ -45,6 +47,7 @@ struct WalletView: View {
                                       alignment: .leading, spacing: Spacing.xl) {
                                 ForEach(walletCards) { card in
                                     walletCard(card)
+                                        .scrollSettle()
                                 }
                             }
                         } else {
@@ -71,6 +74,7 @@ struct WalletView: View {
                         } label: {
                             Image(systemName: layout == .cards ? "list.bullet" : "rectangle.stack")
                                 .font(.body.weight(.semibold))
+                                .contentTransition(.symbolEffect(.replace))
                         }
                         .accessibilityLabel(layout == .cards ? "Show as list" : "Show as cards")
                         .accessibilityIdentifier("wallet-layout-toggle")
@@ -88,6 +92,7 @@ struct WalletView: View {
             }
             .navigationDestination(for: CardRoute.self) { route in
                 CardDetailView(cardID: route.cardID)
+                    .zoomDestination(id: route.cardID, in: cardZoom)
             }
             .sheet(isPresented: $isEditingWallet) {
                 EditWalletSheet()
@@ -102,6 +107,7 @@ struct WalletView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.textSecondary)
             }
+            .zoomSource(id: card.id, in: cardZoom)
         }
         .buttonStyle(.pressable)
         .accessibilityHint("Shows card details")
@@ -139,6 +145,7 @@ struct WalletView: View {
         NavigationLink(value: CardRoute(cardID: card.id)) {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 CardArtView(name: card.name, network: card.network, style: card.art)
+                    .zoomSource(id: card.id, in: cardZoom)
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(card.fullName)

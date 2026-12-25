@@ -32,6 +32,7 @@ struct ExploreView: View {
     @Query private var ownedCards: [OwnedCard]
     @State private var searchText = ""
     @State private var filter: Filter = .all
+    @Namespace private var cardZoom
 
     private var filteredCards: [CardProduct] {
         let query = MerchantSearch.normalize(searchText)
@@ -84,6 +85,7 @@ struct ExploreView: View {
                         prompt: "Search cards")
             .navigationDestination(for: CardRoute.self) { route in
                 CardDetailView(cardID: route.cardID)
+                    .zoomDestination(id: route.cardID, in: cardZoom)
             }
         }
     }
@@ -93,7 +95,7 @@ struct ExploreView: View {
             HStack(spacing: Spacing.s) {
                 ForEach(Filter.allCases) { option in
                     Button {
-                        filter = option
+                        withAnimation(Motion.gentle) { filter = option }
                     } label: {
                         ChipLabel(title: option.rawValue, isSelected: filter == option)
                     }
@@ -112,6 +114,7 @@ struct ExploreView: View {
         return HStack(spacing: Spacing.s) {
             NavigationLink(value: CardRoute(cardID: card.id)) {
                 CardRow(card: card, subtitle: card.summaryText)
+                    .zoomSource(id: card.id, in: cardZoom)
             }
             .buttonStyle(.pressable)
 
@@ -126,6 +129,7 @@ struct ExploreView: View {
             } label: {
                 Image(systemName: isOwned ? "checkmark" : "plus")
                     .font(.body.weight(.bold))
+                    .contentTransition(.symbolEffect(.replace))
                     .foregroundStyle(isOwned ? Theme.onAccent : Theme.accent)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(isOwned ? Theme.accent : Theme.surface))

@@ -107,6 +107,7 @@ struct HowItWorksPage: View {
                     }
                     .surfaceCard()
                     .accessibilityElement(children: .combine)
+                    .entrance(index + 1)
                 }
             }
             Spacer(minLength: Spacing.l)

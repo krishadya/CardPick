@@ -44,6 +44,7 @@ struct CardDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 CardArtView(name: card.name, network: card.network, style: card.art)
+                    .cardShine()
                     .frame(maxWidth: 420)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Spacing.l)
