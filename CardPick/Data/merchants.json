@@ -1,6 +1,6 @@
 {
   "catalogVersion": "1.0",
-  "notice": "A Bay Area-focused list of 178 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
+  "notice": "A Bay Area-focused list of 179 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
   "merchants": [
     {
       "id": "trader-joes",
@@ -814,6 +814,18 @@
       "id": "valero",
       "name": "Valero",
       "aliases": [],
+      "category": "gas",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gas"
+    },
+    {
+      "id": "exxon-mobil",
+      "name": "Exxon Mobil",
+      "aliases": [
+        "Exxon",
+        "Mobil"
+      ],
       "category": "gas",
       "categoryConfidence": "typical",
       "onlineOnly": false,
