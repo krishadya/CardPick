@@ -19,6 +19,7 @@ struct PickView: View {
     @State private var path = NavigationPath()
     @State private var isShowingSettings = false
     @State private var isShowingMoreCategories = false
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var isSearchFocused: Bool
 
@@ -75,14 +76,35 @@ struct PickView: View {
                     open(.category(category))
                 }
             }
-            .onChange(of: router.pendingQuery, initial: true) { _, query in
-                guard let query else { return }
-                router.pendingQuery = nil
-                isShowingSettings = false
-                isShowingMoreCategories = false
-                path = NavigationPath()
-                open(query)
+            .task(id: PendingLink(link: router.pendingLink, isActive: scenePhase == .active)) {
+                await followPendingLink()
             }
+        }
+    }
+
+    private struct PendingLink: Equatable {
+        let link: DeepLink?
+        let isActive: Bool
+    }
+
+    /// Does what a tapped widget asked for. The tap arrives while the app is still
+    /// opening, and SwiftUI ignores navigation and keyboard focus until the screen is
+    /// ready, so this waits for the app to be active and then a moment longer.
+    private func followPendingLink() async {
+        guard scenePhase == .active, let link = router.pendingLink else { return }
+        try? await Task.sleep(for: .milliseconds(250))
+        guard !Task.isCancelled else { return }
+        router.pendingLink = nil
+        isShowingSettings = false
+        isShowingMoreCategories = false
+        searchText = ""
+        switch link {
+        case .category(let category):
+            isSearchFocused = false
+            path = NavigationPath([PickQuery.category(category)])
+        case .search:
+            path = NavigationPath()
+            isSearchFocused = true
         }
     }
 

@@ -40,8 +40,8 @@ struct CardPickApp: App {
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
                 .onOpenURL { url in
-                    if let category = DeepLink.category(from: url) {
-                        router.open(.category(category))
+                    if let link = DeepLink(url: url) {
+                        router.open(link)
                     }
                 }
         }

@@ -58,12 +58,14 @@ struct QuickPickTests {
         #expect(WalletSnapshot.load(from: defaults) == snapshot)
     }
 
-    @Test func categoryLinksRoundTrip() {
+    @Test func widgetLinksRoundTrip() {
         for category in SpendCategory.allCases {
-            #expect(DeepLink.category(from: DeepLink.url(for: category)) == category)
+            #expect(DeepLink(url: DeepLink.category(category).url) == .category(category))
             #expect(SpendCategory.caseDisplayRepresentations[category] != nil)
         }
-        #expect(DeepLink.category(from: URL(string: "https://example.com/category/gas")!) == nil)
+        #expect(DeepLink(url: DeepLink.search.url) == .search)
+        #expect(DeepLink(url: URL(string: "https://example.com/category/gas")!) == nil)
+        #expect(DeepLink(url: URL(string: "cardpick://category/unknown")!) == nil)
     }
 
     @Test func siriFindsStoresByNickname() async throws {

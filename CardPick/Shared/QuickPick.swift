@@ -61,15 +61,3 @@ struct QuickPick {
         RecommendationEngine.sameValue(lhs, rhs)
     }
 }
-
-/// Links that widgets use to open a category in the app, such as "cardpick://category/dining".
-enum DeepLink {
-    static func url(for category: SpendCategory) -> URL {
-        URL(string: "cardpick://category/\(category.rawValue)")!
-    }
-
-    static func category(from url: URL) -> SpendCategory? {
-        guard url.scheme == "cardpick", url.host() == "category" else { return nil }
-        return SpendCategory(rawValue: url.lastPathComponent)
-    }
-}
