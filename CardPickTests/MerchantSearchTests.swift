@@ -122,6 +122,30 @@ struct MerchantSearchTests {
         }
     }
 
+    @Test func eastBayPlacesAndMallChainsAreFound() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let index = MerchantSearch.Index(stores)
+        let expected: [(query: String, id: String, category: SpendCategory)] = [
+            ("h&m", "h-and-m", .shopping), ("zara", "zara", .shopping), ("micheals", "michaels", .shopping),
+            ("jc penny", "jcpenney", .departmentStore), ("home goods", "homegoods", .homeImprovement),
+            ("fentons", "fentons-creamery", .dining), ("zacharys", "zacharys-chicago-pizza", .dining),
+            ("monterey market", "monterey-market", .groceries), ("moes books", "moes-books", .shopping),
+            ("oakland zoo", "oakland-zoo", .entertainment),
+        ]
+        for item in expected {
+            let first = index.results(for: item.query).first
+            #expect(first?.id == item.id, "\(item.query)")
+            #expect(first?.category == item.category, "\(item.query)")
+        }
+    }
+
+    @Test func wellKnownStoresWinTies() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let ids = MerchantSearch.results(for: "market", in: stores).map(\.id)
+        #expect(ids.contains("whole-foods"))
+        #expect(!ids.contains("village-market"))
+    }
+
     /// Freedom Flex's April to June 2027 bonus covers live entertainment, but Chase's page
     /// doesn't confirm movie theaters or attractions, so every one of them must be left out.
     @Test func moviesAndAttractionsDontEarnTheLiveEntertainmentBonus() throws {

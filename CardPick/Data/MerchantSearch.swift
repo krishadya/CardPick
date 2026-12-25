@@ -27,16 +27,18 @@ enum MerchantSearch {
             guard !normalizedQuery.isEmpty else { return [] }
             let compactQuery = normalizedQuery.replacingOccurrences(of: " ", with: "")
 
-            let scored: [(merchant: Merchant, score: Int)] = entries.compactMap { entry in
+            let scored: [(merchant: Merchant, score: Int, position: Int)] = entries.enumerated().compactMap { position, entry in
                 let bestScore = entry.names.compactMap {
                     score(candidate: $0, query: normalizedQuery, compactQuery: compactQuery)
                 }.min()
-                return bestScore.map { (entry.merchant, $0) }
+                return bestScore.map { (entry.merchant, $0, position) }
             }
 
+            // The list starts with the best-known stores, so they win ties: "market"
+            // shows Whole Foods Market before a small local market.
             return scored
                 .sorted { lhs, rhs in
-                    lhs.score != rhs.score ? lhs.score < rhs.score : lhs.merchant.name < rhs.merchant.name
+                    lhs.score != rhs.score ? lhs.score < rhs.score : lhs.position < rhs.position
                 }
                 .prefix(limit)
                 .map(\.merchant)
@@ -50,13 +52,13 @@ enum MerchantSearch {
         let compact: String
         let words: [String]
         /// The letters of each word and of the compact name, for the typo check.
-        let typoCandidates: [[Character]]
+        let typoCandidates: [(letters: [Character], mask: UInt64)]
 
         init(_ text: String) {
             self.text = text
             compact = text.replacingOccurrences(of: " ", with: "")
             words = text.split(separator: " ").map(String.init)
-            typoCandidates = (words + [compact]).map(Array.init)
+            typoCandidates = (words + [compact]).map { (Array($0), letterMask($0)) }
         }
     }
 
@@ -95,8 +97,11 @@ enum MerchantSearch {
         guard allowedTypos > 0 else { return nil }
         // A missing letter ("petsmrt") means the name is one letter longer than the query.
         let extraLetters = letters.count >= 5 ? 1 : 0
+        let queryMask = letterMask(compactQuery)
         var fewestTypos: Int?
-        for word in candidate.typoCandidates where word.count + allowedTypos >= letters.count {
+        for (word, mask) in candidate.typoCandidates where word.count + allowedTypos >= letters.count {
+            // Every typed letter that isn't in the word at all is a typo, which rules out most words at once.
+            guard (queryMask & ~mask).nonzeroBitCount <= allowedTypos else { continue }
             for length in letters.count...(letters.count + extraLetters) {
                 if let count = typos(between: Array(word.prefix(length)), and: letters, limit: allowedTypos) {
                     fewestTypos = min(count, fewestTypos ?? count)
@@ -105,6 +110,17 @@ enum MerchantSearch {
         }
         // The closest spelling wins: "starbcks" is Starbucks, not Stacks.
         return fewestTypos.map { 3 + $0 }
+    }
+
+    /// Which letters and digits a text contains, one bit each.
+    private static func letterMask(_ text: String) -> UInt64 {
+        text.utf8.reduce(0) { mask, byte in
+            switch byte {
+            case UInt8(ascii: "a")...UInt8(ascii: "z"): return mask | 1 << UInt64(byte - UInt8(ascii: "a"))
+            case UInt8(ascii: "0")...UInt8(ascii: "9"): return mask | 1 << UInt64(26 + byte - UInt8(ascii: "0"))
+            default: return mask
+            }
+        }
     }
 
     /// The number of typos between two words, or nil if there are more than `limit`. Most words

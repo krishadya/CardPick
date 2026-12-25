@@ -58,15 +58,17 @@ Chase's rewards category FAQ and Costco's payment methods page (customerservice.
 
 ## Merchants
 
-The catalog has 593 Bay Area-focused merchants with aliases, nicknames and common misspellings. A merchant's category reflects its main business; it is **not a confirmed merchant category code**. Issuers decide categories from codes that CardPick can't see.
+The catalog has 997 Bay Area-focused merchants with aliases, nicknames and common misspellings. A merchant's category reflects its main business; it is **not a confirmed merchant category code**. Issuers decide categories from codes that CardPick can't see.
 
 Merchants that are commonly classified differently are marked "may vary" with an explanation, and users can always change the category. Examples: delivery apps, bakeries, EV charging, Clipper reloads, ticket resellers, off-price stores, convenience stores, gyms, and AI and software subscriptions.
 
 Version 1.2 adds chains found across the Bay Area: groceries, pharmacies, gas, pet, office, fitness and fast food. Web searches helped spot closed chains and check the ones in doubt, but not every chain was checked one by one. A listed store may not have a location in every city.
 
-It also adds 305 local places in San Francisco and on the Peninsula. Most were checked by name against [OpenStreetMap](https://www.openstreetmap.org/copyright) and 2026 closure reports on December 25, 2026; places that couldn't be confirmed, or that had closed, were left out. OpenStreetMap was only used to check that places exist. Categories are CardPick's own, based on each place's main business.
+It also adds 305 local places in San Francisco and on the Peninsula, 241 in the East Bay, and 163 mall and national chains such as H&M, Zara and Michaels. Most were checked by name against [OpenStreetMap](https://www.openstreetmap.org/copyright) and 2026 closure reports on December 25, 2026; places that couldn't be confirmed, or that had closed, were left out, including chains that are closing every store (Francesca's and The Children's Place). OpenStreetMap was only used to check that places exist. Categories are CardPick's own, based on each place's main business.
 
 New movie theaters, museums and attractions are also added to the exclusion list of Chase Freedom Flex's April to June 2027 live entertainment bonus, because Chase's page doesn't confirm them. A unit test checks this.
+
+The list order matters: well-known chains come before local places, and stores that match a search equally well are shown in list order.
 
 **Siri** learns the names of the first 300 stores in the list, which are the well-known chains, to stay under Apple's limit of about 1,000 spoken phrases. The rest can be found when Siri asks for the store, or in the Shortcuts app.
 

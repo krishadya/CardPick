@@ -23,7 +23,7 @@ scripts/             make_app_icon.swift, which draws the app icon with CoreGrap
 | Data | Storage | Why |
 |---|---|---|
 | Card catalog, rewards rules, rotating schedules, card art | `cards.json`, bundled, decoded with `Codable` | Read-only reference data; works offline; easy to review |
-| 593 merchants with aliases and categories | `merchants.json`, bundled | Same |
+| 997 merchants with aliases and categories | `merchants.json`, bundled | Same |
 | Owned cards and their settings (`OwnedCard`) | SwiftData | User data that must persist |
 | Copy of the wallet for widgets (`WalletSnapshot`) | App Group `UserDefaults` | Widgets run separately and can't open the app's database |
 | Search history, last 25 (`SearchHistoryEntry`) | SwiftData | Stores the search, not the result, so a repeat recalculates |
