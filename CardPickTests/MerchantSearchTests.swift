@@ -139,6 +139,23 @@ struct MerchantSearchTests {
         }
     }
 
+    @Test func southAndNorthBayPlacesAreFound() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let index = MerchantSearch.Index(stores)
+        let expected: [(query: String, id: String, category: SpendCategory)] = [
+            ("la vic", "la-victoria-taqueria", .dining), ("pho hoa", "pho-hoa", .dining),
+            ("zanottos", "zanottos-family-market", .groceries), ("tech museum", "the-tech-interactive", .entertainment),
+            ("sol food", "sol-food", .dining), ("olivers", "olivers-market", .groceries),
+            ("friedmans", "friedmans-home-improvement", .homeImprovement), ("copperfields", "copperfields-books", .shopping),
+            ("wine train", "napa-valley-wine-train", .entertainment), ("dutch bros", "dutch-bros-coffee", .dining),
+        ]
+        for item in expected {
+            let first = index.results(for: item.query).first
+            #expect(first?.id == item.id, "\(item.query)")
+            #expect(first?.category == item.category, "\(item.query)")
+        }
+    }
+
     @Test func wellKnownStoresWinTies() throws {
         let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
         let ids = MerchantSearch.results(for: "market", in: stores).map(\.id)

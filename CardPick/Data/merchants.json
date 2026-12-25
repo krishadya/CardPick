@@ -1,6 +1,6 @@
 {
   "catalogVersion": "1.0",
-  "notice": "A Bay Area-focused list of 997 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
+  "notice": "A Bay Area-focused list of 1423 merchants. Each category reflects the merchant's main business, not an issuer-confirmed merchant code: card issuers decide categories from codes CardPick can't see, and those can differ by location, payment method and issuer. Merchants marked 'may vary' are commonly classified differently. You can always change the category on the results screen.",
   "merchants": [
     {
       "id": "trader-joes",
@@ -4899,6 +4899,426 @@
     {
       "id": "bagel-street-cafe",
       "name": "Bagel Street Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "calvin-klein",
+      "name": "Calvin Klein",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "tommy-hilfiger",
+      "name": "Tommy Hilfiger",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "polo-ralph-lauren",
+      "name": "Polo Ralph Lauren",
+      "aliases": [
+        "Ralph Lauren"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "brooks-brothers",
+      "name": "Brooks Brothers",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "tommy-bahama",
+      "name": "Tommy Bahama",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "white-house-black-market",
+      "name": "White House Black Market",
+      "aliases": [
+        "WHBM"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "j-jill",
+      "name": "J.Jill",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "soma",
+      "name": "Soma",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "aeropostale",
+      "name": "Aeropostale",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "untuckit",
+      "name": "UNTUCKit",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "bonobos",
+      "name": "Bonobos",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "fabletics",
+      "name": "Fabletics",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "lucky-brand",
+      "name": "Lucky Brand",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "skims",
+      "name": "SKIMS",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "cole-haan",
+      "name": "Cole Haan",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Accessories & jewelry"
+    },
+    {
+      "id": "marc-jacobs",
+      "name": "Marc Jacobs",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Accessories & jewelry"
+    },
+    {
+      "id": "tumi",
+      "name": "Tumi",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Accessories & jewelry"
+    },
+    {
+      "id": "samsonite",
+      "name": "Samsonite",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Accessories & jewelry"
+    },
+    {
+      "id": "lovisa",
+      "name": "Lovisa",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Accessories & jewelry"
+    },
+    {
+      "id": "bluemercury",
+      "name": "Bluemercury",
+      "aliases": [
+        "Blue Mercury"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Beauty"
+    },
+    {
+      "id": "sur-la-table",
+      "name": "Sur La Table",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Kitchen"
+    },
+    {
+      "id": "bass-pro-shops",
+      "name": "Bass Pro Shops",
+      "aliases": [
+        "Bass Pro"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Outdoor"
+    },
+    {
+      "id": "play-it-again-sports",
+      "name": "Play It Again Sports",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Outdoor"
+    },
+    {
+      "id": "micro-center",
+      "name": "Micro Center",
+      "aliases": [
+        "Microcenter"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Electronics"
+    },
+    {
+      "id": "pet-club",
+      "name": "Pet Club",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pet store"
+    },
+    {
+      "id": "wild-birds-unlimited",
+      "name": "Wild Birds Unlimited",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pet store"
+    },
+    {
+      "id": "dollar-general",
+      "name": "Dollar General",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Variety store",
+      "note": "Discount and variety stores may be classified differently, depending on the issuer."
+    },
+    {
+      "id": "tap-plastics",
+      "name": "TAP Plastics",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "tractor-supply-company",
+      "name": "Tractor Supply Company",
+      "aliases": [
+        "Tractor Supply"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "winco-foods",
+      "name": "WinCo Foods",
+      "aliases": [
+        "Winco"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "food-4-less",
+      "name": "Food 4 Less",
+      "aliases": [
+        "Food for Less"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "tokyo-central",
+      "name": "Tokyo Central",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "dutch-bros-coffee",
+      "name": "Dutch Bros. Coffee",
+      "aliases": [
+        "Dutch Bros"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "7-leaves-cafe",
+      "name": "7 Leaves Cafe",
+      "aliases": [
+        "7 Leaves",
+        "Seven Leaves"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "red-lobster",
+      "name": "Red Lobster",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "din-tai-fung",
+      "name": "Din Tai Fung",
+      "aliases": [
+        "DTF"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "dough-zone",
+      "name": "Dough Zone",
+      "aliases": [
+        "Dough Zone Dumpling House"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "black-angus-steakhouse",
+      "name": "Black Angus Steakhouse",
+      "aliases": [
+        "Black Angus"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bb-q-chicken",
+      "name": "bb.q Chicken",
+      "aliases": [
+        "BBQ Chicken"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "starbird",
+      "name": "Starbird",
+      "aliases": [
+        "Starbird Chicken"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "poke-house",
+      "name": "Poke House",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "poki-bowl",
+      "name": "Poki Bowl",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "yum-yum-donuts",
+      "name": "Yum Yum Donuts",
       "aliases": [],
       "category": "dining",
       "categoryConfidence": "mayVary",
@@ -10498,6 +10918,3857 @@
       "aliases": [
         "Oakland-Alameda County Coliseum",
         "Oakland Alameda Coliseum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Stadium",
+      "note": "Tickets are often sold by a ticket company, and food or parking inside may be classified differently."
+    },
+    {
+      "id": "la-victoria-taqueria",
+      "name": "La Victoria Taqueria",
+      "aliases": [
+        "La Vic",
+        "La Victoria"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "super-taqueria",
+      "name": "Super Taqueria",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "taqueria-los-gallos",
+      "name": "Taqueria Los Gallos",
+      "aliases": [
+        "Taqueria Los Gallos Express"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "henrys-hi-life",
+      "name": "Henry's Hi-Life",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "zeni-ethiopian-restaurant",
+      "name": "Zeni Ethiopian Restaurant",
+      "aliases": [
+        "Zeni"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "luna-mexican-kitchen",
+      "name": "Luna Mexican Kitchen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "orchard-city-kitchen",
+      "name": "Orchard City Kitchen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-table",
+      "name": "The Table",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "aqui-cal-mex",
+      "name": "Aqui Cal-Mex",
+      "aliases": [
+        "Aqui"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bills-cafe",
+      "name": "Bill's Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "holders-country-inn",
+      "name": "Holder's Country Inn",
+      "aliases": [
+        "Holder's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "hobees",
+      "name": "Hobee's",
+      "aliases": [
+        "Hobee's Restaurant"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "southern-kitchen",
+      "name": "Southern Kitchen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "manresa",
+      "name": "Manresa",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-bywater",
+      "name": "The Bywater",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "smoking-pig-bbq",
+      "name": "Smoking Pig BBQ",
+      "aliases": [
+        "Smoking Pig"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "back-a-yard-caribbean-grill",
+      "name": "Back A Yard Caribbean Grill",
+      "aliases": [
+        "Back A Yard"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "armadillo-willys",
+      "name": "Armadillo Willy's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sams-bar-b-que",
+      "name": "Sam's Bar-B-Que",
+      "aliases": [
+        "Sam's BBQ"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "gunthers",
+      "name": "Gunther's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "tk-noodle",
+      "name": "TK Noodle",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "pho-hoa",
+      "name": "Phở Hòa",
+      "aliases": [
+        "Pho Hoa Noodle Soup"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "pho-ha-noi",
+      "name": "Pho Ha Noi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "vung-tau",
+      "name": "Vung Tau",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "chicken-meets-rice",
+      "name": "Chicken Meets Rice",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "happi-house",
+      "name": "Happi House",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "ramen-santouka",
+      "name": "Ramen Santouka",
+      "aliases": [
+        "Santouka"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "ramen-nagi",
+      "name": "Ramen Nagi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "orenchi-ramen",
+      "name": "Orenchi Ramen",
+      "aliases": [
+        "Orenchi"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "jang-su-jang",
+      "name": "Jang Su Jang",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "10-butchers",
+      "name": "10 Butchers",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "mayflower",
+      "name": "Mayflower",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "fu-lam-mum",
+      "name": "Fu Lam Mum",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "chef-chus",
+      "name": "Chef Chu's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sushi-confidential",
+      "name": "Sushi Confidential",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "gochi",
+      "name": "Gochi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "tomi-sushi",
+      "name": "Tomi Sushi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "tanto",
+      "name": "Tanto",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sumiya",
+      "name": "Sumiya",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "shabuway",
+      "name": "Shabuway",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "steins-beer-garden",
+      "name": "Steins Beer Garden",
+      "aliases": [
+        "Steins"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "cascal",
+      "name": "Cascal",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "doppio-zero",
+      "name": "Doppio Zero",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "amber-india",
+      "name": "Amber India",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "saravanaa-bhavan",
+      "name": "Saravanaa Bhavan",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "madras-cafe",
+      "name": "Madras Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "dishdash",
+      "name": "Dishdash",
+      "aliases": [
+        "Dish Dash"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "falafel-stop",
+      "name": "Falafel Stop",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "rokko",
+      "name": "Rokko",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "st-johns-bar-and-grill",
+      "name": "St. John's Bar & Grill",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "mio-vicino",
+      "name": "Mio Vicino",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "birks",
+      "name": "Birk's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "flemings-prime-steakhouse",
+      "name": "Fleming's Prime Steakhouse",
+      "aliases": [
+        "Fleming's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "momosan-ramen-and-sake",
+      "name": "Momosan Ramen & Sake",
+      "aliases": [
+        "Momosan"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-farmers-union",
+      "name": "The Farmers Union",
+      "aliases": [
+        "Farmers Union"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "55-south",
+      "name": "55 South",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "paper-plane",
+      "name": "Paper Plane",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "poor-house-bistro",
+      "name": "Poor House Bistro",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "naglee-park-garage",
+      "name": "Naglee Park Garage",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "aldos",
+      "name": "Aldo's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bibos-ny-pizza",
+      "name": "Bibo's NY Pizza",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "augustine",
+      "name": "Augustine",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "centonove",
+      "name": "Centonove",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "forbes-mill",
+      "name": "Forbes Mill",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "rootstock",
+      "name": "Rootstock",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "tony-di-maggios",
+      "name": "Tony Di Maggio's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "minato",
+      "name": "Minato",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "gombei",
+      "name": "Gombei",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "kaita",
+      "name": "Kaita",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "chalateco",
+      "name": "Chalateco",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "chez-sovan",
+      "name": "Chez Sovan",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "vegetarian-house",
+      "name": "Vegetarian House",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "good-karma",
+      "name": "Good Karma",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-good-salad",
+      "name": "The Good Salad",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "rosys-at-the-beach",
+      "name": "Rosy's at the Beach",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "ladera-grill",
+      "name": "Ladera Grill",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "fuki-sushi",
+      "name": "Fuki Sushi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "a-slice-of-new-york",
+      "name": "A Slice of New York",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "willow-street-wood-fired-pizza",
+      "name": "Willow Street Wood Fired Pizza",
+      "aliases": [
+        "Willow Street"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "pizza-antica",
+      "name": "Pizza Antica",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "pizza-bocca-lupo",
+      "name": "Pizza Bocca Lupo",
+      "aliases": [
+        "Bocca Lupo"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "tony-and-albas-pizza",
+      "name": "Tony & Alba's Pizza",
+      "aliases": [
+        "Tony and Alba's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "jtown-pizza",
+      "name": "JTown Pizza",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "blondies-pizza",
+      "name": "Blondie's Pizza",
+      "aliases": [
+        "Blondie's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "terun",
+      "name": "Terún",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "frankie-johnnie-and-luigi-too",
+      "name": "Frankie, Johnnie & Luigi, Too!",
+      "aliases": [
+        "Frankie Johnnie and Luigi"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "voyager-craft-coffee",
+      "name": "Voyager Craft Coffee",
+      "aliases": [
+        "Voyager Coffee"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "nirvana-soul",
+      "name": "Nirvana Soul",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "chromatic-coffee",
+      "name": "Chromatic Coffee",
+      "aliases": [
+        "Chromatic"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "barefoot-coffee",
+      "name": "Barefoot Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "crema-coffee",
+      "name": "Crema Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "academic-coffee",
+      "name": "Academic Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "orchard-valley-coffee",
+      "name": "Orchard Valley Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "great-bear-coffee",
+      "name": "Great Bear Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "red-rock-coffee",
+      "name": "Red Rock Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "dana-street-roasting-company",
+      "name": "Dana Street Roasting Company",
+      "aliases": [
+        "Dana Street"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "1-oz-coffee",
+      "name": "1 Oz Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "caffino",
+      "name": "Caffino",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "roys-station-coffee",
+      "name": "Roy's Station Coffee",
+      "aliases": [
+        "Roy's Station"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "bitter-and-sweet",
+      "name": "Bitter+Sweet",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "the-coffee-society",
+      "name": "The Coffee Society",
+      "aliases": [
+        "Coffee Society"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "manresa-bread",
+      "name": "Manresa Bread",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "le-boulanger",
+      "name": "Le Boulanger",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "peters-bakery",
+      "name": "Peters' Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "sugar-butter-flour",
+      "name": "Sugar Butter Flour",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "alexanders-patisserie",
+      "name": "Alexander's Patisserie",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "icing-on-the-cake",
+      "name": "Icing on the Cake",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "manleys-donuts",
+      "name": "Manley's Donuts",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "psycho-donuts",
+      "name": "Psycho Donuts",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "stans-donut-shop",
+      "name": "Stan's Donut Shop",
+      "aliases": [
+        "Stan's Donuts"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "delizias-bakery",
+      "name": "Delizias Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "sweet-diplomacy",
+      "name": "Sweet Diplomacy",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "bijan-bakery",
+      "name": "Bijan Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "kee-wah-bakery",
+      "name": "Kee Wah Bakery",
+      "aliases": [
+        "Kee Wah"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "shuei-do-manju-shop",
+      "name": "Shuei-Do Manju Shop",
+      "aliases": [
+        "Shuei-Do"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "bambu",
+      "name": "Bambu",
+      "aliases": [
+        "Bambu Desserts"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "tapioca-express",
+      "name": "Tapioca Express",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "tong-sui",
+      "name": "Tong Sui",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "pekoe",
+      "name": "Pekoe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "fantasia-coffee-and-tea",
+      "name": "Fantasia Coffee & Tea",
+      "aliases": [
+        "Fantasia"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "verde-tea",
+      "name": "Verde Tea",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "tea-alley",
+      "name": "Tea Alley",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "breaktime-tea",
+      "name": "Breaktime Tea",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "chicha-san-chen",
+      "name": "Chicha San Chen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "sunright-tea-studio",
+      "name": "Sunright Tea Studio",
+      "aliases": [
+        "Sunright"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Boba"
+    },
+    {
+      "id": "zanottos-family-market",
+      "name": "Zanotto's Family Market",
+      "aliases": [
+        "Zanotto's"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "lion-supermarket",
+      "name": "Lion Supermarket",
+      "aliases": [
+        "Lion Market"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "hankook-supermarket",
+      "name": "Hankook Supermarket",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "mi-pueblo-food-center",
+      "name": "Mi Pueblo Food Center",
+      "aliases": [
+        "Mi Pueblo"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "osaka-marketplace",
+      "name": "Osaka Marketplace",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "namaste-plaza",
+      "name": "Namaste Plaza",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "apni-mandi",
+      "name": "Apni Mandi",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "patel-brothers",
+      "name": "Patel Brothers",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "trinethra",
+      "name": "Trinethra",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "rose-international-market",
+      "name": "Rose International Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "felipes-market",
+      "name": "Felipe's Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "la-plaza-market",
+      "name": "La Plaza Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "payless-hardware",
+      "name": "Payless Hardware",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "yamagamis-garden-center",
+      "name": "Yamagami's Garden Center",
+      "aliases": [
+        "Yamagami's"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Garden",
+      "note": "Garden centers may be classified as nurseries instead of home improvement stores."
+    },
+    {
+      "id": "summerwinds-nursery",
+      "name": "SummerWinds Nursery",
+      "aliases": [
+        "Summerwinds Garden Center",
+        "SummerWinds"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Garden",
+      "note": "Garden centers may be classified as nurseries instead of home improvement stores."
+    },
+    {
+      "id": "recycle-bookstore",
+      "name": "Recycle Bookstore",
+      "aliases": [
+        "Recycle Books"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "hicklebees",
+      "name": "Hicklebee's",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "leighs-favorite-books",
+      "name": "Leigh's Favorite Books",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "heroes",
+      "name": "Heroes",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Comics & games"
+    },
+    {
+      "id": "illusive-comics-and-games",
+      "name": "Illusive Comics & Games",
+      "aliases": [
+        "Illusive Comics"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Comics & games"
+    },
+    {
+      "id": "legends-comics-and-games",
+      "name": "Legends Comics & Games",
+      "aliases": [
+        "Legends Comics"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Comics & games"
+    },
+    {
+      "id": "on-the-corner-music",
+      "name": "On the Corner Music",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Music"
+    },
+    {
+      "id": "university-art",
+      "name": "University Art",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Arts & crafts"
+    },
+    {
+      "id": "pruneyard-cinemas",
+      "name": "Pruneyard Cinemas",
+      "aliases": [
+        "Pruneyard"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "los-gatos-theatre",
+      "name": "Los Gatos Theatre",
+      "aliases": [
+        "Los Gatos Theater"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "the-tech-interactive",
+      "name": "The Tech Interactive",
+      "aliases": [
+        "Tech Interactive",
+        "Tech Museum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "childrens-discovery-museum-of-san-jose",
+      "name": "Children's Discovery Museum of San Jose",
+      "aliases": [
+        "Children's Discovery Museum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "rosicrucian-egyptian-museum",
+      "name": "Rosicrucian Egyptian Museum",
+      "aliases": [
+        "Egyptian Museum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "san-jose-museum-of-art",
+      "name": "San José Museum of Art",
+      "aliases": [
+        "SJMA"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "san-jose-museum-of-quilts-and-textiles",
+      "name": "San José Museum of Quilts & Textiles",
+      "aliases": [
+        "San Jose Museum of Quilts"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "japanese-american-museum-of-san-jose",
+      "name": "Japanese American Museum of San Jose",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "history-park",
+      "name": "History Park",
+      "aliases": [
+        "History San Jose"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "computer-history-museum",
+      "name": "Computer History Museum",
+      "aliases": [
+        "CHM"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "triton-museum-of-art",
+      "name": "Triton Museum of Art",
+      "aliases": [
+        "Triton Museum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "los-altos-history-museum",
+      "name": "Los Altos History Museum",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "happy-hollow-park-and-zoo",
+      "name": "Happy Hollow Park & Zoo",
+      "aliases": [
+        "Happy Hollow"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Zoo"
+    },
+    {
+      "id": "gilroy-gardens",
+      "name": "Gilroy Gardens",
+      "aliases": [
+        "Gilroy Gardens Family Theme Park"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Theme park"
+    },
+    {
+      "id": "winchester-mystery-house",
+      "name": "Winchester Mystery House",
+      "aliases": [
+        "Winchester House"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "lick-observatory",
+      "name": "Lick Observatory",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "4th-street-bowl",
+      "name": "4th Street Bowl",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "bowlero",
+      "name": "Bowlero",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "homestead-bowl",
+      "name": "Homestead Bowl",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "cambrian-bowl",
+      "name": "Cambrian Bowl",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "k1-speed",
+      "name": "K1 Speed",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "sharks-ice",
+      "name": "Sharks Ice",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "solar4america-ice",
+      "name": "Solar4America Ice",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "shoreline-amphitheatre",
+      "name": "Shoreline Amphitheatre",
+      "aliases": [
+        "Shoreline Amphitheater",
+        "Shoreline"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "san-jose-civic",
+      "name": "San Jose Civic",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "san-jose-center-for-the-performing-arts",
+      "name": "San Jose Center for the Performing Arts",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "california-theatre",
+      "name": "California Theatre",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "city-lights-theater-company",
+      "name": "City Lights Theater Company",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "the-ritz",
+      "name": "The Ritz",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "san-jose-stage-company",
+      "name": "San Jose Stage Company",
+      "aliases": [
+        "San Jose Stage"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "rooster-t-feathers",
+      "name": "Rooster T. Feathers",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "heritage-theatre",
+      "name": "Heritage Theatre",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "sap-center",
+      "name": "SAP Center",
+      "aliases": [
+        "San Jose Sharks",
+        "SJ Sharks"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Stadium",
+      "note": "Tickets are often sold by a ticket company, and food or parking inside may be classified differently."
+    },
+    {
+      "id": "paypal-park",
+      "name": "PayPal Park",
+      "aliases": [
+        "San Jose Earthquakes",
+        "SJ Earthquakes"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Stadium",
+      "note": "Tickets are often sold by a ticket company, and food or parking inside may be classified differently."
+    },
+    {
+      "id": "levis-stadium",
+      "name": "Levi's Stadium",
+      "aliases": [
+        "San Francisco 49ers",
+        "49ers"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Stadium",
+      "note": "Tickets are often sold by a ticket company, and food or parking inside may be classified differently."
+    },
+    {
+      "id": "excite-ballpark",
+      "name": "Excite Ballpark",
+      "aliases": [
+        "San Jose Giants"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Stadium",
+      "note": "Tickets are often sold by a ticket company, and food or parking inside may be classified differently."
+    },
+    {
+      "id": "the-girl-and-the-fig",
+      "name": "The Girl & the Fig",
+      "aliases": [
+        "Girl and the Fig"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "insalatas",
+      "name": "Insalata's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sol-food",
+      "name": "Sol Food",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sushi-ran",
+      "name": "Sushi Ran",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "buckeye-roadhouse",
+      "name": "Buckeye Roadhouse",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "fish",
+      "name": "Fish.",
+      "aliases": [
+        "Fish Sausalito"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bungalow-44",
+      "name": "Bungalow 44",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "piazza-dangelo",
+      "name": "Piazza D'Angelo",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "joes-taco-lounge",
+      "name": "Joe's Taco Lounge",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "farmshop",
+      "name": "Farmshop",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "perrys",
+      "name": "Perry's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "comforts",
+      "name": "Comforts",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "taco-janes",
+      "name": "Taco Jane's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lotus-cuisine-of-india",
+      "name": "Lotus Cuisine of India",
+      "aliases": [
+        "Lotus Cuisine"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-marshall-store",
+      "name": "The Marshall Store",
+      "aliases": [
+        "Marshall Store"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "station-house-cafe",
+      "name": "Station House Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "side-street-kitchen",
+      "name": "Side Street Kitchen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "nicks-cove",
+      "name": "Nick's Cove",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "pelican-inn",
+      "name": "Pelican Inn",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "parkside-cafe",
+      "name": "Parkside Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "fatapples-restaurant-and-bakery",
+      "name": "Fatapple's Restaurant & Bakery",
+      "aliases": [
+        "Fatapple's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "willis-seafood-and-raw-bar",
+      "name": "Willi's Seafood & Raw Bar",
+      "aliases": [
+        "Willi's Seafood"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "montis",
+      "name": "Monti's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "grossmans-noshery-and-bar",
+      "name": "Grossman's Noshery & Bar",
+      "aliases": [
+        "Grossman's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "la-gare",
+      "name": "La Gare",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "el-coqui",
+      "name": "El Coqui",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "russian-river-brewing-company",
+      "name": "Russian River Brewing Company",
+      "aliases": [
+        "Russian River Brewing"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lagunitas-brewing-company",
+      "name": "Lagunitas Brewing Company",
+      "aliases": [
+        "Lagunitas"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "hopmonk-tavern",
+      "name": "HopMonk Tavern",
+      "aliases": [
+        "HopMonk"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lunch-box",
+      "name": "Lunch Box",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "handline",
+      "name": "Handline",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "underwood-bar-and-bistro",
+      "name": "Underwood Bar & Bistro",
+      "aliases": [
+        "Underwood"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sunflower-caffe",
+      "name": "Sunflower Caffé",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bravas-bar-de-tapas",
+      "name": "Bravas Bar de Tapas",
+      "aliases": [
+        "Bravas"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "barndiva",
+      "name": "Barndiva",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "spud-point-crab-company",
+      "name": "Spud Point Crab Company",
+      "aliases": [
+        "Spud Point"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "fishetarian-fish-market",
+      "name": "Fishetarian Fish Market",
+      "aliases": [
+        "Fishetarian"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "tides-wharf",
+      "name": "Tides Wharf",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "terrapin-creek-cafe",
+      "name": "Terrapin Creek Cafe",
+      "aliases": [
+        "Terrapin Creek"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "estero-cafe",
+      "name": "Estero Cafe",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "della-fattoria",
+      "name": "Della Fattoria",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lombardis",
+      "name": "Lombardi's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "omelette-express",
+      "name": "Omelette Express",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "dierks-parkside-cafe",
+      "name": "Dierk's Parkside Cafe",
+      "aliases": [
+        "Dierk's Parkside",
+        "Dierk's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "macs-deli-and-cafe",
+      "name": "Mac's Deli & Cafe",
+      "aliases": [
+        "Mac's Deli"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "superburger",
+      "name": "Superburger",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "starks-steak-and-seafood",
+      "name": "Stark's Steak & Seafood",
+      "aliases": [
+        "Stark's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "cucina-paradiso",
+      "name": "Cucina Paradiso",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "gerards-paella-y-tapas",
+      "name": "Gerard's Paella y Tapas",
+      "aliases": [
+        "Gerard's Paella"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "hanks-creekside-restaurant",
+      "name": "Hank's Creekside Restaurant",
+      "aliases": [
+        "Hank's Creekside"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "the-french-laundry",
+      "name": "The French Laundry",
+      "aliases": [
+        "French Laundry"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bouchon-bistro",
+      "name": "Bouchon Bistro",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "ad-hoc",
+      "name": "Ad Hoc",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bistro-jeanty",
+      "name": "Bistro Jeanty",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "mustards-grill",
+      "name": "Mustards Grill",
+      "aliases": [
+        "Mustards"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "bottega",
+      "name": "Bottega",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "farmstead-at-long-meadow-ranch",
+      "name": "Farmstead at Long Meadow Ranch",
+      "aliases": [
+        "Farmstead"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "goose-and-gander",
+      "name": "Goose & Gander",
+      "aliases": [
+        "Goose and Gander"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "angele",
+      "name": "Angèle",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "la-toque",
+      "name": "La Toque",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "azzurro-pizzeria",
+      "name": "Azzurro Pizzeria",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "heritage-eats",
+      "name": "Heritage Eats",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "zuzu",
+      "name": "Zuzu",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "torc",
+      "name": "Torc",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "morimoto-napa",
+      "name": "Morimoto Napa",
+      "aliases": [
+        "Morimoto"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "c-casa",
+      "name": "C Casa",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "villa-corona",
+      "name": "Villa Corona",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "oxbow-public-market",
+      "name": "Oxbow Public Market",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "sams-social-club",
+      "name": "Sam's Social Club",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "evangeline",
+      "name": "Evangeline",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "solbar",
+      "name": "Solbar",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lovina",
+      "name": "Lovina",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "el-dorado-kitchen",
+      "name": "El Dorado Kitchen",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "huckleberrys",
+      "name": "Huckleberry's",
+      "aliases": [
+        "Huckleberry's Breakfast"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "lo-cocos",
+      "name": "Lo Coco's",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "oyama-sushi",
+      "name": "Oyama Sushi",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "boon-fly-cafe",
+      "name": "Boon Fly Cafe",
+      "aliases": [
+        "Boon Fly"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Restaurant"
+    },
+    {
+      "id": "marys-pizza-shack",
+      "name": "Mary's Pizza Shack",
+      "aliases": [
+        "Mary's Pizza"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "mombos-pizza",
+      "name": "Mombo's Pizza",
+      "aliases": [
+        "Mombo's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "pizzeria-picco",
+      "name": "Pizzeria Picco",
+      "aliases": [
+        "Picco"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "creekside-pizza",
+      "name": "Creekside Pizza",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Pizza"
+    },
+    {
+      "id": "acme-burger",
+      "name": "Acme Burger",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Fast food"
+    },
+    {
+      "id": "pink-owl-coffee",
+      "name": "Pink Owl Coffee",
+      "aliases": [
+        "Pink Owl"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "royal-ground-coffee",
+      "name": "Royal Ground Coffee",
+      "aliases": [
+        "Royal Ground"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "java-hut",
+      "name": "Java Hut",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "marin-coffee-roasters",
+      "name": "Marin Coffee Roasters",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "flying-goat-coffee",
+      "name": "Flying Goat Coffee",
+      "aliases": [
+        "Flying Goat"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "taylor-lane-organic-coffee",
+      "name": "Taylor Lane Organic Coffee",
+      "aliases": [
+        "Taylor Lane"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "retrograde-coffee-roasters",
+      "name": "Retrograde Coffee Roasters",
+      "aliases": [
+        "Retrograde"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "aroma-roasters",
+      "name": "A'Roma Roasters",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "avid-coffee",
+      "name": "Avid Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "petaluma-coffee-and-tea",
+      "name": "Petaluma Coffee & Tea",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "hardcore-espresso",
+      "name": "Hardcore Espresso",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "napa-valley-coffee-roasting-company",
+      "name": "Napa Valley Coffee Roasting Company",
+      "aliases": [
+        "Napa Valley Coffee"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "ohm-coffee-roasters",
+      "name": "Ohm Coffee Roasters",
+      "aliases": [
+        "Ohm Coffee"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "winstons-coffee",
+      "name": "Winston's Coffee",
+      "aliases": [
+        "Winston's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "naysayer-coffee",
+      "name": "Naysayer Coffee",
+      "aliases": [
+        "Naysayer"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "black-oak-coffee",
+      "name": "Black Oak Coffee",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Coffee"
+    },
+    {
+      "id": "rustic-bakery",
+      "name": "Rustic Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "the-model-bakery",
+      "name": "The Model Bakery",
+      "aliases": [
+        "Model Bakery"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "bouchon-bakery",
+      "name": "Bouchon Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "monday-bakery",
+      "name": "Monday Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "sweetie-pies",
+      "name": "Sweetie Pies",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "costeaux-french-bakery",
+      "name": "Costeaux French Bakery",
+      "aliases": [
+        "Costeaux"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "downtown-bakery-and-creamery",
+      "name": "Downtown Bakery & Creamery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "red-bird-bakery",
+      "name": "Red Bird Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "goguette-bread",
+      "name": "Goguette Bread",
+      "aliases": [
+        "Goguette"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "sarmentine",
+      "name": "Sarmentine",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "wild-flour-bread",
+      "name": "Wild Flour Bread",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "nightingale-breads",
+      "name": "Nightingale Breads",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "franco-american-bakery",
+      "name": "Franco American Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "flour-craft-bakery",
+      "name": "Flour Craft Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "grateful-bagel",
+      "name": "Grateful Bagel",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "bovine-bakery",
+      "name": "Bovine Bakery",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "basque-boulangerie-cafe",
+      "name": "Basque Boulangerie Cafe",
+      "aliases": [
+        "Basque Boulangerie"
+      ],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "patisserie-angelica",
+      "name": "Patisserie Angelica",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Bakery",
+      "note": "Bakeries count as dining for some cards (Capital One) but are excluded by others (Chase)."
+    },
+    {
+      "id": "fairfax-scoop",
+      "name": "Fairfax Scoop",
+      "aliases": [],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "lapperts-ice-cream",
+      "name": "Lappert's Ice Cream",
+      "aliases": [
+        "Lappert's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "noble-folk-ice-cream-and-pie-bar",
+      "name": "Noble Folk Ice Cream & Pie Bar",
+      "aliases": [
+        "Noble Folk"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "lalas-creamery",
+      "name": "LaLa's Creamery",
+      "aliases": [
+        "LaLa's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "screamin-mimis",
+      "name": "Screamin' Mimi's",
+      "aliases": [
+        "Screaming Mimi's"
+      ],
+      "category": "dining",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Dessert"
+    },
+    {
+      "id": "nugget-markets",
+      "name": "Nugget Markets",
+      "aliases": [
+        "Nugget Market"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "olivers-market",
+      "name": "Oliver's Market",
+      "aliases": [
+        "Oliver's"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "good-earth-natural-foods",
+      "name": "Good Earth Natural Foods",
+      "aliases": [
+        "Good Earth"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "united-markets",
+      "name": "United Markets",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "woodlands-market",
+      "name": "Woodlands Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "marinwood-market",
+      "name": "Marinwood Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "scottys-market",
+      "name": "Scotty's Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "community-market",
+      "name": "Community Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "petaluma-market",
+      "name": "Petaluma Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "sonoma-market",
+      "name": "Sonoma Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "browns-valley-market",
+      "name": "Browns Valley Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "sunshine-foods",
+      "name": "Sunshine Foods",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "palace-market",
+      "name": "Palace Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "fircrest-market",
+      "name": "Fircrest Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "lolas-market",
+      "name": "Lola's Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "big-johns-market",
+      "name": "Big John's Market",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Grocery"
+    },
+    {
+      "id": "andys-produce-market",
+      "name": "Andy's Produce Market",
+      "aliases": [
+        "Andy's Produce"
+      ],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "bolinas-peoples-store",
+      "name": "Bolinas People's Store",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "oakville-grocery",
+      "name": "Oakville Grocery",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "bills-farm-basket",
+      "name": "Bill's Farm Basket",
+      "aliases": [],
+      "category": "groceries",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Grocery",
+      "note": "Small and specialty food stores may not count as supermarkets for every card."
+    },
+    {
+      "id": "friedmans-home-improvement",
+      "name": "Friedman's Home Improvement",
+      "aliases": [
+        "Friedman's"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "jacksons-hardware",
+      "name": "Jackson's Hardware",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "fairfax-lumber-and-hardware",
+      "name": "Fairfax Lumber & Hardware",
+      "aliases": [
+        "Fairfax Lumber"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "rafael-lumber",
+      "name": "Rafael Lumber",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "garrett-ace-hardware",
+      "name": "Garrett Ace Hardware",
+      "aliases": [
+        "Garrett Hardware"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Home"
+    },
+    {
+      "id": "van-windens-garden-center",
+      "name": "Van Winden's Garden Center",
+      "aliases": [
+        "Van Winden's"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Garden",
+      "note": "Garden centers may be classified as nurseries instead of home improvement stores."
+    },
+    {
+      "id": "mid-city-nursery",
+      "name": "Mid City Nursery",
+      "aliases": [],
+      "category": "homeImprovement",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Garden",
+      "note": "Garden centers may be classified as nurseries instead of home improvement stores."
+    },
+    {
+      "id": "harmony-farm-supply-and-nursery",
+      "name": "Harmony Farm Supply & Nursery",
+      "aliases": [
+        "Harmony Farm Supply"
+      ],
+      "category": "homeImprovement",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Garden",
+      "note": "Garden centers may be classified as nurseries instead of home improvement stores."
+    },
+    {
+      "id": "copperfields-books",
+      "name": "Copperfield's Books",
+      "aliases": [
+        "Copperfield's"
+      ],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "treehorn-books",
+      "name": "Treehorn Books",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "levin-and-company",
+      "name": "Levin & Company",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "napa-bookmine",
+      "name": "Napa Bookmine",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "point-reyes-books",
+      "name": "Point Reyes Books",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Books"
+    },
+    {
+      "id": "red-devil-records",
+      "name": "Red Devil Records",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Music"
+    },
+    {
+      "id": "outer-planes",
+      "name": "Outer Planes",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Comics & games"
+    },
+    {
+      "id": "blue-moon-comics",
+      "name": "Blue Moon Comics",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Comics & games"
+    },
+    {
+      "id": "heath-ceramics",
+      "name": "Heath Ceramics",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gifts & toys"
+    },
+    {
+      "id": "tobys-feed-barn",
+      "name": "Toby's Feed Barn",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Gifts & toys"
+    },
+    {
+      "id": "sonoma-outfitters",
+      "name": "Sonoma Outfitters",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "proof-lab",
+      "name": "Proof Lab",
+      "aliases": [],
+      "category": "shopping",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Clothing"
+    },
+    {
+      "id": "smith-rafael-film-center",
+      "name": "Smith Rafael Film Center",
+      "aliases": [
+        "Rafael Film Center"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "lark-theater",
+      "name": "Lark Theater",
+      "aliases": [
+        "Larkspur Lark Theater"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "airport-stadium-12",
+      "name": "Airport Stadium 12",
+      "aliases": [
+        "Airport Cinemas"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "roxy-stadium-14",
+      "name": "Roxy Stadium 14",
+      "aliases": [
+        "Roxy 14"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "rialto-cinemas",
+      "name": "Rialto Cinemas",
+      "aliases": [
+        "Rialto Cinemas Sebastopol"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "boulevard-14-cinemas",
+      "name": "Boulevard 14 Cinemas",
+      "aliases": [
+        "Boulevard Cinemas"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "brenden-theatres",
+      "name": "Brenden Theatres",
+      "aliases": [
+        "Brenden"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "typical",
+      "onlineOnly": false,
+      "group": "Movies"
+    },
+    {
+      "id": "charles-m-schulz-museum",
+      "name": "Charles M. Schulz Museum",
+      "aliases": [
+        "Schulz Museum",
+        "Snoopy Museum"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "bay-area-discovery-museum",
+      "name": "Bay Area Discovery Museum",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "pacific-coast-air-museum",
+      "name": "Pacific Coast Air Museum",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "childrens-museum-of-sonoma-county",
+      "name": "Children's Museum of Sonoma County",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "museum-of-the-american-indian",
+      "name": "Museum of the American Indian",
+      "aliases": [
+        "Marin Museum of the American Indian"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "sonoma-valley-museum-of-art",
+      "name": "Sonoma Valley Museum of Art",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "di-rosa-center-for-contemporary-art",
+      "name": "di Rosa Center for Contemporary Art",
+      "aliases": [
+        "di Rosa"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Museum",
+      "note": "Museums may be classified as entertainment, attractions or nonprofit organizations."
+    },
+    {
+      "id": "napa-valley-wine-train",
+      "name": "Napa Valley Wine Train",
+      "aliases": [
+        "Wine Train"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "safari-west",
+      "name": "Safari West",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "sonoma-traintown-railroad",
+      "name": "Sonoma TrainTown Railroad",
+      "aliases": [
+        "TrainTown"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "old-faithful-geyser-of-california",
+      "name": "Old Faithful Geyser of California",
+      "aliases": [
+        "Old Faithful Geyser"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "jelly-belly-visitor-center",
+      "name": "Jelly Belly Visitor Center",
+      "aliases": [
+        "Jelly Belly Factory",
+        "Jelly Belly"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "the-marine-mammal-center",
+      "name": "The Marine Mammal Center",
+      "aliases": [
+        "Marine Mammal Center"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Attraction",
+      "note": "Attractions may be classified as entertainment, tours or recreation, depending on the issuer."
+    },
+    {
+      "id": "double-decker-lanes",
+      "name": "Double Decker Lanes",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "windsor-bowl",
+      "name": "Windsor Bowl",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "napa-bowl",
+      "name": "Napa Bowl",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "scandia-family-fun-center",
+      "name": "Scandia Family Fun Center",
+      "aliases": [
+        "Scandia"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "snoopys-home-ice",
+      "name": "Snoopy's Home Ice",
+      "aliases": [
+        "Redwood Empire Ice Arena"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Games & bowling",
+      "note": "May be classified as entertainment, recreation or dining, depending on the location and the issuer."
+    },
+    {
+      "id": "sweetwater-music-hall",
+      "name": "Sweetwater Music Hall",
+      "aliases": [
+        "Sweetwater"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "marin-center",
+      "name": "Marin Center",
+      "aliases": [
+        "Marin Veterans Memorial Auditorium"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "throckmorton-theatre",
+      "name": "Throckmorton Theatre",
+      "aliases": [
+        "Throckmorton Theater",
+        "142 Throckmorton Theatre"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "rancho-nicasio",
+      "name": "Rancho Nicasio",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "luther-burbank-center-for-the-arts",
+      "name": "Luther Burbank Center for the Arts",
+      "aliases": [
+        "Luther Burbank Center"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "phoenix-theater",
+      "name": "Phoenix Theater",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "blue-note-napa",
+      "name": "Blue Note Napa",
+      "aliases": [
+        "Blue Note"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "cinnabar-theater",
+      "name": "Cinnabar Theater",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "raven-performing-arts-theater",
+      "name": "Raven Performing Arts Theater",
+      "aliases": [
+        "Raven Theater"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "marin-theatre",
+      "name": "Marin Theatre",
+      "aliases": [
+        "Marin Theatre Company"
+      ],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "green-music-center",
+      "name": "Green Music Center",
+      "aliases": [],
+      "category": "entertainment",
+      "categoryConfidence": "mayVary",
+      "onlineOnly": false,
+      "group": "Live venue",
+      "note": "Tickets are often sold by a ticket company, so the charge may show that company instead of the venue. Food and drinks may count as dining."
+    },
+    {
+      "id": "sonoma-raceway",
+      "name": "Sonoma Raceway",
+      "aliases": [
+        "Sears Point"
       ],
       "category": "entertainment",
       "categoryConfidence": "mayVary",
