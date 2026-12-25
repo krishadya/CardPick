@@ -13,6 +13,8 @@ import Observation
 final class CatalogStore {
     private(set) var cards: [CardProduct] = []
     private(set) var merchants: [Merchant] = []
+    /// The merchants prepared for fast searching.
+    private var merchantIndex = MerchantSearch.Index([])
     private(set) var dataStatus: DataStatus = .prototype
     private(set) var dataNotice = ""
     /// Explains how merchant categories were chosen.
@@ -27,6 +29,7 @@ final class CatalogStore {
             let merchantFile = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants", in: bundle)
             cards = cardFile.cards
             merchants = merchantFile.merchants
+            merchantIndex = MerchantSearch.Index(merchants)
             dataStatus = cardFile.dataStatus
             dataNotice = cardFile.notice
             merchantNotice = merchantFile.notice
@@ -39,6 +42,7 @@ final class CatalogStore {
     init(cards: [CardProduct], merchants: [Merchant], dataStatus: DataStatus = .prototype) {
         self.cards = cards
         self.merchants = merchants
+        merchantIndex = MerchantSearch.Index(merchants)
         self.dataStatus = dataStatus
     }
 
@@ -51,6 +55,6 @@ final class CatalogStore {
     }
 
     func searchMerchants(_ query: String, limit: Int = 8) -> [Merchant] {
-        MerchantSearch.results(for: query, in: merchants, limit: limit)
+        merchantIndex.results(for: query, limit: limit)
     }
 }
