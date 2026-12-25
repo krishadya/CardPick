@@ -51,9 +51,9 @@
       ],
       "art": {
         "gradient": [
-          "#0B1240",
-          "#131D5A",
-          "#1A2A74"
+          "#080E35",
+          "#17256B",
+          "#0C1548"
         ],
         "pattern": "lightStreak",
         "patternColor": "#3FCFF2",
@@ -172,9 +172,9 @@
           "#1C70D8",
           "#0C44A2"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "waves",
+        "patternColor": "#7CC4FF",
+        "patternOpacity": 0.35,
         "foreground": "#FFFFFF",
         "issuerWordmark": "AMERICAN\nEXPRESS",
         "issuerStyle": "condensedCaps",
@@ -232,13 +232,13 @@
       ],
       "art": {
         "gradient": [
-          "#45525F",
-          "#6D7A87",
-          "#B3BDC6"
+          "#3E4A56",
+          "#75828F",
+          "#98A4AF"
         ],
         "pattern": "brushed",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0.07,
+        "patternOpacity": 0.14,
         "foreground": "#F4F6F8",
         "issuerWordmark": "Capital One",
         "issuerStyle": "boldItalic",
@@ -249,7 +249,7 @@
         "wordmarkScale": 0.95,
         "printedName": "QUICKSILVER",
         "chip": "silver",
-        "showsNetwork": false
+        "finish": "metal"
       },
       "sources": [
         {
@@ -548,7 +548,7 @@
         ],
         "pattern": "brushed",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0.22,
+        "patternOpacity": 0.3,
         "foreground": "#13284A",
         "issuerWordmark": "DISCOVER",
         "issuerStyle": "boldSans",
@@ -559,7 +559,9 @@
         "printedName": "it",
         "nameScale": 1.1,
         "chip": "silver",
-        "showsNetwork": false
+        "showsNetwork": false,
+        "finish": "metal",
+        "wordmarkDotColor": "#F47216"
       },
       "sources": [
         {
@@ -700,13 +702,13 @@
       ],
       "art": {
         "gradient": [
-          "#8A2318",
-          "#A9392A",
-          "#DA6A2D"
+          "#5E130F",
+          "#A83022",
+          "#E37A36"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "waves",
+        "patternColor": "#FFB070",
+        "patternOpacity": 0.55,
         "foreground": "#FFF4EC",
         "issuerWordmark": "Capital One",
         "issuerStyle": "boldItalic",
@@ -716,8 +718,7 @@
         "wordmarkPosition": "topTrailing",
         "wordmarkScale": 0.95,
         "printedName": "SAVOR",
-        "chip": "silver",
-        "showsNetwork": false
+        "chip": "silver"
       },
       "sources": [
         {
@@ -815,7 +816,7 @@
         ],
         "pattern": "brushed",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0.07,
+        "patternOpacity": 0.12,
         "foreground": "#FFFFFF",
         "issuerWordmark": "prime",
         "issuerStyle": "boldSans",
@@ -824,7 +825,8 @@
         "wordmarkPosition": "topTrailing",
         "wordmarkColor": "#1A98FF",
         "wordmarkScale": 1.9,
-        "chip": "silver"
+        "chip": "silver",
+        "finish": "matte"
       },
       "sources": [
         {
@@ -1113,8 +1115,7 @@
         "printedName": "SAPPHIRE",
         "printedSubtitle": "PREFERRED",
         "nameScale": 1.05,
-        "chip": "silver",
-        "showsNetwork": false
+        "chip": "silver"
       },
       "sources": [
         {
@@ -1398,8 +1399,7 @@
         "wordmarkScale": 0.75,
         "printedName": "SAPPHIRE",
         "printedSubtitle": "RESERVE",
-        "nameScale": 1.05,
-        "showsNetwork": false
+        "nameScale": 1.05
       },
       "sources": [
         {
@@ -1446,13 +1446,13 @@
       ],
       "art": {
         "gradient": [
-          "#0B3B7A",
-          "#0F6E8C",
-          "#0A5A4A"
+          "#082D63",
+          "#0E6787",
+          "#0B6B55"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "orbs",
+        "patternColor": "#6FE0C8",
+        "patternOpacity": 0.6,
         "foreground": "#FFFFFF",
         "issuerWordmark": "citi",
         "issuerStyle": "boldSans",
@@ -1675,7 +1675,8 @@
           "opacity": 0.6
         },
         "printedName": "GOLD",
-        "nameScale": 0.8
+        "nameScale": 0.8,
+        "finish": "metal"
       },
       "sources": [
         {
@@ -1761,9 +1762,9 @@
           "#16305E",
           "#091428"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "waves",
+        "patternColor": "#5E9BE0",
+        "patternOpacity": 0.4,
         "foreground": "#FFFFFF",
         "issuerWordmark": "AMERICAN\nEXPRESS",
         "issuerStyle": "condensedCaps",
@@ -1856,7 +1857,8 @@
         "wordmarkScale": 1.45,
         "showsNetwork": false,
         "printedName": "PLATINUM",
-        "nameScale": 0.8
+        "nameScale": 0.8,
+        "finish": "metal"
       },
       "sources": [
         {
@@ -1916,8 +1918,7 @@
         "gradientDirection": "vertical",
         "wordmarkPosition": "topTrailing",
         "wordmarkScale": 0.95,
-        "printedName": "VENTURE",
-        "showsNetwork": false
+        "printedName": "VENTURE"
       },
       "sources": [
         {
@@ -1960,13 +1961,13 @@
       ],
       "art": {
         "gradient": [
-          "#06182B",
-          "#0D3A5C",
-          "#0A2A47"
+          "#041222",
+          "#0A2C4C",
+          "#061A30"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "waves",
+        "patternColor": "#2FA3C9",
+        "patternOpacity": 0.3,
         "foreground": "#FFFFFF",
         "issuerWordmark": "Capital One",
         "issuerStyle": "boldItalic",
@@ -1976,13 +1977,12 @@
         "wordmarkPosition": "topTrailing",
         "wordmarkScale": 0.95,
         "printedName": "VENTURE X",
-        "showsNetwork": false,
         "glow": {
           "color": "#1E7FA8",
           "x": 0.9,
           "y": 0.5,
           "radius": 0.7,
-          "opacity": 0.45
+          "opacity": 0.3
         }
       },
       "sources": [
@@ -2144,7 +2144,8 @@
         "namePlacement": "hidden",
         "chip": "silver",
         "wordmarkPosition": "center",
-        "wordmarkScale": 1.05
+        "wordmarkScale": 1.05,
+        "finish": "matte"
       },
       "sources": [
         {
@@ -2283,21 +2284,21 @@
       ],
       "art": {
         "gradient": [
-          "#F4F4F6",
-          "#E4E5E8",
-          "#D3D5D9"
+          "#F4F5F6",
+          "#D3D5D8",
+          "#C3C6CA"
         ],
-        "pattern": "none",
+        "pattern": "brushed",
         "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
-        "foreground": "#55585E",
+        "patternOpacity": 0.35,
+        "foreground": "#5F6369",
         "issuerWordmark": "Apple Card",
-        "issuerStyle": "lightSans",
+        "issuerStyle": "boldSans",
         "nameStyle": "boldSans",
         "namePlacement": "hidden",
         "chip": "silver",
-        "wordmarkScale": 1.4,
-        "showsNetwork": false
+        "wordmarkScale": 1.45,
+        "finish": "metal"
       },
       "sources": [
         {
@@ -2354,13 +2355,13 @@
       ],
       "art": {
         "gradient": [
-          "#D3160F",
-          "#F03A26",
-          "#B80F0A"
+          "#E02A1E",
+          "#C4160F",
+          "#7E0B08"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "orbs",
+        "patternColor": "#FF8A78",
+        "patternOpacity": 0.4,
         "foreground": "#FFFFFF",
         "issuerWordmark": "circle card",
         "issuerStyle": "boldSans",
@@ -2424,9 +2425,9 @@
           "#0F2F6E",
           "#081838"
         ],
-        "pattern": "none",
-        "patternColor": "#FFFFFF",
-        "patternOpacity": 0,
+        "pattern": "orbs",
+        "patternColor": "#3C8DF0",
+        "patternOpacity": 0.5,
         "foreground": "#FFFFFF",
         "issuerWordmark": "PayPal",
         "issuerStyle": "boldItalic",
