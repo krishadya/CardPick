@@ -171,7 +171,7 @@ Added in version 1.1: nearby stores, widgets, Siri and Shortcuts, and 15 more ca
 
 - Developed with assistance from AI development tools.
 - No third-party code or packages are used.
-- The app icon and card art are original designs drawn in code. No issuer artwork or logos are included.
+- The app icon and card art are original designs drawn in code. No issuer artwork or issuer logos are included. The Visa, Mastercard and Discover marks are drawn in code, belong to their owners, and only show which network a card uses.
 - Card product names are trademarks of their respective issuers. CardPick is not affiliated with or endorsed by any card issuer or merchant.
 
 ---
