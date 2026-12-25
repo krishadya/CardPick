@@ -121,7 +121,7 @@ struct PrivacyPage: View {
     private let points = [
         "No card numbers or CVVs, ever",
         "No bank logins or accounts",
-        "Works fully offline",
+        "Works offline; location is optional",
         "Rewards shown are estimates",
     ]
 

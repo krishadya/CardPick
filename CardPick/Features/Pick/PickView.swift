@@ -44,6 +44,7 @@ struct PickView: View {
                     } else if ownedCards.isEmpty {
                         emptyWalletCard
                     } else {
+                        nearbyButton
                         categories
                         if !history.isEmpty {
                             recentSearches
@@ -65,6 +66,9 @@ struct PickView: View {
                 // A new identity per search, so switching searches never shows the old one.
                 ResultsView(query: query)
                     .id(query)
+            }
+            .navigationDestination(for: NearbyRoute.self) { _ in
+                NearbyView()
             }
             .navigationDestination(for: CardRoute.self) { route in
                 CardDetailView(cardID: route.cardID)
@@ -229,6 +233,32 @@ struct PickView: View {
     }
 
     // MARK: - Home content
+
+    private var nearbyButton: some View {
+        NavigationLink(value: NearbyRoute()) {
+            HStack(spacing: Spacing.m) {
+                Image(systemName: "location.fill")
+                    .foregroundStyle(Theme.accent)
+                    .accessibilityHidden(true)
+                Text("Stores near me")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.textSecondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, Spacing.l)
+            .frame(minHeight: 48)
+            .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
+            .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
+        }
+        .buttonStyle(.pressable)
+        .accessibilityIdentifier("nearby-button")
+        // Sits close to the search field, because it is another way to find a store.
+        .padding(.top, -Spacing.m)
+    }
 
     private var categories: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {

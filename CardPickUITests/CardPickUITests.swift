@@ -213,4 +213,15 @@ final class CardPickUITests: XCTestCase {
         tap(app.buttons["Add cards"])
         XCTAssertTrue(app.navigationBars["Explore"].waitForExistence(timeout: 5))
     }
+
+    func testNearbyExplainsLocationBeforeAsking() {
+        let app = XCUIApplication()
+        app.resetAuthorizationStatus(for: .location)
+        app.launchArguments = ["-uiTesting", "-skipOnboarding"]
+        app.launch()
+        addTwoCards(app)
+        tap(app.buttons["nearby-button"])
+        XCTAssertTrue(app.staticTexts["See stores around you"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Use my location"].exists)
+    }
 }

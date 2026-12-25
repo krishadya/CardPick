@@ -22,7 +22,7 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section("How estimates work") {
-                    Text("CardPick ranks the cards you own using each card's ongoing reward rules. Points are converted to their cash value so cards compare fairly: Chase Sapphire Preferred points count as 1¢ each, the cash value in Chase's rewards agreement, even though travel transfers can be worth more.")
+                    Text("CardPick ranks the cards you own using each card's ongoing reward rules. Points are converted to a cent value published by the issuer so cards compare fairly. Chase points count as 1¢ each, American Express points as 0.6¢ and Citi Strata Premier points as 0.5¢, their cash values, even though travel redemptions can be worth more. Capital One miles and Bank of America travel points count as 1¢ toward travel.")
                     Text("With an amount, estimates apply spending caps assuming none of the cap has been used yet this period. Welcome bonuses and intro rates are never included. Rotating categories count only after you mark them activated.")
                     Text("\u{201C}Conditional\u{201D} means the bonus depends on something CardPick can't check, such as how the merchant classifies the purchase.")
                 }
@@ -60,6 +60,7 @@ struct SettingsView: View {
 
                 Section("Privacy") {
                     Text("CardPick stores only which card products you own and your recent searches, on this device. It never asks for card numbers, CVVs or bank logins, and it works offline.")
+                    Text("Nearby is optional. When you use it, your location is sent to Apple Maps to find stores around you, and CardPick doesn't save it.")
                 }
                 .listRowBackground(Theme.surface)
 
