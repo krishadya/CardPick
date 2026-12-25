@@ -27,7 +27,9 @@ struct NearbyView: View {
     }
 
     var body: some View {
-        content
+        // Each state fades into the next.
+        ZStack { content }
+            .animation(.easeInOut(duration: 0.3), value: model.state.name)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .screenBackground()
             .navigationTitle("Nearby")
@@ -68,9 +70,7 @@ struct NearbyView: View {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
         case .loading:
-            ProgressView("Finding stores near you")
-                .tint(Theme.accent)
-                .foregroundStyle(Theme.textSecondary)
+            NearbySkeleton()
         case .failed(let message):
             EmptyStateView(systemImage: "wifi.exclamationmark",
                            title: "Couldn't load stores",
@@ -123,11 +123,12 @@ struct NearbyView: View {
         if !stores.isEmpty {
             LazyVStack(alignment: .leading, spacing: Spacing.s) {
                 SectionHeader(title: title)
-                ForEach(stores) { store in
+                ForEach(Array(stores.enumerated()), id: \.element.id) { index, store in
                     NavigationLink(value: store.query) {
                         NearbyStoreRow(store: store, best: best(for: store, wallet: wallet))
                     }
                     .buttonStyle(.pressable)
+                    .entrance(index + 1)
                 }
             }
         }
@@ -182,5 +183,42 @@ struct NearbyStoreRow: View {
         .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
         .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The shape of the map and store list, shown while Apple Maps is searching.
+struct NearbySkeleton: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                SkeletonBlock(height: 240, cornerRadius: Radius.large)
+                SkeletonBlock(width: 110, height: 12)
+                VStack(spacing: Spacing.s) {
+                    ForEach(0..<6, id: \.self) { _ in row }
+                }
+            }
+            .shimmer()
+            .padding(.horizontal, Spacing.screen)
+            .padding(.vertical, Spacing.l)
+        }
+        .scrollDisabled(true)
+        .readableContentWidth()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Finding stores near you")
+    }
+
+    private var row: some View {
+        HStack(spacing: Spacing.m) {
+            SkeletonBlock(width: 40, height: 40, cornerRadius: 20)
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                SkeletonBlock(width: 150, height: 15)
+                SkeletonBlock(width: 110, height: 11)
+                SkeletonBlock(width: 130, height: 11)
+            }
+            Spacer()
+            SkeletonBlock(width: 40, height: 18)
+        }
+        .padding(Spacing.m)
+        .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
     }
 }

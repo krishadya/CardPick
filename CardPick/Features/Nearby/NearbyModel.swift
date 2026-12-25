@@ -52,6 +52,17 @@ final class NearbyModel: NSObject, CLLocationManagerDelegate {
         case loading
         case loaded(NearbyResults)
         case failed(String)
+
+        /// Changes when the screen should fade to different content.
+        var name: String {
+            switch self {
+            case .needsPermission: return "permission"
+            case .denied: return "denied"
+            case .loading: return "loading"
+            case .loaded: return "loaded"
+            case .failed: return "failed"
+            }
+        }
     }
 
     private(set) var state: State = .loading
