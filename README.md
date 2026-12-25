@@ -52,7 +52,7 @@ CardPick only needs to know which card *products* you have, and all its data is 
 - **Explore.** Browse, search and filter the catalog, and add cards.
 - **History.** Your last 25 searches; repeating one recalculates with your current wallet.
 - **Onboarding.** Three intro pages, card selection, and a quick setup step only for cards with special rules.
-- **Polish.** Dark design, haptics, animations, empty states, Dynamic Type up to the largest accessibility sizes, VoiceOver labels, and layouts for every iPhone size and iPad.
+- **Polish.** Dark design, haptics, smooth animations (reduced with Reduce Motion), loading placeholders, empty states, Dynamic Type up to the largest accessibility sizes, VoiceOver labels, and layouts for every iPhone size and iPad.
 
 **Supported cards (25):** Chase Freedom Unlimited · American Express Blue Cash Everyday · Capital One Quicksilver · Bank of America Customized Cash Rewards · Discover it Cash Back · Wells Fargo Active Cash · Capital One Savor · Amazon Prime Visa · Costco Anywhere Visa by Citi · Chase Sapphire Preferred · Chase Freedom Flex · Chase Sapphire Reserve · Citi Double Cash · Citi Strata Premier · American Express Gold Card · American Express Blue Cash Preferred · American Express Platinum Card · Capital One Venture Rewards · Capital One Venture X · Wells Fargo Autograph · Bank of America Unlimited Cash Rewards · Bank of America Travel Rewards · Apple Card · Target Circle Card Mastercard · PayPal Cashback.
 
