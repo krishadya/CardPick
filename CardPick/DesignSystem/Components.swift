@@ -75,7 +75,10 @@ extension View {
     func scrollsWhenNeeded() -> some View {
         ViewThatFits(in: .vertical) {
             self
+            // The fade shows that there is more to read. The margin keeps the last line clear of it.
             ScrollView { self }
+                .contentMargins(.bottom, 24, for: .scrollContent)
+                .fadingBottomEdge()
         }
     }
 
@@ -255,6 +258,7 @@ struct EmptyStateView: View {
                 Text(title)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.textPrimary)
+                    .multilineTextAlignment(.center)
                 Text(message)
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)

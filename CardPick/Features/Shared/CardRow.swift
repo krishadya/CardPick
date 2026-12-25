@@ -20,6 +20,8 @@ struct CardRow<Trailing: View>: View {
     var hasSurface = true
     @ViewBuilder var trailing: Trailing
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         HStack(spacing: Spacing.m) {
             CardArtView(name: card.name, network: card.network, style: card.art, showsShadow: false)
@@ -33,7 +35,7 @@ struct CardRow<Trailing: View>: View {
                 Text(subtitle)
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 

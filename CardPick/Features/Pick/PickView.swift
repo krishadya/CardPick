@@ -337,13 +337,16 @@ struct CategoryTileLabel: View {
     let title: String
     let accessibilityLabel: String
 
+    /// Same height for every symbol, so tiles in a row line up at any text size.
+    @ScaledMetric(relativeTo: .title2) private var symbolHeight: CGFloat = 28
+
     var body: some View {
         VStack(spacing: Spacing.s) {
             Image(systemName: symbolName)
                 .symbolVariant(.fill)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(minHeight: 28)
+                .frame(height: symbolHeight)
             Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)

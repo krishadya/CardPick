@@ -78,18 +78,21 @@ struct OnboardingView: View {
 
     private var intro: some View {
         VStack(spacing: Spacing.xl) {
-            TabView(selection: $page) {
-                WelcomePage(cards: welcomeCardIDs.compactMap { catalog.card(id: $0) }, isActive: page == 0)
-                    .scrollsWhenNeeded()
-                    .tag(0)
-                HowItWorksPage(demo: demo ?? OnboardingDemo(catalog: catalog), isActive: page == 1)
-                    .scrollsWhenNeeded()
-                    .tag(1)
-                PrivacyPage(isActive: page == 2)
-                    .scrollsWhenNeeded()
-                    .tag(2)
+            GeometryReader { proxy in
+                TabView(selection: $page) {
+                    WelcomePage(cards: welcomeCardIDs.compactMap { catalog.card(id: $0) }, isActive: page == 0)
+                        .scrollsWhenNeeded()
+                        .tag(0)
+                    HowItWorksPage(demo: demo ?? OnboardingDemo(catalog: catalog), isActive: page == 1,
+                                   cardWidth: proxy.size.height < 560 ? 160 : 216)
+                        .scrollsWhenNeeded()
+                        .tag(1)
+                    PrivacyPage(isActive: page == 2)
+                        .scrollsWhenNeeded()
+                        .tag(2)
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
 
             PageDots(count: pageCount, current: page)
 

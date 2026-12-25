@@ -12,6 +12,8 @@ struct HowItWorksPage: View {
     let demo: OnboardingDemo
     /// True while this page is the one on screen.
     let isActive: Bool
+    /// Width of the winning card. Smaller on short screens such as iPhone SE.
+    var cardWidth: CGFloat = 216
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var exampleIndex = 0
@@ -73,11 +75,11 @@ struct HowItWorksPage: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(Theme.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 6]))
                 .aspectRatio(CardArtView.aspectRatio, contentMode: .fit)
-                .frame(width: DemoAnswerView.cardWidth)
+                .frame(width: cardWidth)
                 .opacity(showsAnswer ? 0 : 1)
             ForEach(demo.examples) { item in
                 let isShown = showsAnswer && item.id == example?.id
-                DemoAnswerView(recommendation: item.best, isShown: isShown)
+                DemoAnswerView(recommendation: item.best, isShown: isShown, cardWidth: cardWidth)
                     .opacity(isShown ? 1 : 0)
                     .scaleEffect(isShown || reduceMotion ? 1 : 0.9)
                     .offset(y: isShown || reduceMotion ? 0 : 18)
@@ -147,15 +149,14 @@ struct HowItWorksPage: View {
 private struct DemoAnswerView: View {
     let recommendation: Recommendation
     let isShown: Bool
-
-    static let cardWidth: CGFloat = 216
+    let cardWidth: CGFloat
 
     var body: some View {
         let card = recommendation.card
         VStack(spacing: Spacing.m) {
             CardArtView(name: card.name, network: card.network, style: card.art)
                 .cardShine(isActive: isShown)
-                .frame(width: Self.cardWidth)
+                .frame(width: cardWidth)
                 .cardGlow(card.art, strength: 0.6)
             VStack(spacing: 2) {
                 Text(RewardFormat.percent(recommendation.effectivePercent))

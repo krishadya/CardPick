@@ -13,7 +13,7 @@ enum RecommendationText {
     static func comparison(_ result: RecommendationResult) -> String? {
         guard let advantage = result.advantage, let next = result.nextBest else { return nil }
         if result.best?.estimatedReward != nil {
-            return "Earns ≈ \(RewardFormat.currency(advantage)) more than \(next.card.name)"
+            return "Earns ≈\u{00A0}\(RewardFormat.currency(advantage)) more than \(next.card.name)"
         }
         let points = advantage.formatted(.number.precision(.fractionLength(0...2)))
         return "Earns \(points) percentage point\(advantage == 1 ? "" : "s") more than \(next.card.name)"
@@ -22,7 +22,7 @@ enum RecommendationText {
     /// "≈ $2.53" with an amount, otherwise "3%".
     static func headline(_ recommendation: Recommendation) -> String {
         if let reward = recommendation.estimatedReward {
-            return "≈ \(RewardFormat.currency(reward))"
+            return "≈\u{00A0}\(RewardFormat.currency(reward))"
         }
         return RewardFormat.percent(recommendation.effectivePercent)
     }
@@ -32,7 +32,7 @@ enum RecommendationText {
         let card = recommendation.card
         let label = card.rateLabel(forRate: recommendation.earnRate)
         if card.program.kind == .points {
-            return "\(label) · worth ≈ \(RewardFormat.percent(recommendation.effectivePercent))"
+            return "\(label) · worth ≈\u{00A0}\(RewardFormat.percent(recommendation.effectivePercent))"
         }
         return label
     }

@@ -15,6 +15,7 @@ struct CardDetailView: View {
 
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var ownedCards: [OwnedCard]
 
     private var owned: OwnedCard? {
@@ -102,7 +103,7 @@ struct CardDetailView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !isOwned {
                 addButton
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(Motion.gentle, value: isOwned)
