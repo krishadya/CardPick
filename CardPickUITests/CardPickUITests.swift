@@ -122,9 +122,11 @@ final class CardPickUITests: XCTestCase {
     func testSettingsShowsSourcesForEveryCard() {
         let app = launchApp(skipOnboarding: true)
         tap(app.buttons["settings-button"])
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        // On small iPhones the link starts below the visible part of the list.
         let sources = app.buttons["sources-link"]
-        XCTAssertTrue(sources.waitForExistence(timeout: 5))
-        sources.tap()
+        if !sources.waitForExistence(timeout: 2) { app.swipeUp() }
+        tap(sources)
         XCTAssertTrue(app.navigationBars["Sources"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Chase Freedom Unlimited"].exists)
     }
