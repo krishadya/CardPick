@@ -73,7 +73,9 @@ struct ResultsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 header
+                    .entrance()
                 purchaseControls
+                    .entrance(1)
 
                 if wallet.isEmpty {
                     EmptyStateView(systemImage: "wallet.pass",
@@ -92,7 +94,8 @@ struct ResultsView: View {
                                      tiedWith: result.tiedWithBest,
                                      comparison: RecommendationText.comparison(result))
                             .id(best.card.id)
-                            .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                            .transition(.opacity.combined(with: .scale(scale: 0.94)))
+                            .entrance(2)
                     } else {
                         EmptyStateView(systemImage: "creditcard.trianglebadge.exclamationmark",
                                        title: "None of your cards work here",
@@ -101,9 +104,11 @@ struct ResultsView: View {
 
                     if !result.others.isEmpty {
                         otherCards(result.others)
+                            .entrance(5)
                     }
                     if !result.excluded.isEmpty {
                         excludedCards(result.excluded)
+                            .entrance(7)
                     }
                 }
 
@@ -338,6 +343,7 @@ struct BestCardView: View {
                 CardArtView(name: recommendation.card.name,
                             network: recommendation.card.network,
                             style: recommendation.card.art)
+                    .cardShine()
                     .frame(width: 132)
                     .accessibilityHidden(true)
 
@@ -351,6 +357,8 @@ struct BestCardView: View {
                         .foregroundStyle(Theme.accent)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
+                        // Digits roll when the amount changes.
+                        .contentTransition(.numericText())
                     Text(RecommendationText.detail(recommendation))
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)

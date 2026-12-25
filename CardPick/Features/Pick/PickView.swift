@@ -45,9 +45,11 @@ struct PickView: View {
                         emptyWalletCard
                     } else {
                         nearbyButton
+                            .entrance()
                         categories
                         if !history.isEmpty {
                             recentSearches
+                                .entrance(6)
                         }
                     }
                 }
@@ -182,6 +184,7 @@ struct PickView: View {
                     .padding(.top, Spacing.s)
                 categoryList(customName: trimmedSearch)
             }
+            .animation(Motion.quick, value: matches.map(\.id))
         }
     }
 
@@ -266,13 +269,14 @@ struct PickView: View {
             // Four tiles per row normally; two at accessibility text sizes so names fit.
             let columnCount = dynamicTypeSize.isAccessibilitySize ? 2 : 4
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Spacing.m), count: columnCount), spacing: Spacing.m) {
-                ForEach(SpendCategory.quickPicks) { category in
+                ForEach(Array(SpendCategory.quickPicks.enumerated()), id: \.element) { index, category in
                     Button {
                         open(.category(category))
                     } label: {
                         CategoryTile(category: category)
                     }
                     .buttonStyle(.pressable)
+                    .entrance(index + 1)
                     .accessibilityIdentifier("category-\(category.rawValue)")
                 }
                 Button {
@@ -281,6 +285,7 @@ struct PickView: View {
                     CategoryTileLabel(symbolName: "ellipsis", title: "More", accessibilityLabel: "More categories")
                 }
                 .buttonStyle(.pressable)
+                .entrance(SpendCategory.quickPicks.count + 1)
                 .accessibilityIdentifier("category-more")
             }
         }
