@@ -8,9 +8,12 @@ CardPick/
 ├── Models/          Catalog types (Codable) and SwiftData models
 ├── Data/            Bundled JSON (cards.json, merchants.json), catalog loader, merchant search
 ├── Engine/          RecommendationEngine (pure Swift, no UI) and its result types
-├── Features/        Onboarding, Pick, Wallet, Explore, History, Settings, shared views
+├── Features/        Onboarding, Pick, Nearby, Wallet, Explore, History, Settings, shared views
+├── Intents/         Siri and Shortcuts actions
+├── Shared/          Code used by both the app and the widgets
 └── DesignSystem/    Colors, layout constants, card art renderer, buttons, shared components
-CardPickTests/       Swift Testing unit tests: engine, catalog, merchant search, history
+CardPickWidgets/     Home Screen and Lock Screen widgets
+CardPickTests/       Swift Testing unit tests: engine, catalog, merchant search, quick answers, nearby matching, history
 CardPickUITests/     XCTest UI tests: onboarding, tabs, wallet, Pick, results, settings
 scripts/             make_app_icon.swift, which draws the app icon with CoreGraphics
 ```
@@ -20,8 +23,9 @@ scripts/             make_app_icon.swift, which draws the app icon with CoreGrap
 | Data | Storage | Why |
 |---|---|---|
 | Card catalog, rewards rules, rotating schedules, card art | `cards.json`, bundled, decoded with `Codable` | Read-only reference data; works offline; easy to review |
-| 178 merchants with aliases and categories | `merchants.json`, bundled | Same |
+| 179 merchants with aliases and categories | `merchants.json`, bundled | Same |
 | Owned cards and their settings (`OwnedCard`) | SwiftData | User data that must persist |
+| Copy of the wallet for widgets (`WalletSnapshot`) | App Group `UserDefaults` | Widgets run separately and can't open the app's database |
 | Search history, last 25 (`SearchHistoryEntry`) | SwiftData | Stores the search, not the result, so a repeat recalculates |
 | Onboarding completed, wallet layout | `@AppStorage` | Simple preferences |
 
@@ -43,6 +47,17 @@ The catalog is data-driven: adding a card means adding an entry to `cards.json`,
 Cards are ranked by value, then by fewer warnings, then by name. The result also reports ties and how much the winner beats the next-best card.
 
 Because the engine has no UI or database code and the date is passed in, it is covered by fast unit tests with fixed dates and small test catalogs.
+
+## Widgets, Siri and Shortcuts
+
+Both use the same engine as the app, through `QuickPick` (`CardPick/Shared`), so every answer matches.
+
+- **Widgets** read a small copy of the wallet that the app saves in a shared App Group each time the wallet changes. Tapping one opens a `cardpick://` link, which `AppRouter` turns into the right screen.
+- **Siri and Shortcuts** offer two actions: the best card at a store and the best card for a category.
+
+## Nearby stores
+
+`NearbyModel` asks for the location once, only when the user opens Nearby, and asks Apple Maps for places within half a mile. It makes two requests (shops, and food and fun) because Maps returns a limited number of places at a time. `NearbyMatcher` then connects each place to a merchant by name, or to a category by the kind of place. Names must match closely and the kind of place must agree, so "Shell Beach Cafe" isn't treated as a Shell gas station. The location is never saved. Everything else in the app works offline.
 
 ## Adaptive layout
 
