@@ -22,7 +22,10 @@ struct SurfaceCardModifier: ViewModifier {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
-                    .fill(isHighlighted ? Theme.forest : Theme.surface)
+                    .fill(isHighlighted
+                          ? AnyShapeStyle(LinearGradient(colors: [Theme.surfaceHighlight, Theme.forest],
+                                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+                          : AnyShapeStyle(Theme.surface))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
@@ -37,9 +40,17 @@ extension View {
         modifier(SurfaceCardModifier(isHighlighted: isHighlighted, padding: padding))
     }
 
-    /// Fills the whole screen with the app background color.
+    /// Fills the whole screen with the app background, with a soft green light at the top.
     func screenBackground() -> some View {
-        background(Theme.background.ignoresSafeArea())
+        background {
+            Theme.background
+                .overlay(alignment: .top) {
+                    LinearGradient(colors: [Theme.surfaceHighlight.opacity(0.7), .clear],
+                                   startPoint: .top, endPoint: .bottom)
+                        .frame(height: 320)
+                }
+                .ignoresSafeArea()
+        }
     }
 
     /// Shows the view as is when it fits, and inside a scroll view when it doesn't
@@ -197,5 +208,6 @@ struct EmptyStateView: View {
         }
         .padding(Spacing.xl)
         .frame(maxWidth: .infinity)
+        .entrance()
     }
 }
