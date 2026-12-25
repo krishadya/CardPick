@@ -28,6 +28,7 @@ struct WalletView: View {
             ScrollView {
                 if walletCards.isEmpty {
                     EmptyStateView(systemImage: "wallet.pass",
+                                   showsWallet: true,
                                    title: "Your wallet is empty",
                                    message: "Add the cards you own to start getting recommendations.",
                                    actionTitle: "Add cards") {
@@ -56,7 +57,7 @@ struct WalletView: View {
                             }
                         }
                     }
-                    .animation(.spring(response: 0.35, dampingFraction: 0.85), value: layout)
+                    .animation(Motion.gentle, value: layout)
                     .screenMargins()
                     .padding(.bottom, Spacing.xxl)
                 }
@@ -103,9 +104,7 @@ struct WalletView: View {
     private func compactRow(_ card: CardProduct) -> some View {
         NavigationLink(value: CardRoute(cardID: card.id)) {
             CardRow(card: card, subtitle: settingsSummary(card) ?? card.bestForText) {
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.textSecondary)
+                RowChevron()
             }
             .zoomSource(id: card.id, in: cardZoom)
         }
@@ -143,7 +142,7 @@ struct WalletView: View {
 
     private func walletCard(_ card: CardProduct) -> some View {
         NavigationLink(value: CardRoute(cardID: card.id)) {
-            VStack(alignment: .leading, spacing: Spacing.s) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 CardArtView(name: card.name, network: card.network, style: card.art)
                     .zoomSource(id: card.id, in: cardZoom)
                 HStack {
@@ -162,11 +161,8 @@ struct WalletView: View {
                         }
                     }
                     Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.textSecondary)
+                    RowChevron()
                 }
-                .padding(.horizontal, Spacing.xs)
             }
         }
         .buttonStyle(.pressable)

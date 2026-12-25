@@ -260,7 +260,7 @@ private struct PageDots: View {
                     .frame(width: index == current ? 22 : 8, height: 8)
             }
         }
-        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: current)
+        .animation(Motion.quick, value: current)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Page \(current + 1) of \(count)")
     }

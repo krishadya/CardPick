@@ -46,9 +46,10 @@ struct CardDetailView: View {
                 CardArtView(name: card.name, network: card.network, style: card.art)
                     .cardShine()
                     .frame(maxWidth: 420)
+                    .cardGlow(card.art, strength: 0.55)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Spacing.l)
-                    .padding(.top, Spacing.s)
+                    .padding(.vertical, Spacing.m)
 
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(card.name)
@@ -92,11 +93,19 @@ struct CardDetailView: View {
                 }
 
                 sourcesSection(card)
-                walletButton
+                if isOwned { removeButton }
             }
             .screenMargins()
             .padding(.bottom, Spacing.xxl)
         }
+        // Adding is the main thing to do here, so it stays in reach while reading.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !isOwned {
+                addButton
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(Motion.gentle, value: isOwned)
         .navigationTitle(card.name)
     }
 
@@ -134,7 +143,7 @@ struct CardDetailView: View {
             }
             Spacer(minLength: Spacing.s)
             Text(rate)
-                .font(.title3.weight(.bold))
+                .font(.system(.title3, design: .rounded, weight: .bold))
                 .foregroundStyle(Theme.accent)
                 .multilineTextAlignment(.trailing)
         }
@@ -282,28 +291,36 @@ struct CardDetailView: View {
         }
     }
 
-    @ViewBuilder
-    private var walletButton: some View {
-        if isOwned {
-            Button {
-                withAnimation {
-                    WalletActions.remove(cardID, existing: ownedCards, in: modelContext)
-                }
-            } label: {
-                Label("Remove from wallet", systemImage: "minus.circle")
-                    .foregroundStyle(Theme.danger)
-            }
-            .buttonStyle(.secondary)
-        } else {
-            Button {
-                withAnimation {
-                    WalletActions.add(cardID, existing: ownedCards, in: modelContext)
-                }
-            } label: {
-                Label("Add to wallet", systemImage: "plus.circle")
-            }
-            .buttonStyle(.primary)
+    private var addButton: some View {
+        Button {
+            WalletActions.add(cardID, existing: ownedCards, in: modelContext)
+        } label: {
+            Label("Add to wallet", systemImage: "plus")
         }
+        .buttonStyle(.primary)
+        .screenMargins()
+        // As wide as the content above it.
+        .frame(maxWidth: Layout.readableWidth)
+        .padding(.top, Spacing.xl)
+        .padding(.bottom, Spacing.m)
+        .frame(maxWidth: .infinity)
+        .background {
+            // The page fades out behind the button.
+            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top,
+                           endPoint: UnitPoint(x: 0.5, y: 0.45))
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
+    }
+
+    private var removeButton: some View {
+        Button {
+            WalletActions.remove(cardID, existing: ownedCards, in: modelContext)
+        } label: {
+            Label("Remove from wallet", systemImage: "minus.circle")
+                .foregroundStyle(Theme.danger)
+        }
+        .buttonStyle(.secondary)
     }
 }
 

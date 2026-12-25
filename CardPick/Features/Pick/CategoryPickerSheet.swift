@@ -20,17 +20,15 @@ struct CategoryPickerSheet: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)
 
-                    VStack(spacing: Spacing.s) {
-                        ForEach(SpendCategory.allCases) { category in
-                            Button {
-                                selection = category
-                                dismiss()
-                            } label: {
-                                row(for: category)
-                            }
-                            .buttonStyle(.pressable)
-                            .accessibilityAddTraits(selection == category ? .isSelected : [])
+                    RowGroup(SpendCategory.allCases) { category in
+                        Button {
+                            selection = category
+                            dismiss()
+                        } label: {
+                            row(for: category)
                         }
+                        .buttonStyle(.row)
+                        .accessibilityAddTraits(selection == category ? .isSelected : [])
                     }
                 }
                 .screenMargins()
@@ -72,9 +70,7 @@ struct CategoryPickerSheet: View {
             SelectionIndicator(isSelected: isSelected)
         }
         .padding(.horizontal, Spacing.l)
-        .frame(minHeight: 50)
-        .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
-            .strokeBorder(isSelected ? Theme.accent : Theme.border, lineWidth: isSelected ? 1.5 : 1))
+        .frame(minHeight: 52)
+        .background(isSelected ? Theme.forest : .clear)
     }
 }

@@ -175,7 +175,7 @@ struct NearbyStoreRow: View {
             Spacer(minLength: Spacing.s)
             if let best {
                 Text(best.card.shortRateLabel(forRate: best.earnRate))
-                    .font(.title3.bold())
+                    .font(.system(.title3, design: .rounded, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
             }
         }

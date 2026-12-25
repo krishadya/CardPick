@@ -21,6 +21,7 @@ struct PickView: View {
     @State private var isShowingMoreCategories = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @FocusState private var isSearchFocused: Bool
 
     private var trimmedSearch: String {
@@ -33,19 +34,13 @@ struct PickView: View {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
                     header
 
-                    SearchField(text: $searchText,
-                                prompt: "Where are you shopping?",
-                                isFocused: $isSearchFocused,
-                                onSubmit: openFirstSuggestion)
-                        .accessibilityIdentifier("merchant-search")
+                    searchPanel
 
                     if !trimmedSearch.isEmpty {
                         suggestions
                     } else if ownedCards.isEmpty {
                         emptyWalletCard
                     } else {
-                        nearbyButton
-                            .entrance()
                         categories
                         if !history.isEmpty {
                             recentSearches
@@ -63,7 +58,10 @@ struct PickView: View {
             // The brand header replaces the navigation bar here; the title is still
             // used for the back button on pushed screens.
             .navigationTitle("Pick")
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
+            // On iPad the bar stays (it looks empty there): without it, the header slides
+            // under the tab bar after coming back from another screen.
+            .toolbar(horizontalSizeClass == .regular ? .visible : .hidden, for: .navigationBar)
             .navigationDestination(for: PickQuery.self) { query in
                 // A new identity per search, so switching searches never shows the old one.
                 ResultsView(query: query)
@@ -168,13 +166,13 @@ struct PickView: View {
         } else {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 SectionHeader(title: "Merchants")
-                ForEach(matches) { merchant in
+                RowGroup(matches) { merchant in
                     Button {
                         open(.merchant(merchant))
                     } label: {
                         MerchantRow(merchant: merchant)
                     }
-                    .buttonStyle(.pressable)
+                    .buttonStyle(.row)
                     .accessibilityIdentifier("merchant-\(merchant.id)")
                 }
 
@@ -207,35 +205,43 @@ struct PickView: View {
 
     /// A compact list of all categories, used as the fallback for unknown merchants.
     private func categoryList(customName: String) -> some View {
-        VStack(spacing: Spacing.s) {
-            ForEach(SpendCategory.allCases) { category in
-                Button {
-                    open(.category(category, customName: customName))
-                } label: {
-                    HStack(spacing: Spacing.m) {
-                        Image(systemName: category.symbolName)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: 24)
-                            .accessibilityHidden(true)
-                        CategoryListLabel(category: category)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                    .padding(.horizontal, Spacing.l)
-                    .padding(.vertical, Spacing.s)
-                    .frame(minHeight: 52)
-                    .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
-                }
-                .buttonStyle(.pressable)
-                .accessibilityIdentifier("fallback-\(category.rawValue)")
+        RowGroup(SpendCategory.allCases) { category in
+            Button {
+                open(.category(category, customName: customName))
+            } label: {
+                CategoryListRow(category: category)
             }
+            .buttonStyle(.row)
+            .accessibilityIdentifier("fallback-\(category.rawValue)")
         }
     }
 
     // MARK: - Home content
+
+    /// The two ways to name a store: type it, or look at what's around.
+    private var searchPanel: some View {
+        VStack(spacing: 0) {
+            SearchField(text: $searchText,
+                        prompt: "Where are you shopping?",
+                        hasSurface: false,
+                        isFocused: $isSearchFocused,
+                        onSubmit: openFirstSuggestion)
+                .font(.title3)
+                .frame(minHeight: 60)
+                .accessibilityIdentifier("merchant-search")
+
+            if trimmedSearch.isEmpty && !ownedCards.isEmpty {
+                Rectangle()
+                    .fill(Theme.graphiteBorder)
+                    .frame(height: 1)
+                    .padding(.leading, Spacing.l)
+                nearbyButton
+                    .transition(.opacity)
+            }
+        }
+        .groupSurface(isHighlighted: isSearchFocused)
+        .animation(Motion.quick, value: isSearchFocused)
+    }
 
     private var nearbyButton: some View {
         NavigationLink(value: NearbyRoute()) {
@@ -247,20 +253,13 @@ struct PickView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.textSecondary)
-                    .accessibilityHidden(true)
+                RowChevron()
             }
             .padding(.horizontal, Spacing.l)
             .frame(minHeight: 48)
-            .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-            .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
         }
-        .buttonStyle(.pressable)
+        .buttonStyle(.row)
         .accessibilityIdentifier("nearby-button")
-        // Sits close to the search field, because it is another way to find a store.
-        .padding(.top, -Spacing.m)
     }
 
     private var categories: some View {
@@ -296,44 +295,28 @@ struct PickView: View {
             SectionHeader(title: "Recent", actionTitle: "See all") {
                 router.selectedTab = .history
             }
-            ForEach(history.prefix(3)) { entry in
+            RowGroup(Array(history.prefix(3))) { entry in
                 Button {
                     open(.repeating(entry))
                 } label: {
                     HistoryRow(entry: entry)
+                        .padding(.horizontal, Spacing.l)
+                        .padding(.vertical, Spacing.m)
                 }
-                .buttonStyle(.pressable)
+                .buttonStyle(.row)
             }
         }
     }
 
     private var emptyWalletCard: some View {
-        VStack(spacing: Spacing.l) {
-            Image(systemName: "creditcard")
-                .font(.system(size: 34, weight: .semibold))
-                .foregroundStyle(Theme.accent)
-                .accessibilityHidden(true)
-            VStack(spacing: Spacing.s) {
-                Text("Add your cards first")
-                    .font(.title3.bold())
-                    .foregroundStyle(Theme.textPrimary)
-                Text("CardPick compares only the cards you already own.")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSecondary)
-                    .multilineTextAlignment(.center)
-            }
-            Button("Add cards") {
-                router.selectedTab = .explore
-            }
-            .buttonStyle(.primary)
-            .frame(maxWidth: 220)
+        EmptyStateView(systemImage: "creditcard",
+                       showsWallet: true,
+                       title: "Add your cards first",
+                       message: "CardPick compares only the cards you already own.",
+                       actionTitle: "Add cards") {
+            router.selectedTab = .explore
         }
-        .padding(Spacing.xl)
-        .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
-                .strokeBorder(Theme.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 6]))
-        )
+        .padding(.top, Spacing.xl)
     }
 }
 
@@ -357,9 +340,10 @@ struct CategoryTileLabel: View {
     var body: some View {
         VStack(spacing: Spacing.s) {
             Image(systemName: symbolName)
-                .font(.title3.weight(.semibold))
+                .symbolVariant(.fill)
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(minHeight: 24)
+                .frame(minHeight: 28)
             Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
@@ -369,9 +353,13 @@ struct CategoryTileLabel: View {
         }
         .padding(.horizontal, 2)
         .padding(.vertical, Spacing.s)
-        .frame(maxWidth: .infinity, minHeight: 78)
-        .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
+        .frame(maxWidth: .infinity, minHeight: 84)
+        .background {
+            // Lit slightly from above, so tiles read as buttons without a heavy outline.
+            RoundedRectangle(cornerRadius: Radius.medium, style: .continuous)
+                .fill(LinearGradient(colors: [Theme.surfaceRaised, Theme.surface], startPoint: .top, endPoint: .bottom))
+                .strokeBorder(Theme.graphiteBorder, lineWidth: 1)
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.isButton)
@@ -410,13 +398,10 @@ struct MerchantRow: View {
                 .font(.subheadline)
             }
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.textSecondary)
+            RowChevron()
         }
-        .padding(Spacing.m)
-        .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder, lineWidth: 1))
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.m)
         .accessibilityElement(children: .combine)
     }
 }
@@ -449,6 +434,26 @@ struct CategoryListLabel: View {
     }
 }
 
+/// A category with its symbol and description, for use inside a `RowGroup`.
+struct CategoryListRow: View {
+    let category: SpendCategory
+
+    var body: some View {
+        HStack(spacing: Spacing.m) {
+            Image(systemName: category.symbolName)
+                .foregroundStyle(Theme.accent)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            CategoryListLabel(category: category)
+            Spacer()
+            RowChevron()
+        }
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.s)
+        .frame(minHeight: 56)
+    }
+}
+
 /// The categories that don't fit on the Pick screen's grid.
 struct MoreCategoriesSheet: View {
     let onSelect: (SpendCategory) -> Void
@@ -457,29 +462,16 @@ struct MoreCategoriesSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: Spacing.s) {
-                    ForEach(SpendCategory.moreCategories) { category in
-                        Button {
-                            onSelect(category)
-                        } label: {
-                            HStack(spacing: Spacing.m) {
-                                Image(systemName: category.symbolName)
-                                    .foregroundStyle(Theme.accent)
-                                    .frame(width: 24)
-                                    .accessibilityHidden(true)
-                                CategoryListLabel(category: category)
-                                Spacer()
-                            }
-                            .padding(.horizontal, Spacing.l)
-                            .padding(.vertical, Spacing.s)
-                            .frame(minHeight: 56)
-                            .background(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).fill(Theme.surface))
-                            .overlay(RoundedRectangle(cornerRadius: Radius.medium, style: .continuous).strokeBorder(Theme.graphiteBorder))
-                        }
-                        .buttonStyle(.pressable)
-                        .accessibilityIdentifier("more-\(category.rawValue)")
+                RowGroup(SpendCategory.moreCategories) { category in
+                    Button {
+                        onSelect(category)
+                    } label: {
+                        CategoryListRow(category: category)
                     }
+                    .buttonStyle(.row)
+                    .accessibilityIdentifier("more-\(category.rawValue)")
                 }
+                .padding(.top, Spacing.s)
                 .screenMargins()
                 .padding(.bottom, Spacing.xl)
             }

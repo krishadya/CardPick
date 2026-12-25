@@ -45,6 +45,9 @@ struct ExploreView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.l) {
+                    SearchField(text: $searchText, prompt: "Search \(catalog.cards.count) cards")
+                        .accessibilityIdentifier("explore-search")
+
                     filterChips
 
                     if filteredCards.isEmpty {
@@ -59,8 +62,10 @@ struct ExploreView: View {
                         LazyVStack(spacing: Spacing.s) {
                             ForEach(filteredCards) { card in
                                 row(for: card)
+                                    .transition(.opacity)
                             }
                         }
+                        .animation(Motion.gentle, value: filteredCards.map(\.id))
                     }
 
                     if catalog.dataStatus == .prototype {
@@ -80,9 +85,6 @@ struct ExploreView: View {
             .screenBackground()
             .navigationTitle("Explore")
             .adaptiveTitleDisplayMode()
-            .searchable(text: $searchText,
-                        placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Search cards")
             .navigationDestination(for: CardRoute.self) { route in
                 CardDetailView(cardID: route.cardID)
                     .zoomDestination(id: route.cardID, in: cardZoom)
@@ -98,6 +100,8 @@ struct ExploreView: View {
                         withAnimation(Motion.gentle) { filter = option }
                     } label: {
                         ChipLabel(title: option.rawValue, isSelected: filter == option)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.pressable)
                     .accessibilityAddTraits(filter == option ? .isSelected : [])
@@ -106,6 +110,10 @@ struct ExploreView: View {
         }
         // The outer screen already adds side margins on wide screens.
         .contentMargins(.horizontal, 0, for: .scrollContent)
+        // Chips slide to the screen edge instead of being cut off at the margin.
+        .scrollClipDisabled()
+        // The taller tap targets shouldn't push the rows apart.
+        .padding(.vertical, -Spacing.xs)
         .sensoryFeedback(.selection, trigger: filter)
     }
 

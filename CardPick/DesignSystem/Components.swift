@@ -155,16 +155,24 @@ struct SectionHeader: View {
 struct ChipLabel: View {
     let title: String
     var systemImage: String?
+    /// A small symbol after the text, for example an arrow on a chip that opens a list.
+    var trailingImage: String?
     var isSelected = false
 
     var body: some View {
-        HStack(spacing: Spacing.xs) {
+        HStack(spacing: Spacing.s) {
             if let systemImage {
                 Image(systemName: systemImage)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(isSelected ? Theme.onAccent : Theme.accent)
             }
             Text(title)
                 .font(.subheadline.weight(.semibold))
+            if let trailingImage {
+                Image(systemName: trailingImage)
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(Theme.textSecondary)
+            }
         }
         .foregroundStyle(isSelected ? Theme.onAccent : Theme.textPrimary)
         .padding(.horizontal, Spacing.m)
@@ -172,6 +180,26 @@ struct ChipLabel: View {
         .background(Capsule().fill(isSelected ? Theme.accent : Theme.surface))
         .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Theme.border, lineWidth: 1))
     }
+}
+
+// MARK: - Labels in a list
+
+/// Gives every icon the same width, so the text of stacked labels lines up.
+struct AlignedLabelStyle: LabelStyle {
+    @ScaledMetric(relativeTo: .subheadline) private var iconWidth = 20
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
+            configuration.icon
+                .frame(width: iconWidth)
+            configuration.title
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+extension LabelStyle where Self == AlignedLabelStyle {
+    static var aligned: AlignedLabelStyle { AlignedLabelStyle() }
 }
 
 // MARK: - Warning
@@ -198,6 +226,8 @@ struct WarningLabel: View {
 /// A friendly message shown when a screen has nothing to display yet.
 struct EmptyStateView: View {
     let systemImage: String
+    /// Shows the empty wallet drawing instead of the symbol.
+    var showsWallet = false
     let title: String
     let message: String
     var actionTitle: String?
@@ -205,13 +235,21 @@ struct EmptyStateView: View {
 
     var body: some View {
         VStack(spacing: Spacing.l) {
-            Image(systemName: systemImage)
-                .font(.system(size: 30, weight: .semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 72, height: 72)
-                .background(Circle().fill(Theme.surface))
-                .overlay(Circle().strokeBorder(Theme.border, lineWidth: 1))
-                .accessibilityHidden(true)
+            if showsWallet {
+                WalletPocket()
+                    .frame(width: 200, height: 200 * 0.48)
+                    .padding(.bottom, Spacing.s)
+            } else {
+                Image(systemName: systemImage)
+                    .font(.title.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 76, height: 76)
+                    .background(Circle().fill(Theme.surface))
+                    .overlay(Circle().strokeBorder(Theme.graphiteBorder, lineWidth: 1))
+                    // Decoration-sized: the text below carries the message.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    .accessibilityHidden(true)
+            }
 
             VStack(spacing: Spacing.s) {
                 Text(title)
@@ -227,7 +265,8 @@ struct EmptyStateView: View {
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .buttonStyle(.primary)
-                    .frame(maxWidth: 220)
+                    .frame(maxWidth: 240)
+                    .padding(.top, Spacing.s)
             }
         }
         .padding(Spacing.xl)

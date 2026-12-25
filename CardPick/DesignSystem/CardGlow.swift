@@ -19,10 +19,11 @@ extension CardArtStyle {
                 .max { $0.vividness < $1.vividness }
         }
         let base = mostVivid(gradient + [glow?.color].compactMap { $0 })
-        let detail = mostVivid([patternColor, accentColor].compactMap { $0 })
-        if let base, base.vividness >= 0.25 { return base }
-        if let detail, detail.vividness >= 0.25 { return detail }
-        return base ?? RGB(red: 0.75, green: 0.75, blue: 0.75)
+        // The pattern covers more of the card than the accent, so it is tried first.
+        let candidates = [base, mostVivid([patternColor]), mostVivid([accentColor].compactMap { $0 })]
+        return candidates.compactMap { $0 }.first { $0.vividness >= 0.25 }
+            ?? base
+            ?? RGB(red: 0.75, green: 0.75, blue: 0.75)
     }
 }
 
