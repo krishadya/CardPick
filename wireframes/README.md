@@ -1,6 +1,6 @@
 # CardPick Wireframes
 
-Wireframes for every must-have feature, drawn in the approved dark palette. They show layout, flow and content, not final visuals.
+Wireframes for every must-have feature, drawn in the approved dark palette. They show layout, flow and content, not final visuals. In the finished app, Results shows the best card first and puts the online or in-store switch and the amount below it.
 
 **All rates, amounts and card colors in these images are example values for layout only.** The finished app uses the verified card catalog and its own card designs. Card art here is a placeholder, with no issuer logos or official artwork.
 

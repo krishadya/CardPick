@@ -59,6 +59,14 @@ Both use the same engine as the app, through `QuickPick` (`CardPick/Shared`), so
 
 `NearbyModel` asks for the location once, only when the user opens Nearby, and asks Apple Maps for places within half a mile. It makes two requests (shops, and food and fun) because Maps returns a limited number of places at a time. `NearbyMatcher` then connects each place to a merchant by name, or to a category by the kind of place. Names must match closely and the kind of place must agree, so "Shell Beach Cafe" isn't treated as a Shell gas station. The location is never saved. Everything else in the app works offline.
 
+## Look and motion
+
+- **The answer comes first.** Results open with the best card, its rate and the reason. The purchase details (in store or online, amount) and the other cards follow.
+- **Cards bring the color.** `CardGlow` puts a soft light behind a card, using a color from that card's own art in `cards.json`. Lime green is kept for the answer and the main action.
+- **Grouped rows.** `RowGroup` puts related rows on one surface with dividers, instead of a separate box for each row.
+- **Onboarding demo.** `OnboardingDemo` asks the real `RecommendationEngine` for the best card at three stores, so the demo can't show a made-up answer. `WalletIllustration` draws the wallet used on the intro, privacy and "all set" screens.
+- **Motion.** Shared timings live in `Motion`. With Reduce Motion on, cards, pages and tabs stop sliding, flipping and tilting. Looping demos stop after two rounds.
+
 ## Adaptive layout
 
 - **iPhone:** portrait only, from the iPhone SE (4.7") to the Pro Max sizes.
