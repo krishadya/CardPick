@@ -167,6 +167,8 @@ Full source list and assumptions: [docs/data-sources.md](docs/data-sources.md). 
 
 Added in version 1.1: nearby stores, widgets, Siri and Shortcuts, and 15 more cards.
 
+Added in version 1.2: more realistic card designs, 1,423 stores across the Bay Area, and faster search.
+
 ## Acknowledgments
 
 - Developed with assistance from AI development tools.
