@@ -62,7 +62,9 @@ struct PickView: View {
             .navigationTitle("Pick")
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: PickQuery.self) { query in
+                // A new identity per search, so switching searches never shows the old one.
                 ResultsView(query: query)
+                    .id(query)
             }
             .navigationDestination(for: CardRoute.self) { route in
                 CardDetailView(cardID: route.cardID)
@@ -76,9 +78,10 @@ struct PickView: View {
                     open(.category(category))
                 }
             }
-            .task(id: PendingLink(link: router.pendingLink, isActive: scenePhase == .active)) {
-                await followPendingLink()
-            }
+        }
+        // On the stack itself, so it also runs while a pushed screen covers this one.
+        .task(id: PendingLink(link: router.pendingLink, isActive: scenePhase == .active)) {
+            await followPendingLink()
         }
     }
 
@@ -94,7 +97,8 @@ struct PickView: View {
         guard scenePhase == .active, let link = router.pendingLink else { return }
         try? await Task.sleep(for: .milliseconds(250))
         guard !Task.isCancelled else { return }
-        router.pendingLink = nil
+        // Clearing the link restarts this task, so it is done last.
+        defer { router.pendingLink = nil }
         isShowingSettings = false
         isShowingMoreCategories = false
         searchText = ""
@@ -103,7 +107,11 @@ struct PickView: View {
             isSearchFocused = false
             path = NavigationPath([PickQuery.category(category)])
         case .search:
-            path = NavigationPath()
+            if !path.isEmpty {
+                path = NavigationPath()
+                // The field can take focus only after the pushed screen has slid away.
+                try? await Task.sleep(for: .milliseconds(600))
+            }
             isSearchFocused = true
         }
     }
