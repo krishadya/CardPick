@@ -31,6 +31,11 @@ final class CardPickUITests: XCTestCase {
         element.tap()
     }
 
+    /// Tabs sit in a bar at the bottom on iPhone and are plain buttons at the top on iPad.
+    private func tabButton(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        UIDevice.current.userInterfaceIdiom == .pad ? app.buttons[name].firstMatch : app.tabBars.buttons[name]
+    }
+
     private func goThroughIntro(_ app: XCUIApplication) {
         tap(app.buttons["Get started"])
         tap(app.buttons["Next"])
@@ -55,7 +60,7 @@ final class CardPickUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["You're all set"].waitForExistence(timeout: 5))
         tap(app.buttons["Go to Pick"])
 
-        tap(app.tabBars.buttons["Wallet"])
+        tap(tabButton("Wallet", in: app))
         XCTAssertTrue(app.staticTexts["2 cards"].waitForExistence(timeout: 5))
     }
 
@@ -65,18 +70,18 @@ final class CardPickUITests: XCTestCase {
         tap(app.buttons["Skip for now"])
         tap(app.buttons["Go to Pick"])
 
-        tap(app.tabBars.buttons["Wallet"])
+        tap(tabButton("Wallet", in: app))
         XCTAssertTrue(app.staticTexts["Your wallet is empty"].waitForExistence(timeout: 5))
     }
 
     func testAllTabsAreReachable() {
         let app = launchApp(skipOnboarding: true)
         for tab in ["Wallet", "Explore", "History"] {
-            tap(app.tabBars.buttons[tab])
+            tap(tabButton(tab, in: app))
             XCTAssertTrue(app.navigationBars[tab].waitForExistence(timeout: 5), "\(tab) screen did not appear")
         }
         // Pick shows the CardPick brand header instead of a navigation bar.
-        tap(app.tabBars.buttons["Pick"])
+        tap(tabButton("Pick", in: app))
         XCTAssertTrue(app.descendants(matching: .any)["brand-header"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["settings-button"].exists)
     }
@@ -95,9 +100,9 @@ final class CardPickUITests: XCTestCase {
 
     func testWalletLayoutToggle() {
         let app = launchApp(skipOnboarding: true)
-        tap(app.tabBars.buttons["Explore"])
+        tap(tabButton("Explore", in: app))
         tap(app.buttons["explore-toggle-wells-fargo-active-cash"])
-        tap(app.tabBars.buttons["Wallet"])
+        tap(tabButton("Wallet", in: app))
 
         let toggle = app.buttons["wallet-layout-toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
@@ -126,9 +131,9 @@ final class CardPickUITests: XCTestCase {
 
     func testMembershipSettingChangesRecommendation() {
         let app = launchApp(skipOnboarding: true)
-        tap(app.tabBars.buttons["Explore"])
+        tap(tabButton("Explore", in: app))
         tap(app.buttons["explore-toggle-amazon-prime-visa"])
-        tap(app.tabBars.buttons["Pick"])
+        tap(tabButton("Pick", in: app))
 
         searchAndOpen(app, "amazon", merchantID: "amazon")
         let best = app.descendants(matching: .any)["best-card"]
@@ -136,13 +141,13 @@ final class CardPickUITests: XCTestCase {
         XCTAssertTrue(best.label.contains("5%"), "Expected 5% with Prime: \(best.label)")
 
         // Turn off Prime for the card in Wallet.
-        tap(app.tabBars.buttons["Wallet"])
+        tap(tabButton("Wallet", in: app))
         tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Prime Visa'")).firstMatch)
         let toggle = app.switches["membership-toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         toggle.switches.firstMatch.tap()
 
-        tap(app.tabBars.buttons["Pick"])
+        tap(tabButton("Pick", in: app))
         XCTAssertTrue(best.waitForExistence(timeout: 5))
         XCTAssertTrue(best.label.contains("3%"), "Expected 3% without Prime: \(best.label)")
     }
@@ -163,10 +168,10 @@ final class CardPickUITests: XCTestCase {
 
     func testAddingCardFromExploreUpdatesWallet() {
         let app = launchApp(skipOnboarding: true)
-        tap(app.tabBars.buttons["Explore"])
+        tap(tabButton("Explore", in: app))
         tap(app.buttons["explore-toggle-chase-freedom-unlimited"])
 
-        tap(app.tabBars.buttons["Wallet"])
+        tap(tabButton("Wallet", in: app))
         XCTAssertTrue(app.staticTexts["1 card"].waitForExistence(timeout: 5))
     }
 
@@ -174,10 +179,10 @@ final class CardPickUITests: XCTestCase {
 
     /// Adds two cards from Explore so Pick has something to compare.
     private func addTwoCards(_ app: XCUIApplication) {
-        tap(app.tabBars.buttons["Explore"])
+        tap(tabButton("Explore", in: app))
         tap(app.buttons["explore-toggle-chase-freedom-unlimited"])
         tap(app.buttons["explore-toggle-wells-fargo-active-cash"])
-        tap(app.tabBars.buttons["Pick"])
+        tap(tabButton("Pick", in: app))
     }
 
     func testCategoryTileShowsBestCard() {
@@ -190,7 +195,7 @@ final class CardPickUITests: XCTestCase {
         XCTAssertTrue(best.label.contains("Freedom Unlimited"), "Unexpected best card: \(best.label)")
 
         // The search is saved to History.
-        tap(app.tabBars.buttons["History"])
+        tap(tabButton("History", in: app))
         XCTAssertTrue(app.staticTexts["Dining"].waitForExistence(timeout: 5))
     }
 
