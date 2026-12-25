@@ -105,4 +105,33 @@ struct MerchantSearchTests {
             #expect(first?.category == item.category, "\(item.query)")
         }
     }
+
+    @Test func sanFranciscoAndPeninsulaStoresAreFound() throws {
+        let stores = try CatalogLoader.loadBundled(MerchantCatalogFile.self, named: "merchants").merchants
+        let index = MerchantSearch.Index(stores)
+        let expected: [(query: String, id: String, category: SpendCategory)] = [
+            ("zuni", "zuni-cafe", .dining), ("arsicalt", "arsicault-bakery", .dining),
+            ("piazzas", "piazzas-fine-foods", .groceries), ("cole hardware", "cole-hardware", .homeImprovement),
+            ("city lights", "city-lights-books", .shopping), ("sf moma", "sfmoma", .entertainment),
+            ("senor sisig", "senor-sisig", .dining), ("evvia", "evvia-estiatorio", .dining),
+        ]
+        for item in expected {
+            let first = index.results(for: item.query).first
+            #expect(first?.id == item.id, "\(item.query)")
+            #expect(first?.category == item.category, "\(item.query)")
+        }
+    }
+
+    /// Freedom Flex's April to June 2027 bonus covers live entertainment, but Chase's page
+    /// doesn't confirm movie theaters or attractions, so every one of them must be left out.
+    @Test func moviesAndAttractionsDontEarnTheLiveEntertainmentBonus() throws {
+        let catalog = CatalogStore()
+        let card = try #require(catalog.card(id: "chase-freedom-flex"))
+        let period = try #require(card.rotating?.periods.first { $0.id == "2027-q2" })
+        let excluded = Set(period.excludedMerchantIDs ?? [])
+        let liveGroups: Set<String> = ["Live venue", "Tickets"]
+        for merchant in catalog.merchants where merchant.category == .entertainment {
+            #expect(excluded.contains(merchant.id) == !liveGroups.contains(merchant.group ?? ""), "\(merchant.id)")
+        }
+    }
 }

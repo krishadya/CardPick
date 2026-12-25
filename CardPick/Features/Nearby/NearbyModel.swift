@@ -141,7 +141,8 @@ final class NearbyModel: NSObject, CLLocationManagerDelegate {
         request.pointOfInterestFilter = MKPointOfInterestFilter(including: Array(categories.keys))
         do {
             let response = try await MKLocalSearch(request: request).start()
-            return Self.stores(from: response.mapItems, categories: categories, around: location, merchants: merchants)
+            return Self.stores(from: response.mapItems, categories: categories, around: location,
+                               index: NearbyMatcher.Index(merchants))
         } catch let error as MKError where error.code == .placemarkNotFound {
             // Maps reports "nothing here" as an error.
             return []
@@ -152,13 +153,13 @@ final class NearbyModel: NSObject, CLLocationManagerDelegate {
     private static func stores(from items: [MKMapItem],
                                categories: [MKPointOfInterestCategory: SpendCategory],
                                around location: CLLocation,
-                               merchants: [Merchant]) -> [NearbyStore] {
+                               index: NearbyMatcher.Index) -> [NearbyStore] {
         let found = items.compactMap { item -> NearbyStore? in
             guard let name = item.name,
                   let kind = item.pointOfInterestCategory,
                   let category = categories[kind] else { return nil }
             let coordinate = item.placemark.coordinate
-            let merchant = NearbyMatcher.merchant(named: name, category: category, in: merchants)
+            let merchant = index.merchant(named: name, category: category)
             return NearbyStore(name: name,
                                merchant: merchant,
                                category: merchant?.category ?? category,

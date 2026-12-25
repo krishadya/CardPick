@@ -73,3 +73,16 @@ struct QuickPickTests {
         #expect(matches.contains { $0.id == "trader-joes" })
     }
 }
+
+@Suite("Siri phrases")
+struct SiriPhraseTests {
+    /// Siri allows about 1,000 phrases: three per spoken store, three per category and one general one.
+    @Test func phrasesStayUnderTheLimit() async throws {
+        let stores = try await MerchantQuery().suggestedEntities().count
+        #expect(stores * 3 + SpendCategory.allCases.count * 3 + 1 <= 1_000)
+    }
+
+    @Test func storesPastTheLimitCanStillBeFound() async throws {
+        #expect(try await MerchantQuery().entities(matching: "Zuni").first?.id == "zuni-cafe")
+    }
+}

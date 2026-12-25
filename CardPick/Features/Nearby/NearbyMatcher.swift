@@ -33,22 +33,32 @@ enum NearbyMatcher {
         .groceries, .superstore, .warehouseClub, .departmentStore, .homeImprovement, .shopping, .drugstores,
     ]
 
-    /// Finds the merchant with this name, for example "Trader Joe's" for "Trader Joe's Market".
-    /// The kind of place must agree, so "Shell Beach Cafe" isn't mistaken for a Shell gas station.
-    static func merchant(named placeName: String, category: SpendCategory, in merchants: [Merchant]) -> Merchant? {
-        let place = MerchantSearch.normalize(placeName)
-        var best: (merchant: Merchant, length: Int)?
-        for merchant in merchants where !merchant.onlineOnly && isCompatible(merchant.category, category) {
-            for name in [merchant.name] + merchant.aliases {
-                let candidate = MerchantSearch.normalize(name)
-                let isMatch = place == candidate || (candidate.count >= 4 && place.hasPrefix(candidate + " "))
-                // The longest matching name is the most specific one.
-                if isMatch, candidate.count > (best?.length ?? 0) {
-                    best = (merchant, candidate.count)
-                }
+    /// The merchants with their names already cleaned up, so matching a whole list of places is quick.
+    struct Index {
+        private let entries: [(merchant: Merchant, names: [String])]
+
+        init(_ merchants: [Merchant]) {
+            entries = merchants.filter { !$0.onlineOnly }.map { merchant in
+                (merchant, ([merchant.name] + merchant.aliases).map(MerchantSearch.normalize))
             }
         }
-        return best?.merchant
+
+        /// Finds the merchant with this name, for example "Trader Joe's" for "Trader Joe's Market".
+        /// The kind of place must agree, so "Shell Beach Cafe" isn't mistaken for a Shell gas station.
+        func merchant(named placeName: String, category: SpendCategory) -> Merchant? {
+            let place = MerchantSearch.normalize(placeName)
+            var best: (merchant: Merchant, length: Int)?
+            for entry in entries where isCompatible(entry.merchant.category, category) {
+                for candidate in entry.names {
+                    let isMatch = place == candidate || (candidate.count >= 4 && place.hasPrefix(candidate + " "))
+                    // The longest matching name is the most specific one.
+                    if isMatch, candidate.count > (best?.length ?? 0) {
+                        best = (entry.merchant, candidate.count)
+                    }
+                }
+            }
+            return best?.merchant
+        }
     }
 
     private static func isCompatible(_ lhs: SpendCategory, _ rhs: SpendCategory) -> Bool {

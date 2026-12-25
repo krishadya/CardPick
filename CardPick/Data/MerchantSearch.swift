@@ -95,18 +95,21 @@ enum MerchantSearch {
         guard allowedTypos > 0 else { return nil }
         // A missing letter ("petsmrt") means the name is one letter longer than the query.
         let extraLetters = letters.count >= 5 ? 1 : 0
+        var fewestTypos: Int?
         for word in candidate.typoCandidates where word.count + allowedTypos >= letters.count {
-            for length in letters.count...(letters.count + extraLetters)
-            where isWithin(allowedTypos, Array(word.prefix(length)), letters) {
-                return 4
+            for length in letters.count...(letters.count + extraLetters) {
+                if let count = typos(between: Array(word.prefix(length)), and: letters, limit: allowedTypos) {
+                    fewestTypos = min(count, fewestTypos ?? count)
+                }
             }
         }
-        return nil
+        // The closest spelling wins: "starbcks" is Starbucks, not Stacks.
+        return fewestTypos.map { 3 + $0 }
     }
 
-    /// Whether two words are at most `limit` typos apart. Most words differ in
-    /// too many letters, so a quick count rules them out before the full comparison.
-    private static func isWithin(_ limit: Int, _ lhs: [Character], _ rhs: [Character]) -> Bool {
+    /// The number of typos between two words, or nil if there are more than `limit`. Most words
+    /// differ in too many letters, so a quick count rules them out before the full comparison.
+    private static func typos(between lhs: [Character], and rhs: [Character], limit: Int) -> Int? {
         var unmatched = rhs
         var missing = 0
         for letter in lhs {
@@ -114,11 +117,12 @@ enum MerchantSearch {
                 unmatched.remove(at: index)
             } else {
                 missing += 1
-                if missing > limit { return false }
+                if missing > limit { return nil }
             }
         }
-        guard unmatched.count <= limit else { return false }
-        return editDistance(lhs, rhs) <= limit
+        guard unmatched.count <= limit else { return nil }
+        let distance = editDistance(lhs, rhs)
+        return distance <= limit ? distance : nil
     }
 
     /// The number of single-letter insertions, deletions, substitutions or swaps of
