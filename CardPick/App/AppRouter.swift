@@ -19,6 +19,14 @@ enum AppTab: Hashable {
 @Observable
 final class AppRouter {
     var selectedTab: AppTab = .pick
+    /// A search to show on the Pick tab, set when a widget is tapped.
+    var pendingQuery: PickQuery?
+
+    /// Opens the results for a search from anywhere in the app.
+    func open(_ query: PickQuery) {
+        selectedTab = .pick
+        pendingQuery = query
+    }
 }
 
 enum AppStorageKeys {

@@ -8,6 +8,7 @@
 
 import Foundation
 import SwiftData
+import WidgetKit
 
 enum WalletActions {
     static func add(_ cardID: String, existing: [OwnedCard], in context: ModelContext) {
@@ -45,5 +46,19 @@ enum WalletActions {
             // SwiftData also saves automatically, so a failed manual save is not fatal.
             print("CardPick: could not save wallet changes: \(error)")
         }
+        updateSnapshot(from: context)
+    }
+
+    /// Copies the wallet to the place Siri and the widgets read it from.
+    static func updateSnapshot(from context: ModelContext) {
+        // Tests and previews use an in-memory wallet, which must not replace the real one.
+        guard !context.container.configurations.contains(where: \.isStoredInMemoryOnly),
+              let owned = try? context.fetch(FetchDescriptor<OwnedCard>(sortBy: [SortDescriptor(\.addedAt)])) else {
+            return
+        }
+        let snapshot = WalletSnapshot(cards: owned.map { .init(cardID: $0.cardID, settings: $0.settings) })
+        guard snapshot != WalletSnapshot.load() else { return }
+        snapshot.save()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }

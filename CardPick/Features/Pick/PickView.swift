@@ -75,6 +75,14 @@ struct PickView: View {
                     open(.category(category))
                 }
             }
+            .onChange(of: router.pendingQuery, initial: true) { _, query in
+                guard let query else { return }
+                router.pendingQuery = nil
+                isShowingSettings = false
+                isShowingMoreCategories = false
+                path = NavigationPath()
+                open(query)
+            }
         }
     }
 

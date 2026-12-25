@@ -9,19 +9,6 @@
 import Foundation
 import SwiftData
 
-/// User choices that change how a card earns rewards.
-struct CardSettings: Hashable {
-    /// For cards where the user picks a bonus category: the chosen `RewardChoice` id.
-    /// `nil` means the card's default choice.
-    var selectedChoiceID: String?
-    /// Rotating-category periods the user has activated, by `RotatingPeriod` id.
-    var activatedPeriodIDs: Set<String>
-    /// For cards whose rewards depend on a membership such as Amazon Prime.
-    var hasMembership: Bool
-
-    static let standard = CardSettings(selectedChoiceID: nil, activatedPeriodIDs: [], hasMembership: true)
-}
-
 /// A card the user owns, identified by its catalog ID.
 @Model
 final class OwnedCard {

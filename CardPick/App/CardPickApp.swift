@@ -6,6 +6,7 @@
 //  SwiftData database, then shows RootView.
 //
 
+import AppIntents
 import SwiftData
 import SwiftUI
 
@@ -26,6 +27,9 @@ struct CardPickApp: App {
         }
         modelContainer = Self.makeModelContainer(inMemory: isUITesting)
         Appearance.apply()
+        // Keeps Siri and the widgets in step with the wallet, also after an app update.
+        WalletActions.updateSnapshot(from: modelContainer.mainContext)
+        CardPickShortcuts.updateAppShortcutParameters()
     }
 
     var body: some Scene {
@@ -35,6 +39,11 @@ struct CardPickApp: App {
                 .environment(router)
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
+                .onOpenURL { url in
+                    if let category = DeepLink.category(from: url) {
+                        router.open(.category(category))
+                    }
+                }
         }
         .modelContainer(modelContainer)
     }
